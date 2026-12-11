@@ -28,7 +28,8 @@ const daConta = (u) => ({
   id: u.id, email: u.email,
   nome: ((u.user_metadata && u.user_metadata.nome) || "").trim(),
   personal: ((u.app_metadata && u.app_metadata.personal) || "").trim(),
-  beta: (u.app_metadata && u.app_metadata.beta) || [],  // recursos em teste ligados no painel (ex.: "guia")
+  beta: (u.app_metadata && u.app_metadata.beta) || [],
+  fotos: (u.app_metadata && u.app_metadata.fotos) || "",  // "f" / "m": fotos dos exercícios com mulher / homem; "" = pelo treino  // recursos em teste ligados no painel (ex.: "guia")
 });
 const avisar = (e) => ouvintes.forEach((f) => f(e));
 
@@ -186,7 +187,7 @@ async function atualizarConta() {
     const { data } = await sb.auth.getUser();
     if (!data || !data.user || !user || data.user.id !== user.id) return;
     const novo = daConta(data.user);
-    if (novo.personal !== user.personal || novo.nome !== user.nome || String(novo.beta) !== String(user.beta)) { user = { ...user, ...novo }; avisar("dados"); }
+    if (novo.personal !== user.personal || novo.nome !== user.nome || String(novo.beta) !== String(user.beta) || novo.fotos !== user.fotos) { user = { ...user, ...novo }; avisar("dados"); }
   } catch {}
 }
 

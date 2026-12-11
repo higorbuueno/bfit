@@ -102,9 +102,11 @@ export function cadencia(txt) {
 
 // cat = catálogo de exercícios ({ex_id: dados}): as imagens vêm de lá (trocou no painel, muda em todos os treinos);
 // nome, músculo e explicação ficam os do treino, e o catálogo só completa o que faltar.
-function exercicio(ex, extra = {}, cat = {}) {
+// fem: treino feminino usa o par de fotos com mulher (imagens_f) quando o exercício tem; senão, o par padrão.
+function exercicio(ex, extra = {}, cat = {}, fem = false) {
   const ss = series(ex);
   const c = (ex.ex_id && cat[ex.ex_id]) || {};
+  const fotosCat = fem && c.imagens_f && c.imagens_f.length ? c.imagens_f : c.imagens;
   return {
     ex_id: ex.ex_id || null,
     unidade: ex.unidade === "s" ? "s" : null,
@@ -114,7 +116,7 @@ function exercicio(ex, extra = {}, cat = {}) {
     descanso: ex.descanso || "",
     descansoSeg: descansoSeg(ex.descanso || ""),
     explicacao: ex.explicacao || c.explicacao || "",
-    imagens: ((c.imagens && c.imagens.length ? c.imagens : ex.imagens) || []).map(foto),
+    imagens: ((fotosCat && fotosCat.length ? fotosCat : ex.imagens) || []).map(foto),
     biset: !!ex.biset,
     series: ss,
     tempo: ex.unidade === "s" || ss.every((x) => x.meta.tempo),  // por tempo: segundos no lugar de reps, sem RIR
@@ -127,11 +129,15 @@ function exercicio(ex, extra = {}, cat = {}) {
 export const rodizio = (p) => p.modo === "rodizio";
 const letraDe = (d, i) => d.letra || (String(d.nome || "").match(/\b([A-Z])\s*$/) || [])[1] || String.fromCharCode(65 + i);
 
-export function normalizar(p, cat = {}) {
+// Treino feminino: campo "sexo": "f" (o agente e o painel põem) ou "feminino" no título.
+export const ehFeminino = (p) => (p.sexo ? p.sexo === "f" : /feminin/i.test(p.titulo || ""));
+
+export function normalizar(p, cat = {}, fotos = "") {
+  const fem = fotos ? fotos === "f" : ehFeminino(p);
   const rod = rodizio(p);
   const dias = p.dias.map((d, idx) => {
     const ds = rod ? idx + 1 : d.dia_semana || NOMES[semAcento(d.nome).split(/[\s-]/)[0]];
-    const itens = [...d.exercicios, ...(d.abs || [])].map((e) => exercicio(e, {}, cat));
+    const itens = [...d.exercicios, ...(d.abs || [])].map((e) => exercicio(e, {}, cat, fem));
     const c = d.circuito;
     if (c && c.itens) {
       const rod = c.rodadas || 2;
@@ -140,7 +146,7 @@ export function normalizar(p, cat = {}) {
         itens.push(exercicio(
           { ex_id: it.ex_id, unidade: it.unidade, cadencia: it.cadencia, nome: it.nome, imagens: it.imagens, musculo: "Circuito", explicacao: c.explicacao, series: rod, reps: it.reps, descanso: ultimo ? "1 min" : "0 s" },
           { circuito: c.nome, circuitoPos: `${i + 1}/${c.itens.length}`, descansoSeg: ultimo ? 60 : 0 },
-          cat,
+          cat, fem,
         ));
       });
     }

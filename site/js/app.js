@@ -84,7 +84,7 @@ function carregarPlano() {
   S.planoRec = null; S.plano = null;
   if (!store.user) return;
   const ativos = store.todos("planos").filter((r) => r.dados.ativo).sort((a, b) => b.atualizado_em.localeCompare(a.atualizado_em));
-  if (ativos[0]) { S.planoRec = ativos[0]; S.plano = P.normalizar(ativos[0].dados.plano, store.catalogo()); }
+  if (ativos[0]) { S.planoRec = ativos[0]; S.plano = P.normalizar(ativos[0].dados.plano, store.catalogo(), store.user && store.user.fotos); }
   fecharEsquecidos();
   aplicarTema();
 }

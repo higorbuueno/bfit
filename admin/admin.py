@@ -170,7 +170,9 @@ def dados_aluno(d, novo):
     corpo = {"email": email, "email_confirm": True, "user_metadata": {"nome": nome},
              "app_metadata": {"personal_id": p["id"] if p else None, "personal": p["nome"] if p else None,
                               # recursos em teste, ligados aluno por aluno no painel (ex.: ["guia"])
-                              "beta": ["guia"] if d.get("beta_guia") else []}}
+                              "beta": ["guia"] if d.get("beta_guia") else [],
+                              # fotos dos exercícios: "f" (mulher), "m" (homem) ou "" (pelo treino: campo sexo/título)
+                              "fotos": d.get("fotos") if d.get("fotos") in ("f", "m") else ""}}
     if senha:
         corpo["password"] = senha
     return corpo
@@ -239,7 +241,7 @@ OPCOES_EX = {
                "Flexão de ombro", "Flexão de cotovelo", "Extensão de cotovelo", "Core", "Carregar", "Mobilidade"],
     "tipo": ["Composto", "Isolado"],
 }
-CAMPOS_EX = ("nome", "base", "imagens", "musculo", "explicacao", "grupo", "secundarios", "equipamento", "padrao",
+CAMPOS_EX = ("nome", "base", "imagens", "imagens_f", "musculo", "explicacao", "grupo", "secundarios", "equipamento", "padrao",
              "tipo", "unilateral", "apelidos")
 ID_EX = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 chave_nome = lambda s: re.sub(r"\s+", " ", "".join(
@@ -283,7 +285,9 @@ def limpar_exercicio(d):
             raise RuntimeError("Valor inválido em %s: %s" % (k, d[k]))
     lista = lambda v: [str(x).strip() for x in (v or []) if str(x).strip()]
     return eid, {
+        # imagens = par padrão (posição inicial e final); imagens_f = par com mulher, usado nos treinos femininos
         "nome": nome, "base": (d.get("base") or "").strip(), "imagens": lista(d.get("imagens"))[:4],
+        "imagens_f": lista(d.get("imagens_f"))[:2],
         "musculo": (d.get("musculo") or "").strip()[:120], "explicacao": (d.get("explicacao") or "").strip()[:2000],
         "grupo": d["grupo"], "secundarios": [g for g in lista(d.get("secundarios")) if g in GRUPOS and g != d["grupo"]],
         "equipamento": d.get("equipamento") or "", "padrao": d.get("padrao") or "", "tipo": d.get("tipo") or "",
@@ -304,6 +308,7 @@ def salvar_exercicio(d):
     if cat is None:
         raise RuntimeError(FALTA_CATALOGO)
     eid, dados = limpar_exercicio(d)
+    dados["imagens"], dados["imagens_f"] = espelhar(dados["imagens"]), espelhar(dados["imagens_f"])
     if d.get("novo") and eid in cat:
         raise RuntimeError("Já existe um exercício com o ID %s." % eid)
     if not d.get("novo") and eid not in cat:
@@ -392,6 +397,48 @@ def base_exercicios(q):
              "musculos": b.get("primaryMuscles", [])} for b in achou[:40]]
 
 
+def enviar_storage(caminho, dados, tipo):
+    """Grava um arquivo no bucket público "exercicios" e devolve o link público."""
+    url, chave = cfg()
+    req = urllib.request.Request(url + "/storage/v1/object/exercicios/" + caminho, data=dados, method="POST",
+                                 headers={"apikey": chave, "Authorization": "Bearer " + chave, "Content-Type": tipo,
+                                          "x-upsert": "true", "Cache-Control": "max-age=31536000"})
+    try:
+        urllib.request.urlopen(req, timeout=60).read()
+    except urllib.error.HTTPError as e:
+        txt = e.read().decode()[:300]
+        if "Bucket not found" in txt:
+            raise RuntimeError(FALTA_CATALOGO)
+        raise RuntimeError("Supabase Storage %s: %s" % (e.code, txt))
+    return url + "/storage/v1/object/public/exercicios/" + caminho
+
+
+def espelhar(imagens):
+    """Foto da free-exercise-db ("Pasta/0.jpg") vira cópia no nosso Storage: o app não depende do GitHub de outra pessoa."""
+    saida = []
+    for src in imagens:
+        if re.match(r"^[\w.-]+/\d+\.jpg$", src):
+            with urllib.request.urlopen(BASE_URL + "exercises/" + src, timeout=60) as r:
+                src = enviar_storage("base/" + src, r.read(), "image/jpeg")
+        saida.append(src)
+    return saida
+
+
+def espelhar_catalogo():
+    """Copia para o Storage as fotos do catálogo que ainda apontam para o GitHub."""
+    cat = catalogo() or {}
+    itens = []
+    for eid, c in cat.items():
+        novas, novas_f = espelhar(c.get("imagens") or []), espelhar(c.get("imagens_f") or [])
+        if novas != (c.get("imagens") or []) or novas_f != (c.get("imagens_f") or []):
+            dados = {k: c.get(k) for k in CAMPOS_EX}
+            dados["imagens"], dados["imagens_f"] = novas, novas_f
+            itens.append((eid, dados))
+    if itens:
+        gravar_exercicios(itens)
+    return {"ok": True, "exercicios": len(itens)}
+
+
 def salvar_foto(eid, d):
     """Foto própria do exercício (data URL) vai para o Storage do Supabase (bucket público "exercicios")."""
     import base64, time
@@ -401,18 +448,8 @@ def salvar_foto(eid, d):
     dados = base64.b64decode(m.group(3))
     if len(dados) > 5 * 1024 * 1024:
         raise RuntimeError("Imagem acima de 5 MB: diminua antes de enviar.")
-    url, chave = cfg()
-    caminho = "%s/%d.%s" % (eid, time.time(), m.group(2).replace("jpeg", "jpg"))
-    req = urllib.request.Request(url + "/storage/v1/object/exercicios/" + caminho, data=dados, method="POST",
-                                 headers={"apikey": chave, "Authorization": "Bearer " + chave, "Content-Type": m.group(1), "x-upsert": "true"})
-    try:
-        urllib.request.urlopen(req, timeout=60).read()
-    except urllib.error.HTTPError as e:
-        txt = e.read().decode()[:300]
-        if "Bucket not found" in txt:
-            raise RuntimeError(FALTA_CATALOGO)
-        raise RuntimeError("Supabase Storage %s: %s" % (e.code, txt))
-    return {"ok": True, "url": url + "/storage/v1/object/public/exercicios/" + caminho}
+    caminho = "%s/%d.%s" % (eid, time.time() * 1000, m.group(2).replace("jpeg", "jpg"))
+    return {"ok": True, "url": enviar_storage(caminho, dados, m.group(1))}
 
 
 def verificar_treino(plano):
@@ -473,6 +510,7 @@ def aplicar_catalogo(plano, mapa):
             eid, dados = limpar_exercicio(c)
             if eid in cat:
                 raise RuntimeError("Já existe um exercício com o ID %s: escolha ligar a ele." % eid)
+            dados["imagens"] = espelhar(dados["imagens"])
             criar[eid] = dados
             e["ex_id"] = criados[chave] = eid
         elif chave_nome(e.get("nome")) in nomes:
@@ -489,7 +527,7 @@ def resumo(u, planos, sessoes, pedidos):
     """Um aluno para a página: dados, personal, pedido aberto, plano ativo e situação (chip)."""
     meta = u.get("user_metadata") or {}
     a = {"id": u["id"], "email": u.get("email", ""), "nome": meta.get("nome") or u.get("email", ""),
-         "beta": app_meta(u).get("beta") or [],
+         "beta": app_meta(u).get("beta") or [], "fotos": app_meta(u).get("fotos") or "",
          "ultimo_login": u.get("last_sign_in_at"), "plano": None,
          "personal": (app_meta(u).get("personal") or "").strip(), "personal_id": app_meta(u).get("personal_id")}
     meus = [p for p in pedidos if p["user_id"] == u["id"]]

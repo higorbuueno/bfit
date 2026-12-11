@@ -311,10 +311,12 @@ function listarExercicios() {
   const lista = S.catalogo.filter((c) => !g || c.grupo === g)
     .filter((c) => !quem || (c.alunos || []).some((id) => quem.has(id)))
     .filter((c) => !q || `${c.nome} ${c.id} ${(c.apelidos || []).join(" ")}`.toLowerCase().includes(q));
-  $("#contagem-ex").textContent = lista.length === S.catalogo.length ? plural(S.catalogo.length, "exercício", "exercícios") : `${lista.length} de ${S.catalogo.length}`;
+  const nf = S.catalogo.filter((c) => (c.imagens_f || []).length).length;
+  $("#contagem-ex").textContent = (lista.length === S.catalogo.length ? plural(S.catalogo.length, "exercício", "exercícios") : `${lista.length} de ${S.catalogo.length}`)
+    + ` · ${nf} com fotos de mulher`;
   $("#linhas-ex").innerHTML = lista.map((c) => `<div class="linha" role="row">
       <div role="cell" class="c-aluno"><div class="pessoa">${c.imagens && c.imagens[0] ? `<img class="thumb" src="${esc(foto(c.imagens[0]))}" alt="" loading="lazy">` : `<span class="thumb"></span>`}
-        <div><div class="nome"><span class="corta">${esc(c.nome)}</span></div><span class="sub corta">${esc(c.id)}${c.unilateral ? " · unilateral" : ""}</span></div></div></div>
+        <div><div class="nome"><span class="corta">${esc(c.nome)}</span></div><span class="sub corta">${esc(c.id)}${c.unilateral ? " · unilateral" : ""}${(c.imagens_f || []).length ? " · ♀ fotos" : ""}</span></div></div></div>
       <div role="cell" data-rot="Grupo"><span class="corta">${esc(c.grupo)}</span>${c.secundarios && c.secundarios.length ? `<span class="sub corta">+ ${esc(c.secundarios.join(", "))}</span>` : ""}</div>
       <div role="cell" data-rot="Equipamento"><span class="corta">${esc(c.equipamento || "—")}</span><span class="sub corta">${esc([c.padrao, c.tipo].filter(Boolean).join(" · "))}</span></div>
       <div role="cell" data-rot="Treinos">${c.usos ? plural(c.usos, "treino", "treinos") : `<span class="mudo">nenhum</span>`}</div>
@@ -421,6 +423,7 @@ function abrirAluno(a) {
   f.email.value = a ? a.email : "";
   f.personal_id.value = a ? a.personal_id || "" : acharPersonal(filtro) ? filtro : personalSugerido();
   f.beta_guia.checked = !!(a && (a.beta || []).includes("guia"));
+  f.fotos.value = (a && a.fotos) || "";
   mostrarExcluir(dlg, a);
   abrir(dlg, a ? a.id : "");
   f.nome.focus();
@@ -541,11 +544,20 @@ enviar("#dlg-importar", async (d, id) => {
 });
 
 // ---------- Exercício do catálogo (novo / editar)
-const EX = { imagens: [], base: "" };
+// Dois pares de fotos por exercício: imagens (com homem, o padrão) e imagens_f (com mulher, nos treinos femininos).
+const EX = { imagens: [], imagens_f: [], base: "", conj: "imagens" };
+const POSICOES = ["Início", "Fim"];
 function desenharThumbs() {
-  $("[data-thumbs]").innerHTML = EX.imagens.map((src, k) => `<figure><img src="${esc(foto(src))}" alt=""><button type="button" data-tirar="${k}" aria-label="Tirar imagem">✕</button></figure>`).join("")
-    || `<span class="dica">Sem imagem: busque na base ou envie uma foto.</span>`;
+  const l = EX[EX.conj];
+  const vagas = Math.max(2, l.length);
+  $("[data-thumbs]").innerHTML = Array.from({ length: vagas }, (_, k) => `<figure>
+      ${l[k] ? `<img src="${esc(foto(l[k]))}" alt=""><button type="button" data-tirar="${k}" aria-label="Tirar foto">✕</button>` : `<span class="vazio">sem foto</span>`}
+      <figcaption>${k + 1}. ${POSICOES[k] || "Extra"}<label class="btn">${l[k] ? "Trocar" : "Enviar"}<input type="file" accept="image/*" data-foto="${k}" hidden></label></figcaption>
+    </figure>`).join("")
+    + (EX.conj === "imagens_f" && !l.length ? `<span class="dica">Sem par com mulher: o treino feminino mostra o par padrão.</span>` : "");
+  document.querySelectorAll("[data-conjunto]").forEach((b) => b.classList.toggle("on", b.dataset.conjunto === EX.conj));
 }
+document.querySelectorAll("[data-conjunto]").forEach((b) => b.addEventListener("click", () => { EX.conj = b.dataset.conjunto; desenharThumbs(); }));
 function abrirExercicio(c) {
   const dlg = $("#dlg-exercicio"), f = $("form", dlg), o = S.opcoes_ex;
   f.reset();
@@ -560,7 +572,9 @@ function abrirExercicio(c) {
   f.unilateral.checked = !!(c && c.unilateral);
   f.id.readOnly = !!c;
   EX.imagens = c ? [...(c.imagens || [])] : [];
+  EX.imagens_f = c ? [...(c.imagens_f || [])] : [];
   EX.base = c ? c.base || "" : "";
+  EX.conj = "imagens";
   $("[data-apelidos]", dlg).textContent = c && c.apelidos && c.apelidos.length ? "Nomes nos treinos: " + c.apelidos.join(" · ") : "";
   $("[data-base-res]", dlg).innerHTML = "";
   $("[data-base-q]", dlg).value = "";
@@ -576,7 +590,7 @@ $("#dlg-exercicio [name=nome]").addEventListener("input", (e) => {
 });
 $("[data-thumbs]").addEventListener("click", (e) => {
   const b = e.target.closest("[data-tirar]");
-  if (b) { EX.imagens.splice(+b.dataset.tirar, 1); desenharThumbs(); }
+  if (b) { EX[EX.conj].splice(+b.dataset.tirar, 1); desenharThumbs(); }
 });
 async function buscarBase() {
   const q = $("[data-base-q]").value.trim(), res = $("[data-base-res]");
@@ -590,8 +604,8 @@ async function buscarBase() {
       const b = e.target.closest("[data-base]");
       if (!b) return;
       const item = lista[+b.dataset.base];
-      EX.imagens = [...item.imagens];
-      EX.base = item.id;
+      EX[EX.conj] = item.imagens.slice(0, 2);
+      if (EX.conj === "imagens") EX.base = item.id;
       desenharThumbs();
       toast("Imagens trocadas: salve para valer em todos os treinos");
     };
@@ -599,15 +613,18 @@ async function buscarBase() {
 }
 $("[data-base-buscar]").addEventListener("click", buscarBase);
 $("[data-base-q]").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); buscarBase(); } });
-$("[data-foto]").addEventListener("change", async (e) => {
-  const arq = e.target.files[0], f = $("#dlg-exercicio form");
+// foto própria: vai para a posição (início/fim) do par que está aberto
+$("[data-thumbs]").addEventListener("change", async (e) => {
+  if (!e.target.matches("[data-foto]")) return;
+  const arq = e.target.files[0], f = $("#dlg-exercicio form"), k = +e.target.dataset.foto, conj = EX.conj;
   e.target.value = "";
   if (!arq) return;
   if (!f.id.value) return toast("Digite o nome (ou o ID) antes de enviar a foto");
   const dataurl = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(arq); });
   try {
     const r = await api("/api/exercicio/foto?id=" + encodeURIComponent(f.id.value), { dataurl });
-    EX.imagens = [r.url, ...EX.imagens].slice(0, 4);
+    const l = EX[conj];
+    if (k < l.length) l[k] = r.url; else l.push(r.url);
     desenharThumbs();
     toast("Foto enviada: salve para valer em todos os treinos");
   } catch (err) { $("#dlg-exercicio .erro").textContent = err.message; }
@@ -615,7 +632,7 @@ $("[data-foto]").addEventListener("change", async (e) => {
 enviar("#dlg-exercicio", async (d, id) => {
   const secundarios = [...document.querySelectorAll("[data-secundarios] input:checked")].map((i) => i.value);
   const atual = acharEx(id);
-  await api("/api/exercicio/salvar", { ...d, unilateral: !!d.unilateral, secundarios, imagens: EX.imagens, base: EX.base,
+  await api("/api/exercicio/salvar", { ...d, unilateral: !!d.unilateral, secundarios, imagens: EX.imagens, imagens_f: EX.imagens_f, base: EX.base,
     apelidos: atual ? atual.apelidos : [], novo: !id });
   toast(id ? "Exercício atualizado" : "Exercício criado");
   carregar();

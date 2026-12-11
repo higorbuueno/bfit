@@ -39,6 +39,8 @@
         <label>Personal<select name="personal_id"></select></label>
       </div>
       <small class="dica" data-senha-dica></small>
+      <label>Fotos dos exercícios
+        <select name="fotos"><option value="">Automático (pelo treino: feminino ou masculino)</option><option value="f">Com mulher</option><option value="m">Com homem</option></select></label>
       <label class="check"><input type="checkbox" name="beta_guia"> Modo guia (em teste): ritmo da repetição na tela do exercício</label>
     </div>
     <p class="erro"></p>
@@ -103,12 +105,13 @@
       <label>Músculo (texto que aparece no app)<input name="musculo" maxlength="120"></label>
       <label>Como fazer (usado quando o treino não traz explicação)<textarea name="explicacao" class="curto"></textarea></label>
       <div class="imagens">
-        <b>Imagens</b>
+        <div class="cab-fotos"><b>Fotos (par: início e fim do movimento)</b>
+          <div class="seg-fotos"><button type="button" data-conjunto="imagens">Com homem (padrão)</button><button type="button" data-conjunto="imagens_f">Com mulher</button></div>
+        </div>
         <div class="thumbs" data-thumbs></div>
         <div class="busca-base">
           <input type="search" data-base-q placeholder="Buscar na base (em inglês: squat, row, curl…)">
           <button type="button" class="btn" data-base-buscar>Buscar</button>
-          <label class="btn">Enviar foto<input type="file" accept="image/*" data-foto hidden></label>
         </div>
         <div class="resultados" data-base-res></div>
       </div>
