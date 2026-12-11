@@ -68,8 +68,8 @@
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Split_Squat_with_Dumbbells/1.jpg"
   ],
   "imagens_f": [
-   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/agachamento-bulgaro/f-0.jpg?v=37738",
-   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/agachamento-bulgaro/f-1.jpg?v=37498"
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/agachamento-bulgaro/f-0.jpg?v=63508",
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/agachamento-bulgaro/f-1.jpg?v=64737"
   ],
   "musculo": "Quadríceps e glúteo",
   "explicacao": "Pé de trás apoiado no banco, passo longo e tronco levemente inclinado à frente. Desça até a coxa da frente ficar paralela ao chão e suba empurrando o calcanhar da frente. Erro comum: passo curto demais, que sobrecarrega o joelho da frente.",
@@ -114,7 +114,10 @@
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Barbell_Squat/0.jpg",
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Barbell_Squat/1.jpg"
   ],
-  "imagens_f": [],
+  "imagens_f": [
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/agachamento-livre-barra/f-0.jpg?v=69892",
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/agachamento-livre-barra/f-1.jpg?v=71104"
+  ],
   "musculo": "Quadríceps e glúteo",
   "explicacao": "Barra apoiada no trapézio, pés na largura dos ombros. Desça com o tronco firme e os joelhos seguindo a direção dos pés, suba empurrando o chão. A carga sobe a cada série.",
   "grupo": "Quadríceps",
@@ -313,7 +316,10 @@
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Leg_Extensions/0.jpg",
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Leg_Extensions/1.jpg"
   ],
-  "imagens_f": [],
+  "imagens_f": [
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/cadeira-extensora/f-0.jpg?v=63822",
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/cadeira-extensora/f-1.jpg?v=65779"
+  ],
   "musculo": "Quadríceps (reto femoral e vastos)",
   "explicacao": "Costas coladas no encosto, rolo no tornozelo e eixo alinhado ao joelho. Estenda quase até travar, segure 1 s e desça em 3 s. Erro comum: impulso e quadril saindo do banco.",
   "grupo": "Quadríceps",
@@ -495,8 +501,8 @@
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Dumbbell_Shoulder_Press/1.jpg"
   ],
   "imagens_f": [
-   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/desenvolvimento-halteres/f-0.jpg?v=30572",
-   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/desenvolvimento-halteres/f-1.jpg?v=33705"
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/desenvolvimento-halteres/f-0.jpg?v=63881",
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/desenvolvimento-halteres/f-1.jpg?v=66461"
   ],
   "musculo": "Deltoide anterior e lateral, tríceps",
   "explicacao": "Banco com encosto a 80 a 90°, glúteo, lombar e costas colados, halteres na altura das orelhas e antebraços verticais. Empurre sem bater os halteres e desça em 3 s. Abdômen firme, solte o ar ao subir. Se a lombar arquear, baixe o encosto 5° ou troque pela máquina. Erro comum: arquear a lombar para levantar mais carga.",
@@ -570,8 +576,8 @@
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Side_Lateral_Raise/1.jpg"
   ],
   "imagens_f": [
-   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/elevacao-lateral-halteres/f-0.jpg?v=49578",
-   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/elevacao-lateral-halteres/f-1.jpg?v=48508"
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/elevacao-lateral-halteres/f-0.jpg?v=60912",
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/elevacao-lateral-halteres/f-1.jpg?v=61723"
   ],
   "musculo": "Deltoide lateral",
   "explicacao": "Cotovelos levemente flexionados e halteres ao lado do corpo. Eleve em arco até a altura dos ombros, com o cotovelo um pouco acima da mão, e desça em 2 a 3 s. Erro comum: carga alta demais, que faz balançar e usar o trapézio.",
@@ -1057,8 +1063,8 @@
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Wide-Grip_Lat_Pulldown/1.jpg"
   ],
   "imagens_f": [
-   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/puxada-frontal-aberta/f-0.jpg?v=36671",
-   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/puxada-frontal-aberta/f-1.jpg?v=36444"
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/puxada-frontal-aberta/f-0.jpg?v=62703",
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/puxada-frontal-aberta/f-1.jpg?v=63115"
   ],
   "musculo": "Dorsal e redondo maior",
   "explicacao": "Peito aberto e leve inclinação do tronco para trás. Puxe a barra até a parte alta do peito, levando os cotovelos para baixo e para trás. Solte o ar ao puxar. Erro comum: puxar só com os braços, balançar o tronco e levar a barra atrás do pescoço.",
@@ -1245,7 +1251,10 @@
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/One-Arm_Dumbbell_Row/0.jpg",
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/One-Arm_Dumbbell_Row/1.jpg"
   ],
-  "imagens_f": [],
+  "imagens_f": [
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/remada-unilateral-halter/f-0.jpg?v=64331",
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/remada-unilateral-halter/f-1.jpg?v=65181"
+  ],
   "musculo": "Dorsal e romboides",
   "explicacao": "Uma mão e um joelho apoiados no banco, coluna neutra. Puxe o halter em direção ao quadril, com o cotovelo rente ao corpo, e desça alongando a escápula. Erro comum: girar o tronco para levantar o peso e puxar só com o bíceps.",
   "grupo": "Costas",
@@ -1370,8 +1379,8 @@
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Romanian_Deadlift/1.jpg"
   ],
   "imagens_f": [
-   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/stiff-barra/f-0.jpg?v=44111",
-   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/stiff-barra/f-1.jpg?v=42073"
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/stiff-barra/f-0.jpg?v=63328",
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/stiff-barra/f-1.jpg?v=65209"
   ],
   "musculo": "Posterior de coxa e glúteo",
   "explicacao": "Joelhos levemente flexionados e coluna neutra. Empurre o quadril para trás, com a barra rente às pernas, até sentir o posterior alongar (meio da canela). Volte contraindo o glúteo. Erro comum: arredondar a lombar e afastar a barra do corpo.",
