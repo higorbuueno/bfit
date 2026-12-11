@@ -67,7 +67,10 @@
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Split_Squat_with_Dumbbells/0.jpg",
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Split_Squat_with_Dumbbells/1.jpg"
   ],
-  "imagens_f": [],
+  "imagens_f": [
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/agachamento-bulgaro/f-0.jpg?v=37738",
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/agachamento-bulgaro/f-1.jpg?v=37498"
+  ],
   "musculo": "Quadríceps e glúteo",
   "explicacao": "Pé de trás apoiado no banco, passo longo e tronco levemente inclinado à frente. Desça até a coxa da frente ficar paralela ao chão e suba empurrando o calcanhar da frente. Erro comum: passo curto demais, que sobrecarrega o joelho da frente.",
   "grupo": "Quadríceps",
@@ -491,7 +494,10 @@
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Dumbbell_Shoulder_Press/0.jpg",
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Dumbbell_Shoulder_Press/1.jpg"
   ],
-  "imagens_f": [],
+  "imagens_f": [
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/desenvolvimento-halteres/f-0.jpg?v=30572",
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/desenvolvimento-halteres/f-1.jpg?v=33705"
+  ],
   "musculo": "Deltoide anterior e lateral, tríceps",
   "explicacao": "Banco com encosto a 80 a 90°, glúteo, lombar e costas colados, halteres na altura das orelhas e antebraços verticais. Empurre sem bater os halteres e desça em 3 s. Abdômen firme, solte o ar ao subir. Se a lombar arquear, baixe o encosto 5° ou troque pela máquina. Erro comum: arquear a lombar para levantar mais carga.",
   "grupo": "Ombro anterior",
@@ -648,7 +654,10 @@
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Hanging_Leg_Raise/0.jpg",
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Hanging_Leg_Raise/1.jpg"
   ],
-  "imagens_f": [],
+  "imagens_f": [
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/elevacao-pernas/f-0.jpg?v=40764",
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/elevacao-pernas/f-1.jpg?v=39972"
+  ],
   "musculo": "Abdômen inferior e flexores do quadril",
   "explicacao": "Antebraços apoiados e lombar colada no encosto. Suba as pernas flexionando o quadril e incline a pelve para cima no topo; desça sem balançar. Erro comum: usar impulso e perder a pelve neutra.",
   "grupo": "Abdômen",
@@ -1044,7 +1053,10 @@
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Wide-Grip_Lat_Pulldown/0.jpg",
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Wide-Grip_Lat_Pulldown/1.jpg"
   ],
-  "imagens_f": [],
+  "imagens_f": [
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/puxada-frontal-aberta/f-0.jpg?v=36671",
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/puxada-frontal-aberta/f-1.jpg?v=36444"
+  ],
   "musculo": "Dorsal e redondo maior",
   "explicacao": "Peito aberto e leve inclinação do tronco para trás. Puxe a barra até a parte alta do peito, levando os cotovelos para baixo e para trás. Solte o ar ao puxar. Erro comum: puxar só com os braços, balançar o tronco e levar a barra atrás do pescoço.",
   "grupo": "Costas",
@@ -1332,7 +1344,10 @@
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Russian_Twist/0.jpg",
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Russian_Twist/1.jpg"
   ],
-  "imagens_f": [],
+  "imagens_f": [
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/russian-twist/f-0.jpg?v=51280",
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/russian-twist/f-1.jpg?v=51415"
+  ],
   "musculo": "",
   "explicacao": "",
   "grupo": "Abdômen",
