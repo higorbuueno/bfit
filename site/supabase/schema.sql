@@ -65,3 +65,68 @@ create index if not exists exercicios_sync on public.exercicios (atualizado_em);
 
 -- Fotos próprias dos exercícios (Storage): pasta pública para ler; só o painel (Secret key) envia.
 insert into storage.buckets (id, name, public) values ('exercicios', 'exercicios', true) on conflict (id) do nothing;
+
+-- ============================================================ Aviso de fim do descanso (Web Push)
+-- O celular se inscreve (push_inscricoes). Ao começar o descanso o app marca a hora em avisos_descanso
+-- (avisar_descanso); o pg_cron olha a cada 5 s e, se há aviso vencendo, chama a Edge Function avisar-descanso,
+-- que manda o aviso e apaga a linha. Passo a passo para ligar: site/supabase/PUSH.md
+create table if not exists public.push_inscricoes (
+  endpoint text primary key,
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  inscricao jsonb not null,
+  criado_em timestamptz not null default now()
+);
+alter table public.push_inscricoes enable row level security;
+drop policy if exists "dono" on public.push_inscricoes;
+create policy "dono" on public.push_inscricoes for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+grant select, insert, update, delete on public.push_inscricoes to authenticated;
+revoke all on public.push_inscricoes from anon;
+grant select, insert, update, delete on public.push_inscricoes to service_role;
+create index if not exists push_inscricoes_user on public.push_inscricoes (user_id);
+
+create table if not exists public.avisos_descanso (
+  user_id uuid primary key default auth.uid() references auth.users on delete cascade,
+  quando timestamptz not null,
+  corpo text,
+  teste boolean not null default false
+);
+alter table public.avisos_descanso enable row level security;
+drop policy if exists "dono" on public.avisos_descanso;
+create policy "dono" on public.avisos_descanso for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+grant select, insert, update, delete on public.avisos_descanso to authenticated;
+revoke all on public.avisos_descanso from anon;
+grant select, insert, update, delete on public.avisos_descanso to service_role;
+
+-- O app chama: seg = segundos até acabar o descanso (null = cancelar). A hora é a do servidor (relógio do celular não importa).
+create or replace function public.avisar_descanso(seg integer, corpo text default null, teste boolean default false)
+returns void language plpgsql security invoker set search_path = public as $$
+begin
+  if seg is null then
+    delete from public.avisos_descanso where user_id = auth.uid();
+  else
+    insert into public.avisos_descanso (user_id, quando, corpo, teste)
+    values (auth.uid(), now() + make_interval(secs => greatest(seg, 1)), corpo, teste)
+    on conflict (user_id) do update set quando = excluded.quando, corpo = excluded.corpo, teste = excluded.teste;
+  end if;
+end $$;
+revoke all on function public.avisar_descanso(integer, text, boolean) from public, anon;
+grant execute on function public.avisar_descanso(integer, text, boolean) to authenticated;
+
+create extension if not exists pg_net;
+create extension if not exists pg_cron with schema pg_catalog;
+
+-- Roda a cada 5 s, mas só chama a função quando há aviso vencendo (sem custo no resto do tempo).
+-- URL e segredo ficam no Vault (push.local.sql, gerado por gerar_push.mjs): sem eles, não faz nada.
+create or replace function public.disparar_avisos()
+returns void language plpgsql security definer set search_path = public as $$
+declare url text; segredo text;
+begin
+  if not exists (select 1 from public.avisos_descanso where quando <= now() + interval '2 seconds') then return; end if;
+  select decrypted_secret into url from vault.decrypted_secrets where name = 'bfit_push_url';
+  select decrypted_secret into segredo from vault.decrypted_secrets where name = 'bfit_push_segredo';
+  if url is null or segredo is null then return; end if;
+  perform net.http_post(url := url, body := '{}'::jsonb, timeout_milliseconds := 8000,
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-bfit-segredo', segredo));
+end $$;
+revoke all on function public.disparar_avisos() from public, anon, authenticated;
+select cron.schedule('bfit-avisos-descanso', '5 seconds', 'select public.disparar_avisos()');

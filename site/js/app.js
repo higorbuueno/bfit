@@ -1,5 +1,6 @@
 import { store } from "./store.js";
 import * as P from "./plano.js";
+import { CONFIG } from "../config.js";
 
 const $app = document.getElementById("app");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -779,7 +780,8 @@ function desenharTreino(sem, ds, dia, pags) {
       if (alvo) alvo.scrollIntoView({ behavior: "smooth", block: "center" });
     } else if (!ultimaSerieDoTreino) {
       const seg = ex.descansoSeg || dia.itens[grupo[0]].descansoSeg || 60;
-      iniciarDescanso(seg);
+      const prox = j < ex.series.length - 1 ? `${dia.itens[grupo[0]].nome}, série ${j + 2}` : (dia.itens[grupo[grupo.length - 1] + 1] || {}).nome;
+      iniciarDescanso(seg, prox ? `Próxima: ${prox}` : "Acabou o descanso: próxima série");
       if (grupo.length > 1 && j < ex.series.length - 1) {
         const alvo = $app.querySelector(`.serie[data-i="${grupo[0]}"][data-j="${j + 1}"]`);
         if (alvo) setTimeout(() => alvo.scrollIntoView({ behavior: "smooth", block: "center" }), 200);
@@ -964,6 +966,44 @@ function bipe() {
     o.start(somCtx.currentTime + t); o.stop(somCtx.currentTime + t + 0.22);
   });
 }
+// ---- aviso de fim do descanso no celular (Web Push pelo servidor; ligado por aparelho em Ajustes)
+const pushSuportado = () => store.modo === "nuvem" && !!CONFIG.VAPID_PUBLICA && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const avisoLigado = () => pushSuportado() && store.user && prefs().aviso === store.user.id && Notification.permission === "granted";
+const ehIphone = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
+async function ativarAviso() {
+  if ((await Notification.requestPermission()) !== "granted") return toast("Sem permissão: libere as notificações deste site", 3500);
+  const reg = await navigator.serviceWorker.ready;
+  const chave = Uint8Array.from(atob(CONFIG.VAPID_PUBLICA.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+  let insc;
+  try { insc = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chave }); }
+  catch { // inscrição antiga com outra chave: refaz
+    const velha = await reg.pushManager.getSubscription();
+    if (velha) await velha.unsubscribe();
+    insc = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chave });
+  }
+  await store.pushSalvar(insc);
+  salvarPrefs({ aviso: store.user.id });
+  toast("Aviso ligado neste celular");
+}
+async function desligarAviso() {
+  salvarPrefs({ aviso: null });
+  const reg = await navigator.serviceWorker.getRegistration();
+  const insc = reg && (await reg.pushManager.getSubscription());
+  if (insc) { await store.pushTirar(insc.endpoint); await insc.unsubscribe(); }
+}
+function blocoAviso() {
+  if (store.modo !== "nuvem") return "";
+  let corpo;
+  if (!pushSuportado()) corpo = `<p class="dica">${ehIphone() ? "No iPhone, o aviso só funciona com o app na tela de início: toque em Compartilhar › Adicionar à Tela de Início e abra o BFIT por lá." : "Este navegador não recebe avisos. Use o Chrome (ou instale o app na tela inicial)."}</p>`;
+  else if (Notification.permission === "denied") corpo = `<p class="dica">As notificações deste site estão bloqueadas. Libere nas configurações do navegador e volte aqui.</p>`;
+  else if (avisoLigado()) corpo = `<p class="dica">Ligado neste celular: com o app fechado ou a tela bloqueada, chega um aviso quando o descanso acabar.</p>
+        <button class="btn fantasma" data-aviso="testar">Testar (chega em 10 s)</button>
+        <button class="btn fantasma" data-aviso="desligar">Desligar</button>`;
+  else corpo = `<p class="dica">Receba um aviso quando o descanso acabar, mesmo com o app fechado ou a tela bloqueada.</p>
+        <button class="btn primario" data-aviso="ligar">Ligar aviso</button>`;
+  return `<h2 class="secao">Aviso de descanso</h2><div class="cartao">${corpo}</div>`;
+}
+
 // bipe curto do modo guia: agudo na subida, grave na descida, médio no "segura"
 function bipeFase(dir) {
   if (!somCtx) return;
@@ -978,9 +1018,10 @@ function bipeFase(dir) {
 const T = JSON.parse(sessionStorage.getItem("tr.descanso") || "null") || { fim: 0, total: 0 };
 const $desc = document.getElementById("descanso");
 const $pular = $desc.querySelector(".pular");
-function iniciarDescanso(seg) {
+function iniciarDescanso(seg, corpo = "") {
   pararGuia();
-  T.fim = Date.now() + seg * 1000; T.total = seg; T.avisado = false;
+  T.fim = Date.now() + seg * 1000; T.total = seg; T.avisado = false; T.corpo = corpo;
+  if (avisoLigado()) store.avisarDescanso(seg, corpo);
   sessionStorage.setItem("tr.descanso", JSON.stringify(T));
   $desc.classList.remove("acabou");
   $pular.textContent = "Pular";
@@ -988,7 +1029,9 @@ function iniciarDescanso(seg) {
   document.body.classList.add("com-descanso");
   tickDescanso();
 }
-function pararDescanso() { T.fim = 0; sessionStorage.removeItem("tr.descanso"); $desc.classList.remove("on", "acabou"); document.body.classList.remove("com-descanso"); }
+function pararDescanso() {
+  if (T.fim && Date.now() < T.fim - 1500 && avisoLigado()) store.avisarDescanso(null); // pulou antes do fim: cancela o aviso
+  T.fim = 0; sessionStorage.removeItem("tr.descanso"); $desc.classList.remove("on", "acabou"); document.body.classList.remove("com-descanso"); }
 function tickDescanso() {
   if (!T.fim) return;
   const rest = Math.ceil((T.fim - Date.now()) / 1000);
@@ -1022,6 +1065,7 @@ $desc.addEventListener("click", (e) => {
   const v = b.dataset.d;
   if (v === "pular") return pararDescanso();
   T.fim = Math.max(Date.now() + 5000, T.fim + +v * 1000); T.total = Math.max(T.total, Math.ceil((T.fim - Date.now()) / 1000)); T.avisado = false;
+  if (avisoLigado()) store.avisarDescanso(Math.ceil((T.fim - Date.now()) / 1000), T.corpo);
   $desc.classList.remove("acabou");
   $pular.textContent = "Pular";
   sessionStorage.setItem("tr.descanso", JSON.stringify(T));
@@ -1188,6 +1232,8 @@ function telaAjustes() {
         <button class="btn fantasma" data-exp="copiar">Copiar texto</button>
       </div>`}
 
+      ${blocoAviso()}
+
       <h2 class="secao">Conta</h2>
       <div class="cartao">
         <form id="f-nome" class="linha-nome">
@@ -1220,7 +1266,16 @@ function telaAjustes() {
     } catch (e) { if (e.name !== "AbortError") alert("Não deu para exportar: " + e.message); }
   }));
   ligarNome(document.getElementById("f-nome"), () => toast("Nome salvo"));
-  $app.querySelector("[data-sair]").addEventListener("click", async () => { await store.sair(); S.planoRec = S.plano = null; location.hash = "#/"; render(); });
+  $app.querySelectorAll("[data-aviso]").forEach((b) => b.addEventListener("click", async () => {
+    b.disabled = true;
+    try {
+      if (b.dataset.aviso === "ligar") await ativarAviso();
+      if (b.dataset.aviso === "desligar") { await desligarAviso(); toast("Aviso desligado"); }
+      if (b.dataset.aviso === "testar") { await store.avisarDescanso(10, "Teste: o aviso de descanso está funcionando", true); toast("Pode bloquear a tela: o aviso chega em uns 10 s", 4000); }
+    } catch (e) { toast("Não deu: " + e.message, 4000); }
+    telaAjustes();
+  }));
+  $app.querySelector("[data-sair]").addEventListener("click", async () => { if (avisoLigado()) await desligarAviso().catch(() => {}); await store.sair(); S.planoRec = S.plano = null; location.hash = "#/"; render(); });
 }
 
 // ---------------------------------------------------------------- rotas

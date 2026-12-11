@@ -1,5 +1,5 @@
 // Funciona offline: o app fica guardado no celular e as fotos dos exercícios também, depois da primeira vez.
-const VERSAO = "treino-v12";
+const VERSAO = "treino-v13";
 const APP = ["./", "index.html", "css/app.css", "js/app.js", "js/store.js", "js/plano.js", "config.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -7,6 +7,25 @@ self.addEventListener("install", (e) => {
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSAO && k !== "fotos").map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+// Aviso de fim do descanso (Web Push, mandado pelo servidor). Com o app aberto na tela, o próprio app já apita:
+// a notificação sai em silêncio e some na hora (o iPhone exige mostrar uma a cada aviso recebido).
+self.addEventListener("push", (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch {}
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(async (cs) => {
+    const aberto = !d.teste && cs.some((c) => c.visibilityState === "visible");
+    await self.registration.showNotification(d.titulo || "Bora! 💪", {
+      body: d.corpo || "Acabou o descanso: próxima série", tag: "descanso", renotify: !aberto, silent: aberto,
+      icon: "icons/icon-192.png", badge: "icons/icon-192.png", vibrate: aberto ? [] : [250, 120, 250],
+    });
+    if (aberto) (await self.registration.getNotifications({ tag: "descanso" })).forEach((n) => n.close());
+  }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((cs) => (cs[0] ? cs[0].focus() : self.clients.openWindow("./"))));
 });
 
 self.addEventListener("fetch", (e) => {

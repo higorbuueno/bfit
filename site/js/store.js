@@ -37,6 +37,18 @@ export const store = {
   estadoSync: "ok", // ok | pendente | enviando | offline | erro
   ouvir(f) { ouvintes.add(f); return () => ouvintes.delete(f); },
   get user() { return user; },
+  // ---- aviso de fim do descanso (Web Push): inscrição do celular e hora do aviso, no servidor
+  async pushSalvar(insc) {
+    const j = insc.toJSON();
+    const { error } = await sb.from("push_inscricoes").upsert({ endpoint: j.endpoint, user_id: user.id, inscricao: j });
+    if (error) throw new Error(semTabela(error) ? "o aviso ainda não foi ligado no servidor" : error.message);
+  },
+  async pushTirar(endpoint) { if (sb) await sb.from("push_inscricoes").delete().eq("endpoint", endpoint); },
+  // seg = segundos até acabar o descanso; null cancela. Sem rede: segue sem aviso (o app ainda apita se estiver aberto).
+  avisarDescanso(seg, corpo = null, teste = false) {
+    if (!sb) return Promise.resolve();
+    return sb.rpc("avisar_descanso", { seg, corpo, teste }).then(({ error }) => { if (error) console.warn("aviso:", error.message); }, () => {});
+  },
   // catálogo de exercícios (o mesmo para todos): {ex_id: {nome, imagens, grupo, ...}}
   catalogo() { return LS.get("tr.catalogo", { itens: {} }).itens; },
 

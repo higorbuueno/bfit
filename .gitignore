@@ -9,3 +9,4 @@ admin/.cache/
 
 # Configurações locais do Claude Code
 .claude/settings.local.json
+site/supabase/*.local.*
