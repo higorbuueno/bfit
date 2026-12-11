@@ -321,17 +321,17 @@ def exercicios_do_plano(plano):
 
 
 def usos_exercicios():
-    """{ex_id: quantos treinos ativos usam}."""
+    """{ex_id: {user_id dos alunos com treino ativo que usa o exercício}}."""
     n = {}
     for p in tabela("planos"):
         if (p["dados"] or {}).get("ativo"):
             for i in {e.get("ex_id") for e in exercicios_do_plano(p["dados"]["plano"]) if e.get("ex_id")}:
-                n[i] = n.get(i, 0) + 1
+                n.setdefault(i, set()).add(p["user_id"])
     return n
 
 
 def excluir_exercicio(eid):
-    n = usos_exercicios().get(eid, 0)
+    n = len(usos_exercicios().get(eid, ()))
     if n:
         raise RuntimeError("Esse exercício está em %d treino%s ativo%s. Troque nos treinos antes de excluir." % (n, "" if n == 1 else "s", "" if n == 1 else "s"))
     supa("PATCH", "/rest/v1/exercicios?id=eq." + Q(eid), {"excluido": True, "atualizado_em": agora()}, {"Prefer": "return=minimal"})
@@ -669,7 +669,7 @@ def painel():
     exportar_catalogo(cat)  # o arquivo do agente fica sempre igual ao Supabase
     usos = usos_exercicios() if cat else {}
     return {
-        "catalogo": None if cat is None else sorted([{**c, "usos": usos.get(i, 0)} for i, c in cat.items()], key=lambda c: chave_nome(c["nome"])),
+        "catalogo": None if cat is None else sorted([{**c, "usos": len(usos.get(i, ())), "alunos": sorted(usos.get(i, ()))} for i, c in cat.items()], key=lambda c: chave_nome(c["nome"])),
         "opcoes_ex": OPCOES_EX,
         "semente": len(json.load(open(CATALOGO_ARQ, encoding="utf8"))) if cat == {} and os.path.exists(CATALOGO_ARQ) else 0,
         "alunos": [resumo(u, planos, sessoes, pedidos) for u in sorted(us, key=lambda u: u.get("created_at", ""))],

@@ -288,6 +288,8 @@ function telaExercicios(params) {
   const semente = !S.catalogo.length && S.semente ? `<div class="aviso semente"><span>Catálogo vazio. O arquivo <b>catalogo/exercicios.json</b> tem ${plural(S.semente, "exercício categorizado", "exercícios categorizados")}: envie e os treinos atuais já ficam ligados a ele.</span>${botao("semente", "", "Enviar catálogo inicial", "pri")}</div>` : "";
   return cabecalho("Exercícios", `<span id="contagem-ex"></span>`, `
       <input id="busca-ex" type="search" placeholder="Buscar nome ou ID…" value="${esc(S.buscaEx)}">
+      ${select("filtro-pe", [["", "Todos os personais"], ...S.personais.map((p) => [p.id, p.nome]), ...(S.alunos.some((a) => !a.personal_id) ? [["sem", "Sem personal"]] : [])], params.get("p") || "")}
+      ${select("filtro-a", [["", "Todos os alunos"], ...alunosDoFiltro(params.get("p") || "").map((a) => [a.id, a.nome])], params.get("a") || "")}
       ${select("filtro-g", grupos, params.get("g") || "")}
       <button class="btn pri" data-acao="novo-exercicio">${ic("mais")} Novo exercício</button>`) + semente + `
     <div class="grade ex" role="table" aria-label="Exercícios">
@@ -297,9 +299,17 @@ function telaExercicios(params) {
     </div>`;
 }
 
+// alunos do personal escolhido no filtro ("sem" = sem personal), em ordem de nome
+const alunosDoFiltro = (p) => S.alunos.filter((a) => !p || (p === "sem" ? !a.personal_id : a.personal_id === p))
+  .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+
 function listarExercicios() {
-  const g = rota().params.get("g") || "", q = S.buscaEx.trim().toLowerCase();
+  const { params } = rota();
+  const g = params.get("g") || "", p = params.get("p") || "", al = params.get("a") || "", q = S.buscaEx.trim().toLowerCase();
+  // personal: exercícios do treino ativo de algum aluno dele; aluno: só os do treino dele
+  const quem = al ? new Set([al]) : p ? new Set(alunosDoFiltro(p).map((a) => a.id)) : null;
   const lista = S.catalogo.filter((c) => !g || c.grupo === g)
+    .filter((c) => !quem || (c.alunos || []).some((id) => quem.has(id)))
     .filter((c) => !q || `${c.nome} ${c.id} ${(c.apelidos || []).join(" ")}`.toLowerCase().includes(q));
   $("#contagem-ex").textContent = lista.length === S.catalogo.length ? plural(S.catalogo.length, "exercício", "exercícios") : `${lista.length} de ${S.catalogo.length}`;
   $("#linhas-ex").innerHTML = lista.map((c) => `<div class="linha" role="row">
@@ -316,7 +326,15 @@ function ligarExercicios() {
   if (S.catalogo === null) return;
   listarExercicios();
   $("#busca-ex").addEventListener("input", (e) => { S.buscaEx = e.target.value; listarExercicios(); });
-  $("#filtro-g").addEventListener("change", (e) => { location.hash = "#/exercicios" + (e.target.value ? "?g=" + encodeURIComponent(e.target.value) : ""); });
+  // filtros no endereço (#/exercicios?p=&a=&g=); trocar o personal limpa o aluno
+  const filtrar = (muda) => {
+    const ps = new URLSearchParams(rota().params);
+    for (const [k, v] of Object.entries(muda)) v ? ps.set(k, v) : ps.delete(k);
+    location.hash = "#/exercicios" + (ps.toString() ? "?" + ps : "");
+  };
+  $("#filtro-pe").addEventListener("change", (e) => filtrar({ p: e.target.value, a: "" }));
+  $("#filtro-a").addEventListener("change", (e) => filtrar({ a: e.target.value }));
+  $("#filtro-g").addEventListener("change", (e) => filtrar({ g: e.target.value }));
 }
 
 // ============================================================ 6. Carregar e desenhar
