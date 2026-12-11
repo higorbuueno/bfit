@@ -1,0 +1,1437 @@
+[
+ {
+  "id": "abdominal-declinado",
+  "nome": "Abdominal no banco declinado",
+  "base": "Decline_Crunch",
+  "imagens": [
+   "Decline_Crunch/0.jpg",
+   "Decline_Crunch/1.jpg"
+  ],
+  "musculo": "Abdômen",
+  "explicacao": "Pés presos, suba enrolando o tronco até a metade do caminho e desça devagar. Não puxe o pescoço.",
+  "grupo": "Abdômen",
+  "secundarios": [],
+  "equipamento": "Peso corporal",
+  "padrao": "Core",
+  "tipo": "",
+  "unilateral": false,
+  "apelidos": []
+ },
+ {
+  "id": "abdominal-remador",
+  "nome": "Abdominal remador",
+  "base": "Jackknife_Sit-Up",
+  "imagens": [
+   "Jackknife_Sit-Up/0.jpg",
+   "Jackknife_Sit-Up/1.jpg"
+  ],
+  "musculo": "Abdômen",
+  "explicacao": "Deitada, traga joelhos e tronco ao mesmo tempo em direção ao centro e volte estendendo devagar.",
+  "grupo": "Abdômen",
+  "secundarios": [],
+  "equipamento": "Peso corporal",
+  "padrao": "Core",
+  "tipo": "",
+  "unilateral": false,
+  "apelidos": []
+ },
+ {
+  "id": "abdominal-supra",
+  "nome": "Abdominal supra",
+  "base": "Crunches",
+  "imagens": [
+   "Crunches/0.jpg",
+   "Crunches/1.jpg"
+  ],
+  "musculo": "Abdômen (reto abdominal)",
+  "explicacao": "Joelhos dobrados, suba só até as escápulas saírem do chão, soltando o ar. Não puxe o pescoço.",
+  "grupo": "Abdômen",
+  "secundarios": [],
+  "equipamento": "Peso corporal",
+  "padrao": "Core",
+  "tipo": "",
+  "unilateral": false,
+  "apelidos": []
+ },
+ {
+  "id": "agachamento-bulgaro",
+  "nome": "Agachamento búlgaro",
+  "base": "Split_Squat_with_Dumbbells",
+  "imagens": [
+   "Split_Squat_with_Dumbbells/0.jpg",
+   "Split_Squat_with_Dumbbells/1.jpg"
+  ],
+  "musculo": "Quadríceps e glúteo",
+  "explicacao": "Pé de trás apoiado no banco, passo longo e tronco levemente inclinado à frente. Desça até a coxa da frente ficar paralela ao chão e suba empurrando o calcanhar da frente. Erro comum: passo curto demais, que sobrecarrega o joelho da frente.",
+  "grupo": "Quadríceps",
+  "secundarios": [
+   "Glúteo"
+  ],
+  "equipamento": "Halter",
+  "padrao": "Afundo",
+  "tipo": "Composto",
+  "unilateral": true,
+  "apelidos": []
+ },
+ {
+  "id": "agachamento-dividido-smith",
+  "nome": "Agachamento dividido na Smith",
+  "base": "",
+  "imagens": [],
+  "musculo": "Quadríceps e glúteo (unilateral)",
+  "explicacao": "Semanas 1 e 2: SEM barra, segurando num apoio fixo (a própria Smith ou um suporte), só com o peso do corpo. A partir da semana 3, só carregue a barra se não houver nenhuma queixa na lombar, começando leve. Pé da frente à frente da barra para o joelho ficar alinhado ao pé, tronco ereto. Desça em 3 s até o joelho de trás quase tocar o chão e suba pelo calcanhar da frente. Se sentir a lombar, volte a fazer sem barra.",
+  "grupo": "Quadríceps",
+  "secundarios": [
+   "Glúteo"
+  ],
+  "equipamento": "Smith",
+  "padrao": "Afundo",
+  "tipo": "Composto",
+  "unilateral": true,
+  "apelidos": [
+   "Agachamento dividido na Smith (unilateral com apoio)"
+  ]
+ },
+ {
+  "id": "agachamento-livre-barra",
+  "nome": "Agachamento livre com barra",
+  "base": "Barbell_Squat",
+  "imagens": [
+   "Barbell_Squat/0.jpg",
+   "Barbell_Squat/1.jpg"
+  ],
+  "musculo": "Quadríceps e glúteo",
+  "explicacao": "Barra apoiada no trapézio, pés na largura dos ombros. Desça com o tronco firme e os joelhos seguindo a direção dos pés, suba empurrando o chão. A carga sobe a cada série.",
+  "grupo": "Quadríceps",
+  "secundarios": [
+   "Glúteo",
+   "Adutores"
+  ],
+  "equipamento": "Barra",
+  "padrao": "Agachar",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": []
+ },
+ {
+  "id": "agachamento-pendulo",
+  "nome": "Agachamento pêndulo",
+  "base": "Hack_Squat",
+  "imagens": [
+   "Hack_Squat/0.jpg",
+   "Hack_Squat/1.jpg"
+  ],
+  "musculo": "Quadríceps",
+  "explicacao": "Costas apoiadas, pés no meio da plataforma. Desça fundo e controlado, sem tirar o quadril do apoio, e suba sem travar os joelhos. (Foto aproximada: hack squat.)",
+  "grupo": "Quadríceps",
+  "secundarios": [
+   "Glúteo"
+  ],
+  "equipamento": "Máquina",
+  "padrao": "Agachar",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": [
+   "Agachamento pêndulo (aparelho 39)"
+  ]
+ },
+ {
+  "id": "agachamento-smith",
+  "nome": "Agachamento no Smith",
+  "base": "Smith_Machine_Squat",
+  "imagens": [
+   "Smith_Machine_Squat/0.jpg",
+   "Smith_Machine_Squat/1.jpg"
+  ],
+  "musculo": "Quadríceps e glúteo",
+  "explicacao": "Pés um pouco à frente da barra, na largura dos ombros, barra no trapézio e core firme. Desça em 2 a 3 s até as coxas ficarem paralelas ou mais fundo, sem tirar o calcanhar do chão, e suba empurrando o chão. Inspire ao descer, solte o ar ao subir. Erro comum: joelhos para dentro e descer curto.",
+  "grupo": "Quadríceps",
+  "secundarios": [
+   "Glúteo"
+  ],
+  "equipamento": "Smith",
+  "padrao": "Agachar",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": []
+ },
+ {
+  "id": "agachamento-sumo",
+  "nome": "Agachamento sumô",
+  "base": "Plie_Dumbbell_Squat",
+  "imagens": [
+   "Plie_Dumbbell_Squat/0.jpg",
+   "Plie_Dumbbell_Squat/1.jpg"
+  ],
+  "musculo": "Glúteo, adutores e quadríceps",
+  "explicacao": "Pés bem afastados e virados para fora, peso entre as pernas. Desça com o tronco reto e os joelhos abrindo na direção dos pés. A carga sobe a cada série.",
+  "grupo": "Glúteo",
+  "secundarios": [
+   "Adutores",
+   "Quadríceps"
+  ],
+  "equipamento": "Halter",
+  "padrao": "Agachar",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": []
+ },
+ {
+  "id": "alongamento-do-mundo",
+  "nome": "Alongamento do mundo",
+  "base": "Worlds_Greatest_Stretch",
+  "imagens": [
+   "Worlds_Greatest_Stretch/0.jpg",
+   "Worlds_Greatest_Stretch/1.jpg"
+  ],
+  "musculo": "Quadril, torácica e posterior (preparação)",
+  "explicacao": "Passo longo à frente, mão do lado oposto no chão, gire o tronco abrindo o braço para o teto e acompanhe com o olhar. Respire fundo, 2 s no topo. Não conta como série de trabalho. Erro comum: girar pela lombar em vez de pela torácica.",
+  "grupo": "Mobilidade",
+  "secundarios": [],
+  "equipamento": "Peso corporal",
+  "padrao": "Mobilidade",
+  "tipo": "",
+  "unilateral": false,
+  "apelidos": [
+   "Mobilidade: alongamento do mundo (quadril e torácica)"
+  ]
+ },
+ {
+  "id": "barra-fixa-pronada",
+  "nome": "Barra fixa pronada",
+  "base": "Pullups",
+  "imagens": [
+   "Pullups/0.jpg",
+   "Pullups/1.jpg"
+  ],
+  "musculo": "Dorsal largo, redondo maior e bíceps",
+  "explicacao": "Pegada pronada um pouco além dos ombros, escápulas para baixo antes de subir, abdômen firme (sem arquear a lombar nem balançar). Suba o queixo acima da barra levando os cotovelos ao bolso e desça em 3 s. Não passa de 6? Use a máquina assistida ou a puxada alta.",
+  "grupo": "Costas",
+  "secundarios": [
+   "Bíceps"
+  ],
+  "equipamento": "Peso corporal",
+  "padrao": "Puxar vertical",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": [
+   "Barra fixa pronada (com peso se passar de 10)"
+  ]
+ },
+ {
+  "id": "bird-dog",
+  "nome": "Bird dog (quatro apoios)",
+  "base": "",
+  "imagens": [],
+  "musculo": "Lombar profunda, glúteo e ombro (estabilizador)",
+  "explicacao": "Quatro apoios, coluna neutra. Estenda braço e perna opostos até a altura do tronco (sem ir além), segure 5 a 8 s sem a lombar arquear nem o quadril girar e volte. Dica: imagine um copo de água nas costas. Progressão: pausa maior, depois caneleira leve.",
+  "grupo": "Abdômen",
+  "secundarios": [
+   "Lombar",
+   "Glúteo"
+  ],
+  "equipamento": "Peso corporal",
+  "padrao": "Core",
+  "tipo": "",
+  "unilateral": true,
+  "apelidos": [
+   "Bird dog, quatro apoios (Big 3)"
+  ]
+ },
+ {
+  "id": "cadeira-abdutora",
+  "nome": "Cadeira abdutora",
+  "base": "Thigh_Abductor",
+  "imagens": [
+   "Thigh_Abductor/0.jpg",
+   "Thigh_Abductor/1.jpg"
+  ],
+  "musculo": "Glúteo médio e mínimo",
+  "explicacao": "Costas coladas, tronco ligeiramente inclinado à frente para trabalhar mais o glúteo. Abra em 1 s, segure 1 s e volte em 3 s. Erro comum: usar impulso e tirar o quadril do banco.",
+  "grupo": "Glúteo",
+  "secundarios": [],
+  "equipamento": "Máquina",
+  "padrao": "Abdução de quadril",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": [
+   "Cadeira abdutora (glúteo médio, 2º estímulo da semana)",
+   "Cadeira abdutora (glúteo médio)",
+   "Cadeira abdutora (aparelho 27)"
+  ]
+ },
+ {
+  "id": "cadeira-adutora",
+  "nome": "Cadeira adutora",
+  "base": "Thigh_Adductor",
+  "imagens": [
+   "Thigh_Adductor/0.jpg",
+   "Thigh_Adductor/1.jpg"
+  ],
+  "musculo": "Adutores (parte interna da coxa)",
+  "explicacao": "Costas no encosto, feche as pernas com controle, segure 1 s e volte devagar.",
+  "grupo": "Adutores",
+  "secundarios": [],
+  "equipamento": "Máquina",
+  "padrao": "Adução de quadril",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": []
+ },
+ {
+  "id": "cadeira-extensora",
+  "nome": "Cadeira extensora",
+  "base": "Leg_Extensions",
+  "imagens": [
+   "Leg_Extensions/0.jpg",
+   "Leg_Extensions/1.jpg"
+  ],
+  "musculo": "Quadríceps (reto femoral e vastos)",
+  "explicacao": "Costas coladas no encosto, rolo no tornozelo e eixo alinhado ao joelho. Estenda quase até travar, segure 1 s e desça em 3 s. Erro comum: impulso e quadril saindo do banco.",
+  "grupo": "Quadríceps",
+  "secundarios": [],
+  "equipamento": "Máquina",
+  "padrao": "Extensão de joelho",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": [
+   "Cadeira extensora (pausa em cima)",
+   "Cadeira extensora (aparelho 25)"
+  ]
+ },
+ {
+  "id": "cadeira-flexora",
+  "nome": "Cadeira flexora",
+  "base": "Seated_Leg_Curl",
+  "imagens": [
+   "Seated_Leg_Curl/0.jpg",
+   "Seated_Leg_Curl/1.jpg"
+  ],
+  "musculo": "Posterior de coxa (alongado)",
+  "explicacao": "Quadril encaixado, rolo acima do calcanhar. Flexione até o fim, segure 1 s e volte em 3 s com alongamento completo. Erro comum: subir o quadril e fazer repetição curta.",
+  "grupo": "Posterior de coxa",
+  "secundarios": [],
+  "equipamento": "Máquina",
+  "padrao": "Flexão de joelho",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": [
+   "Cadeira flexora sentada",
+   "Cadeira flexora (aparelho 24)"
+  ]
+ },
+ {
+  "id": "caminhada-fazendeiro",
+  "nome": "Caminhada do fazendeiro",
+  "base": "",
+  "imagens": [],
+  "musculo": "Core, trapézio e antebraço (anti-flexão lateral)",
+  "explicacao": "Halteres moderados, ombros para baixo, tronco alto, passos curtos e firmes, abdômen travado sem prender a respiração. Comece com cerca de 20% do peso corporal no total (10% em cada mão) e suba só 2 kg quando fizer as 2 séries com postura perfeita. Sem cinto. Erro comum: inclinar o tronco ou ir pesado demais.",
+  "grupo": "Abdômen",
+  "secundarios": [
+   "Trapézio",
+   "Antebraço"
+  ],
+  "equipamento": "Halter",
+  "padrao": "Carregar",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": [
+   "Caminhada do fazendeiro (carregada leve)"
+  ]
+ },
+ {
+  "id": "coice-polia",
+  "nome": "Coice na polia",
+  "base": "One-Legged_Cable_Kickback",
+  "imagens": [
+   "One-Legged_Cable_Kickback/0.jpg",
+   "One-Legged_Cable_Kickback/1.jpg"
+  ],
+  "musculo": "Glúteo máximo",
+  "explicacao": "Tornozeleira no cabo baixo, mãos apoiadas e tronco levemente inclinado. Estenda o quadril levando a perna para trás e aperte o glúteo por 1 s; volte devagar. Erro comum: arquear a lombar para subir mais a perna.",
+  "grupo": "Glúteo",
+  "secundarios": [],
+  "equipamento": "Polia",
+  "padrao": "Extensão de quadril",
+  "tipo": "Isolado",
+  "unilateral": true,
+  "apelidos": [
+   "Coice no cabo",
+   "Extensão de quadril no crossover (coice) (aparelho 45)"
+  ]
+ },
+ {
+  "id": "crossover-baixo-alto",
+  "nome": "Crossover baixo para alto",
+  "base": "Low_Cable_Crossover",
+  "imagens": [
+   "Low_Cable_Crossover/0.jpg",
+   "Low_Cable_Crossover/1.jpg"
+  ],
+  "musculo": "Peitoral superior (cabeça clavicular)",
+  "explicacao": "Polias baixas, um passo à frente, tronco levemente inclinado e abdômen firme. Cotovelos semiflexionados, leve as mãos em arco até a altura do queixo, aperte 1 s e volte controlando. Erro comum: transformar em supino ou rosca.",
+  "grupo": "Peito",
+  "secundarios": [
+   "Ombro anterior"
+  ],
+  "equipamento": "Polia",
+  "padrao": "Adução horizontal",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": [
+   "Crossover baixo para alto na polia"
+  ]
+ },
+ {
+  "id": "crucifixo-inverso-maquina",
+  "nome": "Crucifixo inverso na máquina",
+  "base": "Reverse_Machine_Flyes",
+  "imagens": [
+   "Reverse_Machine_Flyes/0.jpg",
+   "Reverse_Machine_Flyes/1.jpg"
+  ],
+  "musculo": "Deltoide posterior",
+  "explicacao": "Peito apoiado, pegada neutra. Abra os braços em arco até a linha dos ombros, cotovelos levemente flexionados, aperte 1 s e volte controlando. Erro comum: fechar as escápulas em vez de abrir os braços.",
+  "grupo": "Ombro posterior",
+  "secundarios": [
+   "Costas"
+  ],
+  "equipamento": "Máquina",
+  "padrao": "Abdução horizontal",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": [
+   "Crucifixo inverso na máquina (aparelho 12)"
+  ]
+ },
+ {
+  "id": "curl-up-modificado",
+  "nome": "Curl-up modificado",
+  "base": "",
+  "imagens": [],
+  "musculo": "Reto abdominal com coluna rígida (estabilizador)",
+  "explicacao": "Deitado, um joelho flexionado e a outra perna esticada, mãos sob a curvatura da lombar (mantém a coluna neutra). Eleve só a cabeça e os ombros uns centímetros, sem flexionar a coluna, segure 7 s respirando e volte. Pirâmide descendente (8, 6, 4 repetições). Erro comum: puxar o queixo ou achatar a lombar no chão.",
+  "grupo": "Abdômen",
+  "secundarios": [],
+  "equipamento": "Peso corporal",
+  "padrao": "Core",
+  "tipo": "",
+  "unilateral": false,
+  "apelidos": [
+   "Curl-up modificado (Big 3)"
+  ]
+ },
+ {
+  "id": "dead-bug",
+  "nome": "Dead bug",
+  "base": "Dead_Bug",
+  "imagens": [
+   "Dead_Bug/0.jpg",
+   "Dead_Bug/1.jpg"
+  ],
+  "musculo": "Core profundo, anti-extensão",
+  "explicacao": "Deitado, quadril e joelhos a 90°, braços ao teto, lombar levemente colada no chão (sem esmagar). Estenda braço e perna opostos devagar (3 s) sem a lombar descolar e volte. Se a lombar levantar, reduza a amplitude. Progressão: caneleiras leves.",
+  "grupo": "Abdômen",
+  "secundarios": [],
+  "equipamento": "Peso corporal",
+  "padrao": "Core",
+  "tipo": "",
+  "unilateral": false,
+  "apelidos": [
+   "Dead bug (anti-extensão)"
+  ]
+ },
+ {
+  "id": "desenvolvimento-halteres",
+  "nome": "Desenvolvimento com halteres sentado",
+  "base": "Seated_Dumbbell_Press",
+  "imagens": [
+   "Dumbbell_Shoulder_Press/0.jpg",
+   "Dumbbell_Shoulder_Press/1.jpg"
+  ],
+  "musculo": "Deltoide anterior e lateral, tríceps",
+  "explicacao": "Banco com encosto a 80 a 90°, glúteo, lombar e costas colados, halteres na altura das orelhas e antebraços verticais. Empurre sem bater os halteres e desça em 3 s. Abdômen firme, solte o ar ao subir. Se a lombar arquear, baixe o encosto 5° ou troque pela máquina. Erro comum: arquear a lombar para levantar mais carga.",
+  "grupo": "Ombro anterior",
+  "secundarios": [
+   "Ombro lateral",
+   "Tríceps"
+  ],
+  "equipamento": "Halter",
+  "padrao": "Empurrar vertical",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": [
+   "Desenvolvimento com halteres sentado (encosto reto)",
+   "Desenvolvimento com halteres sentada"
+  ]
+ },
+ {
+  "id": "desenvolvimento-maquina",
+  "nome": "Desenvolvimento na máquina",
+  "base": "Machine_Shoulder_Military_Press",
+  "imagens": [
+   "Machine_Shoulder_Military_Press/0.jpg",
+   "Machine_Shoulder_Military_Press/1.jpg"
+  ],
+  "musculo": "Ombros (deltoide anterior e lateral)",
+  "explicacao": "Costas no encosto, empurre as alças para cima sem travar os cotovelos e desça até a altura das orelhas.",
+  "grupo": "Ombro anterior",
+  "secundarios": [
+   "Ombro lateral",
+   "Tríceps"
+  ],
+  "equipamento": "Máquina",
+  "padrao": "Empurrar vertical",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": []
+ },
+ {
+  "id": "elevacao-frontal-halteres",
+  "nome": "Elevação frontal com halteres",
+  "base": "Front_Dumbbell_Raise",
+  "imagens": [
+   "Front_Dumbbell_Raise/0.jpg",
+   "Front_Dumbbell_Raise/1.jpg"
+  ],
+  "musculo": "Deltoide anterior",
+  "explicacao": "Braços quase estendidos, suba até a altura dos ombros sem balançar o tronco e desça devagar.",
+  "grupo": "Ombro anterior",
+  "secundarios": [],
+  "equipamento": "Halter",
+  "padrao": "Flexão de ombro",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": [
+   "Elevação frontal",
+   "Elevação frontal alternada"
+  ]
+ },
+ {
+  "id": "elevacao-lateral-halteres",
+  "nome": "Elevação lateral com halteres",
+  "base": "Side_Lateral_Raise",
+  "imagens": [
+   "Side_Lateral_Raise/0.jpg",
+   "Side_Lateral_Raise/1.jpg"
+  ],
+  "musculo": "Deltoide lateral",
+  "explicacao": "Cotovelos levemente flexionados e halteres ao lado do corpo. Eleve em arco até a altura dos ombros, com o cotovelo um pouco acima da mão, e desça em 2 a 3 s. Erro comum: carga alta demais, que faz balançar e usar o trapézio.",
+  "grupo": "Ombro lateral",
+  "secundarios": [],
+  "equipamento": "Halter",
+  "padrao": "Abdução de ombro",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": []
+ },
+ {
+  "id": "elevacao-lateral-polia",
+  "nome": "Elevação lateral unilateral na polia",
+  "base": "Cable_Seated_Lateral_Raise",
+  "imagens": [
+   "Cable_Seated_Lateral_Raise/0.jpg",
+   "Cable_Seated_Lateral_Raise/1.jpg"
+  ],
+  "musculo": "Deltoide lateral (tensão constante)",
+  "explicacao": "Sentado, polia baixa, o cabo cruza na frente do corpo e a mão de fora trabalha. Eleve em arco até a altura do ombro e desça em 3 s. Erro comum: subir o ombro e girar o tronco.",
+  "grupo": "Ombro lateral",
+  "secundarios": [],
+  "equipamento": "Polia",
+  "padrao": "Abdução de ombro",
+  "tipo": "Isolado",
+  "unilateral": true,
+  "apelidos": []
+ },
+ {
+  "id": "elevacao-lateral-sentado",
+  "nome": "Elevação lateral sentado com halteres",
+  "base": "Seated_Side_Lateral_Raise",
+  "imagens": [
+   "Seated_Side_Lateral_Raise/0.jpg",
+   "Seated_Side_Lateral_Raise/1.jpg"
+  ],
+  "musculo": "Deltoide lateral",
+  "explicacao": "Sentado, costas apoiadas, cotovelos levemente flexionados. Eleve em arco até a altura dos ombros e desça em 3 s. Sentado elimina o balanço e poupa a lombar. Erro comum: ombros encolhidos.",
+  "grupo": "Ombro lateral",
+  "secundarios": [],
+  "equipamento": "Halter",
+  "padrao": "Abdução de ombro",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": [
+   "Elevação lateral sentado com halteres (com encosto)"
+  ]
+ },
+ {
+  "id": "elevacao-pelvica-maquina",
+  "nome": "Elevação pélvica na máquina",
+  "base": "Barbell_Hip_Thrust",
+  "imagens": [
+   "Barbell_Hip_Thrust/0.jpg",
+   "Barbell_Hip_Thrust/1.jpg"
+  ],
+  "musculo": "Glúteo máximo",
+  "explicacao": "Elástico acima dos joelhos, empurrando para fora. Suba o quadril até alinhar com o tronco, aperte o glúteo 1 s em cima e desça controlando. Queixo para dentro, sem arquear a lombar.",
+  "grupo": "Glúteo",
+  "secundarios": [
+   "Posterior de coxa"
+  ],
+  "equipamento": "Máquina",
+  "padrao": "Extensão de quadril",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": [
+   "Elevação pélvica na máquina (Cimerian), com elástico no joelho"
+  ]
+ },
+ {
+  "id": "elevacao-pernas",
+  "nome": "Elevação de pernas na cadeira romana",
+  "base": "Hanging_Leg_Raise",
+  "imagens": [
+   "Hanging_Leg_Raise/0.jpg",
+   "Hanging_Leg_Raise/1.jpg"
+  ],
+  "musculo": "Abdômen inferior e flexores do quadril",
+  "explicacao": "Antebraços apoiados e lombar colada no encosto. Suba as pernas flexionando o quadril e incline a pelve para cima no topo; desça sem balançar. Erro comum: usar impulso e perder a pelve neutra.",
+  "grupo": "Abdômen",
+  "secundarios": [],
+  "equipamento": "Peso corporal",
+  "padrao": "Core",
+  "tipo": "",
+  "unilateral": false,
+  "apelidos": [
+   "Abdômen: elevação de pernas na cadeira romana (3 x 12 a 15)"
+  ]
+ },
+ {
+  "id": "extensao-lombar-45",
+  "nome": "Extensão lombar no banco 45°",
+  "base": "",
+  "imagens": [],
+  "musculo": "Eretores, glúteo e posterior (quadril)",
+  "explicacao": "Banco a 45°, apoio na altura do osso do quadril. Desça em 3 s com a coluna NEUTRA (dobre no quadril) e suba até alinhar tronco e pernas, parando aí, sem hiperestender; aperte o glúteo no topo. Semanas 1 a 4: só o peso do corpo; depois, anilha leve no peito somente com 15 limpas. Sempre RIR 3 a 4; não é exercício de ir à falha. Se doer na lombar, pare e troque por ponte.",
+  "grupo": "Lombar",
+  "secundarios": [
+   "Glúteo",
+   "Posterior de coxa"
+  ],
+  "equipamento": "Peso corporal",
+  "padrao": "Dobradiça de quadril",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": [
+   "Extensão lombar no banco 45° (amplitude controlada)"
+  ]
+ },
+ {
+  "id": "face-pull",
+  "nome": "Face pull na polia",
+  "base": "Face_Pull",
+  "imagens": [
+   "Face_Pull/0.jpg",
+   "Face_Pull/1.jpg"
+  ],
+  "musculo": "Deltoide posterior, manguito e trapézio médio",
+  "explicacao": "Corda na altura do rosto, pegada neutra, um pé à frente e abdômen firme. Puxe abrindo as mãos e levando os cotovelos para trás, segure 1 s. Erro comum: muito peso e tronco inclinando para trás.",
+  "grupo": "Ombro posterior",
+  "secundarios": [
+   "Trapézio"
+  ],
+  "equipamento": "Polia",
+  "padrao": "Puxar horizontal",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": []
+ },
+ {
+  "id": "flexao-tronco-corda",
+  "nome": "Flexão de tronco com corda na polia",
+  "base": "Rope_Crunch",
+  "imagens": [
+   "Rope_Crunch/0.jpg",
+   "Rope_Crunch/1.jpg"
+  ],
+  "musculo": "",
+  "explicacao": "",
+  "grupo": "Abdômen",
+  "secundarios": [],
+  "equipamento": "Polia",
+  "padrao": "Core",
+  "tipo": "",
+  "unilateral": false,
+  "apelidos": [
+   "Flexão de tronco com corda no cross"
+  ]
+ },
+ {
+  "id": "flexora-em-pe",
+  "nome": "Flexora em pé",
+  "base": "Standing_Leg_Curl",
+  "imagens": [
+   "Standing_Leg_Curl/0.jpg",
+   "Standing_Leg_Curl/1.jpg"
+  ],
+  "musculo": "Posterior de coxa",
+  "explicacao": "Tronco apoiado, flexione uma perna de cada vez, sem tirar o quadril do lugar, e volte devagar.",
+  "grupo": "Posterior de coxa",
+  "secundarios": [],
+  "equipamento": "Máquina",
+  "padrao": "Flexão de joelho",
+  "tipo": "Isolado",
+  "unilateral": true,
+  "apelidos": []
+ },
+ {
+  "id": "gato-camelo",
+  "nome": "Gato-camelo",
+  "base": "Cat_Stretch",
+  "imagens": [
+   "Cat_Stretch/0.jpg",
+   "Cat_Stretch/1.jpg"
+  ],
+  "musculo": "Coluna e quadril (preparação)",
+  "explicacao": "Em quatro apoios, alterne arredondar e estender a coluna devagar, 3 s para cada lado, SEM forçar o fim da amplitude. Serve para aquecer, não para alongar. Não conta como série de trabalho.",
+  "grupo": "Mobilidade",
+  "secundarios": [],
+  "equipamento": "Peso corporal",
+  "padrao": "Mobilidade",
+  "tipo": "",
+  "unilateral": false,
+  "apelidos": [
+   "Mobilidade: gato-camelo (coluna e quadril)"
+  ]
+ },
+ {
+  "id": "hack-squat",
+  "nome": "Hack squat",
+  "base": "Hack_Squat",
+  "imagens": [
+   "Hack_Squat/0.jpg",
+   "Hack_Squat/1.jpg"
+  ],
+  "musculo": "Quadríceps e glúteo",
+  "explicacao": "Costas e quadril colados no encosto, pés na largura dos ombros, um pouco à frente. Desça em 3 s até as coxas paralelas, parando ANTES de o quadril descolar do encosto, e suba empurrando a plataforma. Bracing: inspire, abdômen firme e solte o ar na subida. Erro comum: descer fundo demais e perder o apoio lombar.",
+  "grupo": "Quadríceps",
+  "secundarios": [
+   "Glúteo"
+  ],
+  "equipamento": "Máquina",
+  "padrao": "Agachar",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": [
+   "Hack squat (máquina, costas apoiadas)"
+  ]
+ },
+ {
+  "id": "hip-thrust-barra",
+  "nome": "Elevação pélvica com barra",
+  "base": "Barbell_Hip_Thrust",
+  "imagens": [
+   "Barbell_Hip_Thrust/0.jpg",
+   "Barbell_Hip_Thrust/1.jpg"
+  ],
+  "musculo": "Glúteo máximo",
+  "explicacao": "Escápulas apoiadas no banco, barra no quadril com proteção, pés na largura do quadril, queixo no peito. Suba até o tronco alinhar com as coxas, aperte o glúteo 1 s e desça em 2 a 3 s. Faz o papel da ponte com carga e poupa a coluna do terra. Erro comum: hiperestender a lombar no topo (pare no alinhamento).",
+  "grupo": "Glúteo",
+  "secundarios": [
+   "Posterior de coxa"
+  ],
+  "equipamento": "Barra",
+  "padrao": "Extensão de quadril",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": [
+   "Hip thrust com barra"
+  ]
+ },
+ {
+  "id": "leg-press-45",
+  "nome": "Leg press 45°",
+  "base": "Leg_Press",
+  "imagens": [
+   "Leg_Press/0.jpg",
+   "Leg_Press/1.jpg"
+  ],
+  "musculo": "Quadríceps e glúteo",
+  "explicacao": "Lombar e quadril colados no encosto. Desça até os joelhos perto do peito sem a lombar descolar e empurre sem travar os joelhos.",
+  "grupo": "Quadríceps",
+  "secundarios": [
+   "Glúteo"
+  ],
+  "equipamento": "Máquina",
+  "padrao": "Agachar",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": [
+   "Leg press 45° (aparelho 35)"
+  ]
+ },
+ {
+  "id": "mesa-flexora",
+  "nome": "Mesa flexora",
+  "base": "Lying_Leg_Curls",
+  "imagens": [
+   "Lying_Leg_Curls/0.jpg",
+   "Lying_Leg_Curls/1.jpg"
+  ],
+  "musculo": "Posterior de coxa",
+  "explicacao": "Quadril colado no banco, rolo acima do calcanhar. Flexione até o fim, segure 1 s e desça em 3 s. Erro comum: levantar o quadril e usar impulso.",
+  "grupo": "Posterior de coxa",
+  "secundarios": [],
+  "equipamento": "Máquina",
+  "padrao": "Flexão de joelho",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": [
+   "Mesa flexora (deitado)",
+   "Mesa flexora (aparelho 26)"
+  ]
+ },
+ {
+  "id": "pallof-press",
+  "nome": "Pallof press na polia",
+  "base": "Pallof_Press",
+  "imagens": [
+   "Pallof_Press/0.jpg",
+   "Pallof_Press/1.jpg"
+  ],
+  "musculo": "Core, oblíquos (anti-rotação)",
+  "explicacao": "Polia na altura do peito, de lado para o cabo, pés na largura do quadril. Empurre as mãos à frente, segure 2 s resistindo à rotação e volte. Respire normal. Progressão: some uma placa quando fizer 12 limpas nas duas séries. Erro comum: girar o tronco ou arquear a lombar.",
+  "grupo": "Abdômen",
+  "secundarios": [],
+  "equipamento": "Polia",
+  "padrao": "Core",
+  "tipo": "",
+  "unilateral": true,
+  "apelidos": [
+   "Pallof press na polia (anti-rotação)",
+   "Abdômen: Pallof press (3 x 15 a 20 por lado)"
+  ]
+ },
+ {
+  "id": "panturrilha-em-pe",
+  "nome": "Panturrilha em pé",
+  "base": "Standing_Calf_Raises",
+  "imagens": [
+   "Standing_Calf_Raises/0.jpg",
+   "Standing_Calf_Raises/1.jpg"
+  ],
+  "musculo": "Panturrilha (gastrocnêmio)",
+  "explicacao": "Ponta do pé na plataforma e joelhos quase estendidos. Desça alongando bem o calcanhar, pause 1 s e suba o máximo que conseguir. Erro comum: amplitude curta e repetições rápidas com rebote.",
+  "grupo": "Panturrilha",
+  "secundarios": [],
+  "equipamento": "Máquina",
+  "padrao": "Flexão plantar",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": []
+ },
+ {
+  "id": "panturrilha-leg-press",
+  "nome": "Panturrilha no leg press",
+  "base": "Calf_Press_On_The_Leg_Press_Machine",
+  "imagens": [
+   "Calf_Press_On_The_Leg_Press_Machine/0.jpg",
+   "Calf_Press_On_The_Leg_Press_Machine/1.jpg"
+  ],
+  "musculo": "Panturrilha (gastrocnêmio), com a coluna descarregada",
+  "explicacao": "Costas e quadril apoiados no leg press, pés na parte de baixo da plataforma só com a ponta, joelhos quase estendidos (sem travar). Desça os calcanhares alongando, pause 1 a 2 s embaixo e suba o mais alto possível. Comece com carga leve e use as travas de segurança. Erro comum: dobrar os joelhos ou fazer repetição curta com rebote.",
+  "grupo": "Panturrilha",
+  "secundarios": [],
+  "equipamento": "Máquina",
+  "padrao": "Flexão plantar",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": [
+   "Panturrilha no leg press (pausa embaixo)"
+  ]
+ },
+ {
+  "id": "panturrilha-sentado",
+  "nome": "Panturrilha sentado",
+  "base": "Seated_Calf_Raise",
+  "imagens": [
+   "Seated_Calf_Raise/0.jpg",
+   "Seated_Calf_Raise/1.jpg"
+  ],
+  "musculo": "Panturrilha (sóleo)",
+  "explicacao": "Joelhos a 90°, ponta dos pés na plataforma. Desça alongando ao máximo, pause 1 a 2 s e suba. Erro comum: repetição curta e rápida.",
+  "grupo": "Panturrilha",
+  "secundarios": [],
+  "equipamento": "Máquina",
+  "padrao": "Flexão plantar",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": [
+   "Panturrilha sentado na máquina",
+   "Panturrilha sentada",
+   "Panturrilha sentado (aparelho 20)"
+  ]
+ },
+ {
+  "id": "passada-halteres",
+  "nome": "Passada com halteres",
+  "base": "Dumbbell_Lunges",
+  "imagens": [
+   "Dumbbell_Lunges/0.jpg",
+   "Dumbbell_Lunges/1.jpg"
+  ],
+  "musculo": "Quadríceps e glúteo",
+  "explicacao": "Tronco ereto e passo longo. Desça até o joelho de trás quase tocar o chão, com o joelho da frente alinhado ao pé, e empurre pelo calcanhar da frente. Erro comum: passo curto, que sobrecarrega o joelho, ou tronco muito inclinado à frente.",
+  "grupo": "Quadríceps",
+  "secundarios": [
+   "Glúteo"
+  ],
+  "equipamento": "Halter",
+  "padrao": "Afundo",
+  "tipo": "Composto",
+  "unilateral": true,
+  "apelidos": []
+ },
+ {
+  "id": "peck-deck",
+  "nome": "Peck deck (crucifixo na máquina)",
+  "base": "Butterfly",
+  "imagens": [
+   "Butterfly/0.jpg",
+   "Butterfly/1.jpg"
+  ],
+  "musculo": "Peitoral (alongado)",
+  "explicacao": "BI-SET com o Pallof press: faça uma série de peck deck, vá direto ao Pallof e descanse ao fim do par; repita nas 2 primeiras séries, a 3ª do peck deck é solo. Cotovelos na altura do peito, escápulas no banco. Junte os braços apertando 1 s e volte em 3 s sem deixar o ombro ir para a frente. Erro comum: carga alta forçando o ombro.",
+  "grupo": "Peito",
+  "secundarios": [],
+  "equipamento": "Máquina",
+  "padrao": "Adução horizontal",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": [
+   "Crucifixo na máquina (aparelho 12)"
+  ]
+ },
+ {
+  "id": "prancha",
+  "nome": "Prancha",
+  "base": "Plank",
+  "imagens": [
+   "Plank/0.jpg",
+   "Plank/1.jpg"
+  ],
+  "musculo": "",
+  "explicacao": "",
+  "grupo": "Abdômen",
+  "secundarios": [],
+  "equipamento": "Peso corporal",
+  "padrao": "Core",
+  "tipo": "",
+  "unilateral": false,
+  "apelidos": [
+   "Prancha baixa"
+  ]
+ },
+ {
+  "id": "prancha-lateral",
+  "nome": "Prancha lateral",
+  "base": "Side_Bridge",
+  "imagens": [
+   "Side_Bridge/0.jpg",
+   "Side_Bridge/1.jpg"
+  ],
+  "musculo": "Oblíquos e quadrado lombar (estabilizador)",
+  "explicacao": "Deitado de lado, cotovelo sob o ombro, joelhos ou pés empilhados. Suba o quadril até alinhar ombro, quadril e joelho, abdômen firme, respirando normal. Progressão: some 5 s por semana até 45 s; só então troque joelhos por pés. Erro comum: quadril caindo ou girando para a frente.",
+  "grupo": "Abdômen",
+  "secundarios": [
+   "Lombar"
+  ],
+  "equipamento": "Peso corporal",
+  "padrao": "Core",
+  "tipo": "",
+  "unilateral": true,
+  "apelidos": [
+   "Prancha lateral (Big 3)"
+  ]
+ },
+ {
+  "id": "puxada-frontal-aberta",
+  "nome": "Puxada frontal pegada aberta",
+  "base": "Wide-Grip_Lat_Pulldown",
+  "imagens": [
+   "Wide-Grip_Lat_Pulldown/0.jpg",
+   "Wide-Grip_Lat_Pulldown/1.jpg"
+  ],
+  "musculo": "Dorsal e redondo maior",
+  "explicacao": "Peito aberto e leve inclinação do tronco para trás. Puxe a barra até a parte alta do peito, levando os cotovelos para baixo e para trás. Solte o ar ao puxar. Erro comum: puxar só com os braços, balançar o tronco e levar a barra atrás do pescoço.",
+  "grupo": "Costas",
+  "secundarios": [
+   "Bíceps"
+  ],
+  "equipamento": "Polia",
+  "padrao": "Puxar vertical",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": [
+   "Puxador frontal (aparelho 17)"
+  ]
+ },
+ {
+  "id": "puxada-supinada",
+  "nome": "Puxada alta pegada supinada",
+  "base": "Underhand_Cable_Pulldowns",
+  "imagens": [
+   "Underhand_Cable_Pulldowns/0.jpg",
+   "Underhand_Cable_Pulldowns/1.jpg"
+  ],
+  "musculo": "Dorsal largo (parte inferior) e bíceps",
+  "explicacao": "Pegada supinada na largura dos ombros, tronco levemente inclinado e coxas presas. Puxe a barra até a parte alta do peito levando os cotovelos para baixo e desça em 3 s com alongamento completo. Erro comum: balançar e puxar só com o bíceps.",
+  "grupo": "Costas",
+  "secundarios": [
+   "Bíceps"
+  ],
+  "equipamento": "Polia",
+  "padrao": "Puxar vertical",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": []
+ },
+ {
+  "id": "puxada-triangulo",
+  "nome": "Puxada com triângulo",
+  "base": "V-Bar_Pulldown",
+  "imagens": [
+   "V-Bar_Pulldown/0.jpg",
+   "V-Bar_Pulldown/1.jpg"
+  ],
+  "musculo": "Costas (dorsal)",
+  "explicacao": "Peito para cima, puxe o triângulo até a parte de cima do peito levando os cotovelos para baixo e volte controlando. A carga sobe a cada série.",
+  "grupo": "Costas",
+  "secundarios": [
+   "Bíceps"
+  ],
+  "equipamento": "Polia",
+  "padrao": "Puxar vertical",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": [
+   "Puxador com triângulo (aparelho 17)"
+  ]
+ },
+ {
+  "id": "puxador-articulado",
+  "nome": "Puxador articulado",
+  "base": "Leverage_High_Row",
+  "imagens": [
+   "Leverage_High_Row/0.jpg",
+   "Leverage_High_Row/1.jpg"
+  ],
+  "musculo": "Costas (dorsal)",
+  "explicacao": "Na máquina articulada, pegue as alças cruzadas e puxe para baixo e para trás, levando os cotovelos em direção ao quadril. (Foto aproximada.)",
+  "grupo": "Costas",
+  "secundarios": [
+   "Bíceps"
+  ],
+  "equipamento": "Máquina",
+  "padrao": "Puxar vertical",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": [
+   "Puxador articulado (cruzado)"
+  ]
+ },
+ {
+  "id": "remada-baixa-polia",
+  "nome": "Remada baixa na polia",
+  "base": "Seated_Cable_Rows",
+  "imagens": [
+   "Seated_Cable_Rows/0.jpg",
+   "Seated_Cable_Rows/1.jpg"
+  ],
+  "musculo": "Dorsal e romboides",
+  "explicacao": "Joelhos levemente flexionados e peito aberto. Puxe o triângulo até o abdômen juntando as escápulas e volte devagar, deixando as escápulas abrirem. Erro comum: balançar o tronco e encolher os ombros.",
+  "grupo": "Costas",
+  "secundarios": [
+   "Ombro posterior",
+   "Bíceps"
+  ],
+  "equipamento": "Polia",
+  "padrao": "Puxar horizontal",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": [
+   "Remada baixa no cabo",
+   "Remada baixa, pegada supinada (aparelho 17)"
+  ]
+ },
+ {
+  "id": "remada-cavalinho",
+  "nome": "Remada cavalinho com barra",
+  "base": "T-Bar_Row_with_Handle",
+  "imagens": [
+   "T-Bar_Row_with_Handle/0.jpg",
+   "T-Bar_Row_with_Handle/1.jpg"
+  ],
+  "musculo": "Costas (meio das costas e dorsal)",
+  "explicacao": "Tronco inclinado e coluna reta, puxe a barra até o abdômen levando os cotovelos para trás e desça controlando.",
+  "grupo": "Costas",
+  "secundarios": [
+   "Ombro posterior",
+   "Bíceps",
+   "Lombar"
+  ],
+  "equipamento": "Barra",
+  "padrao": "Puxar horizontal",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": [
+   "Remada cavalinho com barra livre"
+  ]
+ },
+ {
+  "id": "remada-maquina-apoio-peito",
+  "nome": "Remada na máquina com apoio no peito",
+  "base": "Leverage_Iso_Row",
+  "imagens": [
+   "Leverage_Iso_Row/0.jpg",
+   "Leverage_Iso_Row/1.jpg"
+  ],
+  "musculo": "Costas médias (dorsal, romboides, trapézio)",
+  "explicacao": "Peito firme no apoio, pegada neutra. Puxe levando os cotovelos para trás, junte as escápulas 1 s e desça em 3 s. Substitui a remada curvada: o apoio tira a lombar. Erro comum: tirar o peito do apoio.",
+  "grupo": "Costas",
+  "secundarios": [
+   "Ombro posterior",
+   "Bíceps"
+  ],
+  "equipamento": "Máquina",
+  "padrao": "Puxar horizontal",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": [
+   "Low row (remada baixa na máquina)"
+  ]
+ },
+ {
+  "id": "remada-t-apoiada",
+  "nome": "Remada T apoiada no peito",
+  "base": "Lying_T-Bar_Row",
+  "imagens": [
+   "Lying_T-Bar_Row/0.jpg",
+   "Lying_T-Bar_Row/1.jpg"
+  ],
+  "musculo": "Costas médias (dorsal, romboides, trapézio)",
+  "explicacao": "Peito apoiado no suporte, o que tira a lombar do trabalho. Puxe as alças levando os cotovelos para trás e junte as escápulas 1 s; desça em 3 s deixando as escápulas abrirem. Erro comum: levantar o peito do apoio e encolher os ombros.",
+  "grupo": "Costas",
+  "secundarios": [
+   "Ombro posterior",
+   "Bíceps"
+  ],
+  "equipamento": "Máquina",
+  "padrao": "Puxar horizontal",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": []
+ },
+ {
+  "id": "remada-unilateral-halter",
+  "nome": "Remada unilateral com halter",
+  "base": "One-Arm_Dumbbell_Row",
+  "imagens": [
+   "One-Arm_Dumbbell_Row/0.jpg",
+   "One-Arm_Dumbbell_Row/1.jpg"
+  ],
+  "musculo": "Dorsal e romboides",
+  "explicacao": "Uma mão e um joelho apoiados no banco, coluna neutra. Puxe o halter em direção ao quadril, com o cotovelo rente ao corpo, e desça alongando a escápula. Erro comum: girar o tronco para levantar o peso e puxar só com o bíceps.",
+  "grupo": "Costas",
+  "secundarios": [
+   "Ombro posterior",
+   "Bíceps"
+  ],
+  "equipamento": "Halter",
+  "padrao": "Puxar horizontal",
+  "tipo": "Composto",
+  "unilateral": true,
+  "apelidos": []
+ },
+ {
+  "id": "rosca-inclinada-halteres",
+  "nome": "Rosca inclinada com halteres",
+  "base": "Incline_Dumbbell_Curl",
+  "imagens": [
+   "Incline_Dumbbell_Curl/0.jpg",
+   "Incline_Dumbbell_Curl/1.jpg"
+  ],
+  "musculo": "Bíceps (cabeça longa, alongado)",
+  "explicacao": "Banco a 45 a 60° com as costas apoiadas, braços pendurados para trás do tronco. Flexione sem tirar os cotovelos de trás do corpo e desça em 3 s até quase estender. Erro comum: levar os cotovelos à frente.",
+  "grupo": "Bíceps",
+  "secundarios": [],
+  "equipamento": "Halter",
+  "padrao": "Flexão de cotovelo",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": []
+ },
+ {
+  "id": "rosca-martelo-alternada",
+  "nome": "Rosca martelo alternada",
+  "base": "Alternate_Hammer_Curl",
+  "imagens": [
+   "Alternate_Hammer_Curl/0.jpg",
+   "Alternate_Hammer_Curl/1.jpg"
+  ],
+  "musculo": "Bíceps e braquial",
+  "explicacao": "Palmas viradas uma para a outra, cotovelos colados ao corpo. Suba um braço de cada vez sem balançar o tronco.",
+  "grupo": "Bíceps",
+  "secundarios": [
+   "Antebraço"
+  ],
+  "equipamento": "Halter",
+  "padrao": "Flexão de cotovelo",
+  "tipo": "Isolado",
+  "unilateral": true,
+  "apelidos": []
+ },
+ {
+  "id": "rosca-martelo-corda",
+  "nome": "Rosca martelo na polia com corda",
+  "base": "Cable_Hammer_Curls_-_Rope_Attachment",
+  "imagens": [
+   "Cable_Hammer_Curls_-_Rope_Attachment/0.jpg",
+   "Cable_Hammer_Curls_-_Rope_Attachment/1.jpg"
+  ],
+  "musculo": "Braquial e braquiorradial",
+  "explicacao": "BI-SET com a elevação lateral (3 rodadas). Polia baixa, pegada neutra, cotovelos colados nas costelas. Suba até o peito e desça em 3 s mantendo a tensão. Erro comum: balançar o tronco.",
+  "grupo": "Bíceps",
+  "secundarios": [
+   "Antebraço"
+  ],
+  "equipamento": "Polia",
+  "padrao": "Flexão de cotovelo",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": []
+ },
+ {
+  "id": "russian-twist",
+  "nome": "Russian twist com halteres",
+  "base": "Russian_Twist",
+  "imagens": [
+   "Russian_Twist/0.jpg",
+   "Russian_Twist/1.jpg"
+  ],
+  "musculo": "",
+  "explicacao": "",
+  "grupo": "Abdômen",
+  "secundarios": [],
+  "equipamento": "Halter",
+  "padrao": "Core",
+  "tipo": "",
+  "unilateral": false,
+  "apelidos": []
+ },
+ {
+  "id": "stiff-barra",
+  "nome": "Stiff com barra",
+  "base": "Romanian_Deadlift",
+  "imagens": [
+   "Romanian_Deadlift/0.jpg",
+   "Romanian_Deadlift/1.jpg"
+  ],
+  "musculo": "Posterior de coxa e glúteo",
+  "explicacao": "Joelhos levemente flexionados e coluna neutra. Empurre o quadril para trás, com a barra rente às pernas, até sentir o posterior alongar (meio da canela). Volte contraindo o glúteo. Erro comum: arredondar a lombar e afastar a barra do corpo.",
+  "grupo": "Posterior de coxa",
+  "secundarios": [
+   "Glúteo",
+   "Lombar"
+  ],
+  "equipamento": "Barra",
+  "padrao": "Dobradiça de quadril",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": []
+ },
+ {
+  "id": "stiff-halteres",
+  "nome": "Stiff com halteres",
+  "base": "Stiff-Legged_Dumbbell_Deadlift",
+  "imagens": [
+   "Stiff-Legged_Dumbbell_Deadlift/0.jpg",
+   "Stiff-Legged_Dumbbell_Deadlift/1.jpg"
+  ],
+  "musculo": "Posterior de coxa e glúteo",
+  "explicacao": "Joelhos levemente dobrados e coluna reta. Desça o peso rente às pernas levando o quadril para trás até alongar o posterior e suba apertando o glúteo.",
+  "grupo": "Posterior de coxa",
+  "secundarios": [
+   "Glúteo",
+   "Lombar"
+  ],
+  "equipamento": "Halter",
+  "padrao": "Dobradiça de quadril",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": [
+   "Stiff"
+  ]
+ },
+ {
+  "id": "supino-inclinado-halteres",
+  "nome": "Supino inclinado com halteres",
+  "base": "Incline_Dumbbell_Press",
+  "imagens": [
+   "Incline_Dumbbell_Press/0.jpg",
+   "Incline_Dumbbell_Press/1.jpg"
+  ],
+  "musculo": "Peitoral superior e ombro anterior",
+  "explicacao": "Banco a 30°, lombar e glúteo apoiados, escápulas juntas e firmes, pés plantados sem arquear a lombar. Desça em 3 s até a linha do peito alto, cotovelos a 45° do tronco, e empurre soltando o ar. Erro comum: banco alto demais e arco excessivo na lombar.",
+  "grupo": "Peito",
+  "secundarios": [
+   "Ombro anterior",
+   "Tríceps"
+  ],
+  "equipamento": "Halter",
+  "padrao": "Empurrar horizontal",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": [
+   "Supino inclinado com halteres (30°, banco com apoio)"
+  ]
+ },
+ {
+  "id": "supino-inclinado-smith",
+  "nome": "Supino inclinado na Smith",
+  "base": "Smith_Machine_Incline_Bench_Press",
+  "imagens": [
+   "Smith_Machine_Incline_Bench_Press/0.jpg",
+   "Smith_Machine_Incline_Bench_Press/1.jpg"
+  ],
+  "musculo": "Peitoral superior",
+  "explicacao": "Banco a 20 a 30°, lombar e glúteo apoiados, barra descendo na parte alta do peito. Escápulas firmes, desça em 3 s e empurre soltando o ar. A trava da Smith permite chegar perto da falha com segurança. Erro comum: banco alto demais e quadril saindo do banco.",
+  "grupo": "Peito",
+  "secundarios": [
+   "Ombro anterior",
+   "Tríceps"
+  ],
+  "equipamento": "Smith",
+  "padrao": "Empurrar horizontal",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": [
+   "Supino inclinado na Smith (20 a 30°)"
+  ]
+ },
+ {
+  "id": "supino-reto-halteres",
+  "nome": "Supino reto com halteres",
+  "base": "Dumbbell_Bench_Press",
+  "imagens": [
+   "Dumbbell_Bench_Press/0.jpg",
+   "Dumbbell_Bench_Press/1.jpg"
+  ],
+  "musculo": "Peitoral maior",
+  "explicacao": "Escápulas juntas e pés firmes no chão. Desça até os halteres ficarem na linha do peito, com cotovelos a 45 graus, e suba sem bater os halteres. Erro comum: cotovelos abertos e escápulas soltas no banco.",
+  "grupo": "Peito",
+  "secundarios": [
+   "Ombro anterior",
+   "Tríceps"
+  ],
+  "equipamento": "Halter",
+  "padrao": "Empurrar horizontal",
+  "tipo": "Composto",
+  "unilateral": false,
+  "apelidos": []
+ },
+ {
+  "id": "triceps-frances-halter",
+  "nome": "Tríceps francês sentado com halter",
+  "base": "Seated_Triceps_Press",
+  "imagens": [
+   "Seated_Triceps_Press/0.jpg",
+   "Seated_Triceps_Press/1.jpg"
+  ],
+  "musculo": "Tríceps (cabeça longa, alongado)",
+  "explicacao": "Sentado com encosto, halter nas duas mãos acima da cabeça, cotovelos para cima e fechados. Desça atrás da cabeça em 3 s e estenda sem abrir os cotovelos. Abdômen firme. Se a lombar arquear, troque por polia.",
+  "grupo": "Tríceps",
+  "secundarios": [],
+  "equipamento": "Halter",
+  "padrao": "Extensão de cotovelo",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": []
+ },
+ {
+  "id": "triceps-frances-polia",
+  "nome": "Tríceps francês na polia com corda",
+  "base": "Cable_Rope_Overhead_Triceps_Extension",
+  "imagens": [
+   "Cable_Rope_Overhead_Triceps_Extension/0.jpg",
+   "Cable_Rope_Overhead_Triceps_Extension/1.jpg"
+  ],
+  "musculo": "Tríceps (cabeça longa)",
+  "explicacao": "De costas para a polia, corda atrás da cabeça. Estenda os cotovelos para a frente e para cima sem abrir os braços e volte alongando.",
+  "grupo": "Tríceps",
+  "secundarios": [],
+  "equipamento": "Polia",
+  "padrao": "Extensão de cotovelo",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": [
+   "Tríceps francês com corda no crossover (aparelho 45)"
+  ]
+ },
+ {
+  "id": "triceps-polia-barra",
+  "nome": "Tríceps na polia com barra",
+  "base": "Triceps_Pushdown",
+  "imagens": [
+   "Triceps_Pushdown/0.jpg",
+   "Triceps_Pushdown/1.jpg"
+  ],
+  "musculo": "Tríceps",
+  "explicacao": "Cotovelos colados ao corpo, empurre a barra até estender os braços e volte até 90°.",
+  "grupo": "Tríceps",
+  "secundarios": [],
+  "equipamento": "Polia",
+  "padrao": "Extensão de cotovelo",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": [
+   "Tríceps com barra W no crossover (aparelho 45)"
+  ]
+ },
+ {
+  "id": "triceps-polia-corda",
+  "nome": "Tríceps na polia com corda",
+  "base": "Triceps_Pushdown_-_Rope_Attachment",
+  "imagens": [
+   "Triceps_Pushdown_-_Rope_Attachment/0.jpg",
+   "Triceps_Pushdown_-_Rope_Attachment/1.jpg"
+  ],
+  "musculo": "Tríceps (cabeças lateral e medial)",
+  "explicacao": "Cotovelos fixos ao lado do corpo. Estenda abrindo a corda no final, aperte 1 s e volte em 2 a 3 s até 90°. Erro comum: inclinar o tronco e usar impulso.",
+  "grupo": "Tríceps",
+  "secundarios": [],
+  "equipamento": "Polia",
+  "padrao": "Extensão de cotovelo",
+  "tipo": "Isolado",
+  "unilateral": false,
+  "apelidos": []
+ },
+ {
+  "id": "zombie-crunch",
+  "nome": "Zombie crunch com halteres",
+  "base": "Crunch_-_Hands_Overhead",
+  "imagens": [
+   "Crunch_-_Hands_Overhead/0.jpg",
+   "Crunch_-_Hands_Overhead/1.jpg"
+  ],
+  "musculo": "",
+  "explicacao": "",
+  "grupo": "Abdômen",
+  "secundarios": [],
+  "equipamento": "Halter",
+  "padrao": "Core",
+  "tipo": "",
+  "unilateral": false,
+  "apelidos": []
+ }
+]

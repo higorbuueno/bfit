@@ -5,6 +5,7 @@ admin/config.local.json
 __pycache__/
 *.pyc
 treinos/ex_cache/
+admin/.cache/
 
 # Configurações locais do Claude Code
 .claude/settings.local.json

@@ -11,11 +11,12 @@ Seções deste arquivo:
   2. Personais (tabela "personais", só o painel acessa)
   3. Alunos (contas do Supabase Auth; o personal fica em app_metadata)
   4. Pedidos de treino novo
+  4b. Catálogo de exercícios (ID fixo, categorias, imagens; o treino aponta para ele pelo ex_id)
   5. Treinos: situação de cada aluno, registros e importação
   6. Dados da página
   7. Servidor HTTP (rotas no fim do arquivo)
 """
-import json, os, re, sys, datetime, urllib.request, urllib.error, urllib.parse, webbrowser
+import json, os, re, sys, datetime, unicodedata, urllib.request, urllib.error, urllib.parse, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -215,6 +216,272 @@ def fechar_pedidos(user_id, status, extra=None):
     return len(linhas)
 
 
+# ============================================================ 4b. Catálogo de exercícios
+# Cada exercício tem um ID fixo ("cadeira-abdutora") e categorias para estatísticas. O treino guarda o ex_id em
+# cada exercício; o app troca as imagens pelas do catálogo (mudou aqui, muda em todos os treinos). O nome no
+# treino continua o do treino ("Cadeira abdutora (aparelho 27)"). O agente que monta os treinos lê o arquivo
+# catalogo/exercicios.json, que o painel reescreve a cada mudança, para usar sempre os mesmos IDs.
+CATALOGO_ARQ = os.path.join(os.path.dirname(AQUI), "catalogo", "exercicios.json")
+BASE_URL = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/"
+BASE_CACHE = os.path.join(AQUI, ".cache", "free-exercise-db.json")
+FALTA_CATALOGO = ("Falta a tabela de exercícios no Supabase: rode de novo o site/supabase/schema.sql no SQL Editor "
+                  "(pode rodar quantas vezes quiser) e clique em Atualizar.")
+GRUPOS = ["Quadríceps", "Glúteo", "Posterior de coxa", "Adutores", "Panturrilha", "Costas", "Peito", "Ombro anterior",
+          "Ombro lateral", "Ombro posterior", "Bíceps", "Tríceps", "Antebraço", "Trapézio", "Abdômen", "Lombar", "Mobilidade"]
+OPCOES_EX = {
+    "grupo": GRUPOS,
+    "equipamento": ["Barra", "Halter", "Máquina", "Polia", "Smith", "Peso corporal", "Kettlebell", "Elástico", "Outro"],
+    "padrao": ["Agachar", "Afundo", "Dobradiça de quadril", "Extensão de quadril", "Abdução de quadril", "Adução de quadril",
+               "Extensão de joelho", "Flexão de joelho", "Flexão plantar", "Empurrar horizontal", "Empurrar vertical",
+               "Puxar horizontal", "Puxar vertical", "Adução horizontal", "Abdução horizontal", "Abdução de ombro",
+               "Flexão de ombro", "Flexão de cotovelo", "Extensão de cotovelo", "Core", "Carregar", "Mobilidade"],
+    "tipo": ["Composto", "Isolado"],
+}
+CAMPOS_EX = ("nome", "base", "imagens", "musculo", "explicacao", "grupo", "secundarios", "equipamento", "padrao",
+             "tipo", "unilateral", "apelidos")
+ID_EX = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+chave_nome = lambda s: re.sub(r"\s+", " ", "".join(
+    c for c in unicodedata.normalize("NFD", (s or "").lower()) if not unicodedata.combining(c))).strip()
+
+
+def catalogo():
+    """{id: exercício}; None se a tabela ainda não existe."""
+    try:
+        linhas = supa("GET", "/rest/v1/exercicios?select=id,dados&excluido=eq.false") or []
+    except RuntimeError as e:
+        if sem_tabela(e):
+            return None
+        raise
+    return {r["id"]: {**r["dados"], "id": r["id"]} for r in linhas}
+
+
+def exportar_catalogo(cat):
+    """Arquivo que o agente lê para montar treinos com os IDs do catálogo.
+    Catálogo vazio no Supabase não apaga o arquivo: ele é a semente que o painel envia na primeira vez."""
+    if not cat:
+        return
+    os.makedirs(os.path.dirname(CATALOGO_ARQ), exist_ok=True)
+    lista = [{"id": i, **{k: c.get(k) for k in CAMPOS_EX}} for i, c in sorted(cat.items())]
+    with open(CATALOGO_ARQ, "w", encoding="utf8") as f:
+        json.dump(lista, f, ensure_ascii=False, indent=1)
+
+
+def limpar_exercicio(d):
+    """Valida e normaliza um exercício (vindo do painel ou de um treino)."""
+    eid = (d.get("id") or "").strip()
+    if not ID_EX.match(eid):
+        raise RuntimeError("ID inválido: use só letras minúsculas, números e hífen (ex.: cadeira-abdutora).")
+    nome = (d.get("nome") or "").strip()[:80]
+    if not nome:
+        raise RuntimeError("Digite o nome do exercício.")
+    if d.get("grupo") not in GRUPOS:
+        raise RuntimeError("Escolha o grupo muscular principal de %s." % nome)
+    for k in ("equipamento", "padrao", "tipo"):
+        if d.get(k) and d[k] not in OPCOES_EX[k]:
+            raise RuntimeError("Valor inválido em %s: %s" % (k, d[k]))
+    lista = lambda v: [str(x).strip() for x in (v or []) if str(x).strip()]
+    return eid, {
+        "nome": nome, "base": (d.get("base") or "").strip(), "imagens": lista(d.get("imagens"))[:4],
+        "musculo": (d.get("musculo") or "").strip()[:120], "explicacao": (d.get("explicacao") or "").strip()[:2000],
+        "grupo": d["grupo"], "secundarios": [g for g in lista(d.get("secundarios")) if g in GRUPOS and g != d["grupo"]],
+        "equipamento": d.get("equipamento") or "", "padrao": d.get("padrao") or "", "tipo": d.get("tipo") or "",
+        "unilateral": bool(d.get("unilateral")), "apelidos": sorted(set(lista(d.get("apelidos"))) - {nome}),
+    }
+
+
+def gravar_exercicios(itens):
+    """itens = [(id, dados)]. Grava e reescreve o arquivo do catálogo."""
+    t = agora()
+    supa("POST", "/rest/v1/exercicios?on_conflict=id",
+         [{"id": i, "dados": d, "atualizado_em": t, "excluido": False} for i, d in itens], UPSERT)
+    exportar_catalogo(catalogo())
+
+
+def salvar_exercicio(d):
+    cat = catalogo()
+    if cat is None:
+        raise RuntimeError(FALTA_CATALOGO)
+    eid, dados = limpar_exercicio(d)
+    if d.get("novo") and eid in cat:
+        raise RuntimeError("Já existe um exercício com o ID %s." % eid)
+    if not d.get("novo") and eid not in cat:
+        raise RuntimeError("Exercício não encontrado.")
+    gravar_exercicios([(eid, dados)])
+    return {"ok": True, "id": eid}
+
+
+def exercicios_do_plano(plano):
+    """Todos os exercícios de um treino (os do dia, os de abdômen e os itens de circuito)."""
+    for d in plano.get("dias") or []:
+        yield from d.get("exercicios") or []
+        yield from d.get("abs") or []
+        yield from (d.get("circuito") or {}).get("itens") or []
+
+
+def usos_exercicios():
+    """{ex_id: quantos treinos ativos usam}."""
+    n = {}
+    for p in tabela("planos"):
+        if (p["dados"] or {}).get("ativo"):
+            for i in {e.get("ex_id") for e in exercicios_do_plano(p["dados"]["plano"]) if e.get("ex_id")}:
+                n[i] = n.get(i, 0) + 1
+    return n
+
+
+def excluir_exercicio(eid):
+    n = usos_exercicios().get(eid, 0)
+    if n:
+        raise RuntimeError("Esse exercício está em %d treino%s ativo%s. Troque nos treinos antes de excluir." % (n, "" if n == 1 else "s", "" if n == 1 else "s"))
+    supa("PATCH", "/rest/v1/exercicios?id=eq." + Q(eid), {"excluido": True, "atualizado_em": agora()}, {"Prefer": "return=minimal"})
+    exportar_catalogo(catalogo())
+    return {"ok": True}
+
+
+def por_nome(cat):
+    """Nome e apelidos (sem acento, minúsculo) -> id."""
+    m = {}
+    for i, c in cat.items():
+        for n in [c.get("nome")] + (c.get("apelidos") or []):
+            m.setdefault(chave_nome(n), i)
+    return m
+
+
+def ligar_treinos():
+    """Põe o ex_id nos exercícios dos treinos ativos que ainda não têm (pelo nome ou apelido). Devolve quantos treinos mudaram."""
+    cat = catalogo() or {}
+    nomes, t, linhas = por_nome(cat), agora(), []
+    for p in tabela("planos"):
+        if not (p["dados"] or {}).get("ativo"):
+            continue
+        mudou = False
+        for e in exercicios_do_plano(p["dados"]["plano"]):
+            i = nomes.get(chave_nome(e.get("nome")))
+            if i and e.get("ex_id") not in cat:
+                e["ex_id"], mudou = i, True
+        if mudou:
+            linhas.append({"user_id": p["user_id"], "id": p["id"], "dados": p["dados"], "atualizado_em": t, "excluido": False})
+    if linhas:
+        supa("POST", "/rest/v1/planos?on_conflict=user_id,id", linhas, UPSERT)
+    return len(linhas)
+
+
+def enviar_semente():
+    """Catálogo vazio no Supabase: envia o catalogo/exercicios.json (montado pelo agente) e liga os treinos ativos."""
+    cat = catalogo()
+    if cat is None:
+        raise RuntimeError(FALTA_CATALOGO)
+    if cat:
+        raise RuntimeError("O catálogo já tem exercícios.")
+    itens = [limpar_exercicio(d) for d in json.load(open(CATALOGO_ARQ, encoding="utf8"))]
+    gravar_exercicios(itens)
+    return {"ok": True, "exercicios": len(itens), "treinos_ligados": ligar_treinos()}
+
+
+def base_exercicios(q):
+    """Busca na base gratuita free-exercise-db (imagens). Baixa a lista uma vez e guarda em .cache/."""
+    if not os.path.exists(BASE_CACHE):
+        os.makedirs(os.path.dirname(BASE_CACHE), exist_ok=True)
+        with urllib.request.urlopen(BASE_URL + "dist/exercises.json", timeout=60) as r:
+            open(BASE_CACHE, "wb").write(r.read())
+    base = json.load(open(BASE_CACHE, encoding="utf8"))
+    termos = chave_nome(q).replace("_", " ").split()
+    achou = [b for b in base if all(t in chave_nome(b["name"] + " " + b["id"].replace("_", " ")) for t in termos)] if termos else []
+    return [{"id": b["id"], "nome": b["name"], "imagens": b.get("images", [])[:2], "equipamento": b.get("equipment"),
+             "musculos": b.get("primaryMuscles", [])} for b in achou[:40]]
+
+
+def salvar_foto(eid, d):
+    """Foto própria do exercício (data URL) vai para o Storage do Supabase (bucket público "exercicios")."""
+    import base64, time
+    m = re.match(r"^data:(image/(png|jpe?g|gif|webp));base64,(.+)$", d.get("dataurl") or "", re.S)
+    if not m or not ID_EX.match(eid or ""):
+        raise RuntimeError("Envie uma imagem PNG, JPG, GIF ou WEBP.")
+    dados = base64.b64decode(m.group(3))
+    if len(dados) > 5 * 1024 * 1024:
+        raise RuntimeError("Imagem acima de 5 MB: diminua antes de enviar.")
+    url, chave = cfg()
+    caminho = "%s/%d.%s" % (eid, time.time(), m.group(2).replace("jpeg", "jpg"))
+    req = urllib.request.Request(url + "/storage/v1/object/exercicios/" + caminho, data=dados, method="POST",
+                                 headers={"apikey": chave, "Authorization": "Bearer " + chave, "Content-Type": m.group(1), "x-upsert": "true"})
+    try:
+        urllib.request.urlopen(req, timeout=60).read()
+    except urllib.error.HTTPError as e:
+        txt = e.read().decode()[:300]
+        if "Bucket not found" in txt:
+            raise RuntimeError(FALTA_CATALOGO)
+        raise RuntimeError("Supabase Storage %s: %s" % (e.code, txt))
+    return {"ok": True, "url": url + "/storage/v1/object/public/exercicios/" + caminho}
+
+
+def verificar_treino(plano):
+    """Antes de importar: exercícios do treino que não estão no catálogo (ID novo ou sem ID), com sugestões.
+    Nome igual ao de um exercício do catálogo (ou apelido) liga sozinho."""
+    import difflib
+    cat = catalogo()
+    if cat is None:
+        return {"sem_catalogo": True, "novos": []}
+    nomes, novos = por_nome(cat), {}
+    for e in exercicios_do_plano(plano):
+        if e.get("ex_id") in cat or chave_nome(e.get("nome")) in nomes:
+            continue
+        chave = e.get("ex_id") or chave_nome(e.get("nome"))
+        if chave in novos:
+            continue
+        sem_par = lambda n: re.sub(r"\(.*?\)", " ", chave_nome(n)).strip()  # "(aparelho 26)" não conta
+        alvo = sem_par(e.get("nome"))
+        palavras = set(alvo.split()) - {"com", "de", "na", "no", "e", "a", "o"}
+
+        def parecido(n):
+            n = sem_par(n)
+            comum = len(palavras & set(n.split())) / max(1, len(palavras))
+            return 0.6 * comum + 0.4 * difflib.SequenceMatcher(None, alvo, n).ratio()
+        nota = lambda c: max(parecido(n) for n in [c["nome"]] + (c.get("apelidos") or [])) + (0.3 if e.get("id") and e.get("id") == c.get("base") else 0)
+        sug = sorted(cat.values(), key=nota, reverse=True)[:5]
+        sugerido = e.get("ex_id") if ID_EX.match(e.get("ex_id") or "") else slug(re.sub(r"\(.*?\)", "", e.get("nome") or "")).strip("-")
+        novos[chave] = {"chave": chave, "nome": e.get("nome"), "id_sugerido": re.sub(r"-+", "-", sugerido),
+                        "grupo": e.get("grupo") if e.get("grupo") in GRUPOS else "",
+                        **{k: e.get(k) for k in ("equipamento", "padrao", "tipo", "unilateral", "secundarios") if e.get(k)},
+                        "sugestoes": [{"id": c["id"], "nome": c["nome"], "nota": round(nota(c), 2)} for c in sug]}
+    return {"sem_catalogo": False, "novos": list(novos.values())}
+
+
+def aplicar_catalogo(plano, mapa):
+    """Põe o ex_id em cada exercício do treino. mapa[chave] = {"ligar": id} ou {"criar": {id, nome, grupo, ...}}
+    (escolhas do painel para os exercícios novos). Cria no catálogo os que foram marcados para criar."""
+    cat = catalogo()
+    if cat is None:
+        return plano
+    p, nomes, criar, criados = json.loads(json.dumps(plano)), por_nome(cat), {}, {}
+    for e in exercicios_do_plano(p):
+        if e.get("ex_id") in cat:
+            continue
+        chave = e.get("ex_id") or chave_nome(e.get("nome"))
+        m = (mapa or {}).get(chave) or {}
+        if chave in criados:  # o mesmo exercício novo aparece em mais de um dia
+            e["ex_id"] = criados[chave]
+        elif m.get("ligar") in cat:
+            e["ex_id"] = m["ligar"]
+        elif m.get("criar"):
+            c = dict(m["criar"])
+            c.setdefault("base", e.get("id") or "")
+            c.setdefault("imagens", e.get("imagens") or [])
+            c.setdefault("musculo", e.get("musculo") or "")
+            c.setdefault("explicacao", e.get("explicacao") or "")
+            c["apelidos"] = list(c.get("apelidos") or []) + [e.get("nome")]
+            eid, dados = limpar_exercicio(c)
+            if eid in cat:
+                raise RuntimeError("Já existe um exercício com o ID %s: escolha ligar a ele." % eid)
+            criar[eid] = dados
+            e["ex_id"] = criados[chave] = eid
+        elif chave_nome(e.get("nome")) in nomes:
+            e["ex_id"] = nomes[chave_nome(e.get("nome"))]
+        else:
+            raise RuntimeError("Escolha o que fazer com o exercício novo: %s" % e.get("nome"))
+    if criar:
+        gravar_exercicios(list(criar.items()))
+    return p
+
+
 # ============================================================ 5. Treinos
 def resumo(u, planos, sessoes, pedidos):
     """Um aluno para a página: dados, personal, pedido aberto, plano ativo e situação (chip)."""
@@ -348,12 +615,16 @@ def com_inicio(plano, novo):
 
 def importar(user_id, plano, inicio=None):
     """Grava o plano (.app.json) como ativo; o anterior vira histórico e o pedido aberto fecha como atendido.
-    inicio (AAAA-MM-DD, opcional): começa o treino nessa data."""
+    inicio (AAAA-MM-DD, opcional): começa o treino nessa data. O painel manda {"plano": ..., "mapa": ...}:
+    mapa diz o que fazer com os exercícios que não estão no catálogo (ver aplicar_catalogo)."""
+    mapa = None
+    if isinstance(plano, dict) and "plano" in plano and "dias" not in plano:
+        plano, mapa = plano["plano"], plano.get("mapa")
     if not isinstance(plano, dict) or plano.get("formato") == "treino-registros":
         raise RuntimeError("Isso não é um treino (.app.json).")
     if not plano.get("inicio") or not plano.get("dias"):
         raise RuntimeError("O treino precisa ter inicio e dias (gere com preparar_app.py).")
-    plano = com_inicio(plano, inicio)
+    plano = aplicar_catalogo(com_inicio(plano, inicio), mapa)
     pid = plano.get("id_plano") or "plano-" + plano["inicio"]
     t = agora()
     linhas = [{"user_id": user_id, "id": p["id"], "dados": {**p["dados"], "ativo": False}, "atualizado_em": t, "excluido": False}
@@ -391,7 +662,13 @@ def painel():
             raise
         aviso = str(e)
     planos, sessoes, pedidos = tabela("planos"), tabela("sessoes"), pedidos_abertos()
+    cat = catalogo()
+    exportar_catalogo(cat)  # o arquivo do agente fica sempre igual ao Supabase
+    usos = usos_exercicios() if cat else {}
     return {
+        "catalogo": None if cat is None else sorted([{**c, "usos": usos.get(i, 0)} for i, c in cat.items()], key=lambda c: chave_nome(c["nome"])),
+        "opcoes_ex": OPCOES_EX,
+        "semente": len(json.load(open(CATALOGO_ARQ, encoding="utf8"))) if cat == {} and os.path.exists(CATALOGO_ARQ) else 0,
         "alunos": [resumo(u, planos, sessoes, pedidos) for u in sorted(us, key=lambda u: u.get("created_at", ""))],
         "personais": sorted(pers, key=lambda p: p["nome"].lower()),
         "aviso": aviso,
@@ -411,6 +688,11 @@ API_POST = {
     "/api/aluno/excluir": lambda q, d: excluir_aluno(q["user"]),
     "/api/aluno/importar": lambda q, d: importar(q["user"], d, q.get("inicio")),
     "/api/aluno/dispensar": lambda q, d: {"ok": True, "n": fechar_pedidos(q["user"], "dispensado")},
+    "/api/treino/verificar": lambda q, d: verificar_treino(d),
+    "/api/exercicio/salvar": lambda q, d: salvar_exercicio(d),
+    "/api/exercicio/excluir": lambda q, d: excluir_exercicio(q["id"]),
+    "/api/exercicio/foto": lambda q, d: salvar_foto(q["id"], d),
+    "/api/exercicio/semente": lambda q, d: enviar_semente(),
     "/api/personal/salvar": lambda q, d: salvar_personal(d),
     "/api/personal/excluir": lambda q, d: excluir_personal(q["id"]),
 }
@@ -455,6 +737,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.enviar(200, open(os.path.join(WEB, nome), "rb").read(), tipo)
         if caminho == "/api/painel":
             return self.rodar(lambda: self.enviar(200, painel()))
+        if caminho == "/api/base":  # busca de imagens na free-exercise-db
+            return self.rodar(lambda: self.enviar(200, base_exercicios(q.get("q", ""))))
         # registros e treino: ?baixar=1 vem como arquivo; sem ele, como texto (para o botão de copiar)
         if caminho == "/api/aluno/registros":
             def f():

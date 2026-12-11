@@ -72,8 +72,49 @@
       <textarea name="json" placeholder='{"formato":"treino-plano", ...}'></textarea>
       <label>Começa em <span class="dica" data-inicio-dica></span><input name="inicio" type="date"></label>
     </div>
+    <!-- exercícios que não estão no catálogo: o painel pergunta antes de importar -->
+    <div class="novos" data-novos hidden></div>
     <p class="erro"></p>
     <div class="rodape"><button type="button" class="btn" data-fechar>Cancelar</button><button type="submit" class="btn pri">Importar</button></div>
+  </form>
+</dialog>
+
+<!-- Exercício do catálogo: novo e editar -->
+<dialog id="dlg-exercicio" class="largo">
+  <form novalidate autocomplete="off">
+    <h3></h3>
+    <p class="desc">O ID não muda depois de criado: é por ele que os treinos acham o exercício. Imagem trocada aqui muda em todos os treinos.</p>
+    <div class="campos">
+      <div class="dupla">
+        <label>Nome<input name="nome" maxlength="80"></label>
+        <label>ID<input name="id" maxlength="60" spellcheck="false" placeholder="minúsculas e hífen: cadeira-abdutora"></label>
+      </div>
+      <div class="dupla">
+        <label>Grupo principal<select name="grupo"></select></label>
+        <label>Equipamento<select name="equipamento"></select></label>
+      </div>
+      <div class="dupla">
+        <label>Padrão de movimento<select name="padrao"></select></label>
+        <label>Tipo<select name="tipo"></select></label>
+      </div>
+      <label class="check"><input type="checkbox" name="unilateral"> Unilateral (um lado por vez)</label>
+      <fieldset class="secundarios"><legend>Músculos secundários</legend><div data-secundarios></div></fieldset>
+      <label>Músculo (texto que aparece no app)<input name="musculo" maxlength="120"></label>
+      <label>Como fazer (usado quando o treino não traz explicação)<textarea name="explicacao" class="curto"></textarea></label>
+      <div class="imagens">
+        <b>Imagens</b>
+        <div class="thumbs" data-thumbs></div>
+        <div class="busca-base">
+          <input type="search" data-base-q placeholder="Buscar na base (em inglês: squat, row, curl…)">
+          <button type="button" class="btn" data-base-buscar>Buscar</button>
+          <label class="btn">Enviar foto<input type="file" accept="image/*" data-foto hidden></label>
+        </div>
+        <div class="resultados" data-base-res></div>
+      </div>
+      <p class="dica" data-apelidos></p>
+    </div>
+    <p class="erro"></p>
+    <div class="rodape"><button type="button" class="btn texto-perigo" data-acao="excluir-exercicio" data-excluir hidden>Excluir exercício</button><button type="button" class="btn" data-fechar>Cancelar</button><button type="submit" class="btn pri">Salvar</button></div>
   </form>
 </dialog>
 

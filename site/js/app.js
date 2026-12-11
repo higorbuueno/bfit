@@ -83,7 +83,7 @@ function carregarPlano() {
   S.planoRec = null; S.plano = null;
   if (!store.user) return;
   const ativos = store.todos("planos").filter((r) => r.dados.ativo).sort((a, b) => b.atualizado_em.localeCompare(a.atualizado_em));
-  if (ativos[0]) { S.planoRec = ativos[0]; S.plano = P.normalizar(ativos[0].dados.plano); }
+  if (ativos[0]) { S.planoRec = ativos[0]; S.plano = P.normalizar(ativos[0].dados.plano, store.catalogo()); }
   fecharEsquecidos();
   aplicarTema();
 }
@@ -550,7 +550,7 @@ function telaDia(sem, ds) {
   const ses = store.pegar("sessoes", id);
   const todas = sessoes();
   const lista = dia.itens.map((ex, i) => {
-    const u = P.ultimaVez(todas, ex.nome, id);
+    const u = P.ultimaVez(todas, ex.nome, id, ex.ex_id);
     const feitoAqui = ses && ses.dados.exercicios[i] ? ses.dados.exercicios[i].series.filter((s) => s.feito) : [];
     const kgs = (feitoAqui.length ? feitoAqui : u ? u.series : []).map((s) => s.kg).filter((k) => k != null);
     return `<a class="ex-linha" href="#/treino/${sem}/${ds}/${i}">
@@ -661,7 +661,7 @@ function desenharTreino(sem, ds, dia, pags) {
 
   const blocos = grupo.map((i, gi) => {
     const ex = dia.itens[i], reg = d.exercicios[i];
-    const u = P.ultimaVez(todas, ex.nome, sessaoAtual.id);
+    const u = P.ultimaVez(todas, ex.nome, sessaoAtual.id, ex.ex_id);
     const rotGrupo = ex.circuito ? `Circuito · ${ex.circuitoPos}` : grupo.length > 1 ? `Bi-set · ${gi + 1}/2` : "";
     // meta comprida igual em todas as séries ("6–8 por lado, pausa de 5–8 s"): uma linha só, acima das séries
     const notasMeta = [...new Set(ex.series.map((s) => s.meta.nota))];

@@ -1,6 +1,6 @@
 "use strict";
 /* Painel admin do BFIT. A página fala só com o admin.py (127.0.0.1), nunca direto com o Supabase.
-   1. Utilidades           2. Estado e servidor        3. Rotas (#/geral, #/alunos, #/personais)
+   1. Utilidades           2. Estado e servidor        3. Rotas (#/geral, #/alunos, #/personais, #/exercicios)
    4. Peças de interface   5. Telas                    6. Carregar e desenhar
    7. Diálogos             8. Ações dos botões (data-acao="...")      9. Início
    Botões das telas usam data-acao + data-id; a lista ACOES (seção 8) diz o que cada um faz. */
@@ -15,6 +15,7 @@ const inicial = (nome) => esc((nome || "?").trim().charAt(0).toUpperCase() || "?
 const ICONES = {
   geral: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
   alunos: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/>',
+  exercicios: '<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
   personais: '<circle cx="12" cy="7" r="3.5"/><path d="M5 21c.6-4 3.3-6.5 7-6.5s6.4 2.5 7 6.5M9 14.8l3 3.2 3-3.2"/>',
   mais: '<path d="M12 5v14M5 12h14"/>',
   baixar: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
@@ -37,7 +38,12 @@ function toast(msg) {
 const mostrarErro = (msg = "") => { $("#erro").textContent = msg; };
 
 // ============================================================ 2. Estado e servidor
-const S = { alunos: [], personais: [], aviso: null, busca: "", pedidosVistos: null };
+const S = { alunos: [], personais: [], aviso: null, busca: "", pedidosVistos: null,
+  catalogo: [], opcoes_ex: {}, semente: 0, buscaEx: "" };
+// Imagens do catálogo: "Pasta/0.jpg" é da base free-exercise-db; link completo (foto própria) vale como está.
+const FOTOS = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
+const foto = (src) => (/^(https?:|data:)/.test(src) ? src : FOTOS + src);
+const acharEx = (id) => (S.catalogo || []).find((c) => c.id === id);
 
 /** GET sem corpo; POST quando há corpo (objeto vira JSON). Erro do servidor vira exceção com a mensagem dele. */
 async function api(url, corpo) {
@@ -67,7 +73,7 @@ const SITUACOES = {
 const contar = (s) => S.alunos.filter(SITUACOES[s][1]).length;
 
 // ============================================================ 3. Rotas
-const TELAS = { geral: "Visão geral", alunos: "Alunos", personais: "Personais" };
+const TELAS = { geral: "Visão geral", alunos: "Alunos", personais: "Personais", exercicios: "Exercícios" };
 
 function rota() {
   const [nome, qs] = location.hash.replace(/^#\/?/, "").split("?");
@@ -274,10 +280,49 @@ function cartaoPersonal(p) {
   </article>`;
 }
 
+// ---------- Exercícios (catálogo)
+function telaExercicios(params) {
+  if (S.catalogo === null) return cabecalho("Exercícios", "Catálogo com ID fixo e categorias") +
+    `<div class="aviso">Falta a tabela de exercícios no Supabase: rode de novo o <b>site/supabase/schema.sql</b> no SQL Editor (pode rodar quantas vezes quiser) e clique em Atualizar.</div>`;
+  const grupos = [["", "Todos os grupos"], ...(S.opcoes_ex.grupo || []).map((g) => [g, g])];
+  const semente = !S.catalogo.length && S.semente ? `<div class="aviso semente"><span>Catálogo vazio. O arquivo <b>catalogo/exercicios.json</b> tem ${plural(S.semente, "exercício categorizado", "exercícios categorizados")}: envie e os treinos atuais já ficam ligados a ele.</span>${botao("semente", "", "Enviar catálogo inicial", "pri")}</div>` : "";
+  return cabecalho("Exercícios", `<span id="contagem-ex"></span>`, `
+      <input id="busca-ex" type="search" placeholder="Buscar nome ou ID…" value="${esc(S.buscaEx)}">
+      ${select("filtro-g", grupos, params.get("g") || "")}
+      <button class="btn pri" data-acao="novo-exercicio">${ic("mais")} Novo exercício</button>`) + semente + `
+    <div class="grade ex" role="table" aria-label="Exercícios">
+      <div class="linha cab" role="row"><span role="columnheader">Exercício</span><span role="columnheader">Grupo</span>
+        <span role="columnheader">Equipamento · padrão</span><span role="columnheader">Treinos</span><span role="columnheader"></span></div>
+      <div id="linhas-ex" style="display:contents"></div>
+    </div>`;
+}
+
+function listarExercicios() {
+  const g = rota().params.get("g") || "", q = S.buscaEx.trim().toLowerCase();
+  const lista = S.catalogo.filter((c) => !g || c.grupo === g)
+    .filter((c) => !q || `${c.nome} ${c.id} ${(c.apelidos || []).join(" ")}`.toLowerCase().includes(q));
+  $("#contagem-ex").textContent = lista.length === S.catalogo.length ? plural(S.catalogo.length, "exercício", "exercícios") : `${lista.length} de ${S.catalogo.length}`;
+  $("#linhas-ex").innerHTML = lista.map((c) => `<div class="linha" role="row">
+      <div role="cell" class="c-aluno"><div class="pessoa">${c.imagens && c.imagens[0] ? `<img class="thumb" src="${esc(foto(c.imagens[0]))}" alt="" loading="lazy">` : `<span class="thumb"></span>`}
+        <div><div class="nome"><span class="corta">${esc(c.nome)}</span></div><span class="sub corta">${esc(c.id)}${c.unilateral ? " · unilateral" : ""}</span></div></div></div>
+      <div role="cell" data-rot="Grupo"><span class="corta">${esc(c.grupo)}</span>${c.secundarios && c.secundarios.length ? `<span class="sub corta">+ ${esc(c.secundarios.join(", "))}</span>` : ""}</div>
+      <div role="cell" data-rot="Equipamento"><span class="corta">${esc(c.equipamento || "—")}</span><span class="sub corta">${esc([c.padrao, c.tipo].filter(Boolean).join(" · "))}</span></div>
+      <div role="cell" data-rot="Treinos">${c.usos ? plural(c.usos, "treino", "treinos") : `<span class="mudo">nenhum</span>`}</div>
+      <div role="cell" class="c-acoes"><div class="acoes">${botaoIcone("editar-exercicio", c.id, "editar", "Editar " + c.nome)}</div></div>
+    </div>`).join("") || `<div class="vazia">${S.catalogo.length ? "Nenhum exercício com esses filtros." : "Catálogo vazio."}</div>`;
+}
+
+function ligarExercicios() {
+  if (S.catalogo === null) return;
+  listarExercicios();
+  $("#busca-ex").addEventListener("input", (e) => { S.buscaEx = e.target.value; listarExercicios(); });
+  $("#filtro-g").addEventListener("change", (e) => { location.hash = "#/exercicios" + (e.target.value ? "?g=" + encodeURIComponent(e.target.value) : ""); });
+}
+
 // ============================================================ 6. Carregar e desenhar
 function desenharMenu(atual) {
   const np = comPedido().length;
-  const contagem = { geral: np ? `<span class="n alerta">${np}</span>` : "", alunos: S.alunos.length, personais: S.personais.length };
+  const contagem = { geral: np ? `<span class="n alerta">${np}</span>` : "", alunos: S.alunos.length, personais: S.personais.length, exercicios: (S.catalogo || []).length || "" };
   $("#menu").innerHTML = Object.entries(TELAS).map(([k, titulo]) =>
     `<a href="#/${k}" class="${k === atual ? "on" : ""}" ${k === atual ? 'aria-current="page"' : ""}>${ic(k)}<span>${titulo}</span><span class="n">${contagem[k]}</span></a>`).join("");
   document.title = (np ? `(${np}) ` : "") + "BFIT Admin";
@@ -287,8 +332,9 @@ function render() {
   const { nome, params } = rota();
   desenharMenu(nome);
   $("#aviso").innerHTML = S.aviso ? `<div class="aviso">${esc(S.aviso)}</div>` : "";
-  $("#tela").innerHTML = { geral: telaGeral, alunos: telaAlunos, personais: telaPersonais }[nome](params);
+  $("#tela").innerHTML = { geral: telaGeral, alunos: telaAlunos, personais: telaPersonais, exercicios: telaExercicios }[nome](params);
   if (nome === "alunos") ligarAlunos();
+  if (nome === "exercicios") ligarExercicios();
 }
 
 async function carregar() {
@@ -409,6 +455,7 @@ function sugerirInicio() {
 function abrirImportar(a) {
   const dlg = $("#dlg-importar");
   $("form", dlg).reset();
+  limparNovos();
   $("h3", dlg).textContent = "Importar treino · " + a.nome;
   abrir(dlg, a.id);
   sugerirInicio();
@@ -418,7 +465,41 @@ $("#arquivo").addEventListener("change", async (e) => {
   if (arq) $("#dlg-importar textarea").value = await arq.text();
   sugerirInicio();
 });
-$("#dlg-importar textarea").addEventListener("input", sugerirInicio);
+$("#dlg-importar textarea").addEventListener("input", () => { sugerirInicio(); limparNovos(); });
+
+// Exercícios do treino que não estão no catálogo: uma linha para cada, com "ligar a um existente" ou "criar novo".
+const IMP = { novos: null };
+function limparNovos() { IMP.novos = null; const box = $("[data-novos]"); box.hidden = true; box.innerHTML = ""; }
+function mostrarNovos(novos) {
+  IMP.novos = novos;
+  const grupos = S.opcoes_ex.grupo || [];
+  const todos = (S.catalogo || []).map((c) => `<option value="ligar:${esc(c.id)}">${esc(c.nome)}</option>`).join("");
+  const box = $("[data-novos]");
+  box.innerHTML = `<h4>${plural(novos.length, "exercício novo", "exercícios novos")}: o que fazer com ${novos.length === 1 ? "ele" : "cada um"}?</h4>` + novos.map((n, k) => `
+    <div class="novo" data-k="${k}">
+      <div><b>${esc(n.nome)}</b><span class="sub">${esc(n.id_sugerido)}</span></div>
+      <select data-destino>
+        <option value="criar">Criar no catálogo (${esc(n.id_sugerido)})</option>
+        <optgroup label="Parecidos">${n.sugestoes.map((c) => `<option value="ligar:${esc(c.id)}">É o mesmo que: ${esc(c.nome)}</option>`).join("")}</optgroup>
+        <optgroup label="Todos">${todos}</optgroup>
+      </select>
+      <select data-grupo>${[["", "Grupo principal…"], ...grupos.map((g) => [g, g])].map(([v, t]) => `<option value="${esc(v)}"${v === n.grupo ? " selected" : ""}>${esc(t)}</option>`).join("")}</select>
+    </div>`).join("");
+  box.hidden = false;
+  box.querySelectorAll("[data-destino]").forEach((s) => s.addEventListener("change", () => { s.closest(".novo").querySelector("[data-grupo]").hidden = s.value !== "criar"; }));
+}
+function mapaNovos() {
+  const mapa = {};
+  for (const linha of document.querySelectorAll("[data-novos] .novo")) {
+    const n = IMP.novos[+linha.dataset.k], dest = $("[data-destino]", linha).value;
+    if (dest.startsWith("ligar:")) { mapa[n.chave] = { ligar: dest.slice(6) }; continue; }
+    const grupo = $("[data-grupo]", linha).value;
+    if (!grupo) throw new Error(`Escolha o grupo principal de "${n.nome}" (ou ligue a um exercício que já existe).`);
+    mapa[n.chave] = { criar: { id: n.id_sugerido, nome: n.nome.replace(/\s*\(.*?\)\s*/g, " ").trim() || n.nome, grupo,
+      ...Object.fromEntries(["equipamento", "padrao", "tipo", "unilateral", "secundarios"].filter((k) => n[k] != null).map((k) => [k, n[k]])) } };
+  }
+  return mapa;
+}
 enviar("#dlg-importar", async (d, id) => {
   const a = acharAluno(id);
   let plano;
@@ -426,9 +507,97 @@ enviar("#dlg-importar", async (d, id) => {
   catch { throw new Error("O texto não é um JSON válido."); }
   if (!d.inicio) throw new Error("Escolha a data em que o treino começa.");
   if (plano.modo !== "rodizio" && new Date(d.inicio + "T12:00").getDay() !== 1) throw new Error("O treino semanal começa numa segunda-feira: escolha uma segunda.");
+  if (!IMP.novos) {  // 1ª vez: confere os exercícios no catálogo; se houver novos, pergunta antes de importar
+    const v = await api("/api/treino/verificar", plano);
+    if (v.novos.length) { mostrarNovos(v.novos); return false; }
+    IMP.novos = [];
+  }
+  const mapa = mapaNovos();
   if (a.plano && !confirm(`Trocar "${a.plano.titulo}" por "${plano.titulo || "novo treino"}" para ${a.nome}?\nO treino atual fica no histórico.`)) return false;
-  const r = await api(urlAluno("importar", id) + "&inicio=" + encodeURIComponent(d.inicio), plano);
+  const r = await api(urlAluno("importar", id) + "&inicio=" + encodeURIComponent(d.inicio), { plano, mapa });
+  limparNovos();
   toast(`Treino importado para ${a.nome}` + (r.pedidos_atendidos ? " · pedido atendido ✓" : ""));
+  carregar();
+});
+
+// ---------- Exercício do catálogo (novo / editar)
+const EX = { imagens: [], base: "" };
+function desenharThumbs() {
+  $("[data-thumbs]").innerHTML = EX.imagens.map((src, k) => `<figure><img src="${esc(foto(src))}" alt=""><button type="button" data-tirar="${k}" aria-label="Tirar imagem">✕</button></figure>`).join("")
+    || `<span class="dica">Sem imagem: busque na base ou envie uma foto.</span>`;
+}
+function abrirExercicio(c) {
+  const dlg = $("#dlg-exercicio"), f = $("form", dlg), o = S.opcoes_ex;
+  f.reset();
+  const opcoes = (lista, vazio) => [["", vazio], ...lista.map((v) => [v, v])].map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("");
+  f.grupo.innerHTML = opcoes(o.grupo, "Escolha…");
+  f.equipamento.innerHTML = opcoes(o.equipamento, "—");
+  f.padrao.innerHTML = opcoes(o.padrao, "—");
+  f.tipo.innerHTML = opcoes(o.tipo, "—");
+  $("[data-secundarios]", dlg).innerHTML = o.grupo.map((g) => `<label><input type="checkbox" value="${esc(g)}" ${c && (c.secundarios || []).includes(g) ? "checked" : ""}> ${esc(g)}</label>`).join("");
+  $("h3", dlg).textContent = c ? `Editar ${c.nome}` : "Novo exercício";
+  for (const k of ["nome", "id", "grupo", "equipamento", "padrao", "tipo", "musculo", "explicacao"]) f[k].value = c ? c[k] || "" : "";
+  f.unilateral.checked = !!(c && c.unilateral);
+  f.id.readOnly = !!c;
+  EX.imagens = c ? [...(c.imagens || [])] : [];
+  EX.base = c ? c.base || "" : "";
+  $("[data-apelidos]", dlg).textContent = c && c.apelidos && c.apelidos.length ? "Nomes nos treinos: " + c.apelidos.join(" · ") : "";
+  $("[data-base-res]", dlg).innerHTML = "";
+  $("[data-base-q]", dlg).value = "";
+  desenharThumbs();
+  mostrarExcluir(dlg, c);
+  abrir(dlg, c ? c.id : "");
+  f.nome.focus();
+}
+// novo exercício: o ID sai do nome
+$("#dlg-exercicio [name=nome]").addEventListener("input", (e) => {
+  const f = e.target.form;
+  if (!f.id.readOnly) f.id.value = e.target.value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+});
+$("[data-thumbs]").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-tirar]");
+  if (b) { EX.imagens.splice(+b.dataset.tirar, 1); desenharThumbs(); }
+});
+async function buscarBase() {
+  const q = $("[data-base-q]").value.trim(), res = $("[data-base-res]");
+  if (!q) return;
+  res.innerHTML = `<span class="dica">Buscando…</span>`;
+  try {
+    const lista = await api("/api/base?q=" + encodeURIComponent(q));
+    res.innerHTML = lista.map((b, k) => `<button type="button" data-base="${k}"><img src="${esc(foto(b.imagens[0] || ""))}" alt="" loading="lazy">${esc(b.nome)}</button>`).join("")
+      || `<span class="dica">Nada encontrado. Tente outra palavra em inglês.</span>`;
+    res.onclick = (e) => {
+      const b = e.target.closest("[data-base]");
+      if (!b) return;
+      const item = lista[+b.dataset.base];
+      EX.imagens = [...item.imagens];
+      EX.base = item.id;
+      desenharThumbs();
+      toast("Imagens trocadas: salve para valer em todos os treinos");
+    };
+  } catch (err) { res.innerHTML = `<span class="dica">${esc(err.message)}</span>`; }
+}
+$("[data-base-buscar]").addEventListener("click", buscarBase);
+$("[data-base-q]").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); buscarBase(); } });
+$("[data-foto]").addEventListener("change", async (e) => {
+  const arq = e.target.files[0], f = $("#dlg-exercicio form");
+  e.target.value = "";
+  if (!arq) return;
+  if (!f.id.value) return toast("Digite o nome (ou o ID) antes de enviar a foto");
+  const dataurl = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(arq); });
+  try {
+    const r = await api("/api/exercicio/foto?id=" + encodeURIComponent(f.id.value), { dataurl });
+    EX.imagens = [r.url, ...EX.imagens].slice(0, 4);
+    desenharThumbs();
+    toast("Foto enviada: salve para valer em todos os treinos");
+  } catch (err) { $("#dlg-exercicio .erro").textContent = err.message; }
+});
+enviar("#dlg-exercicio", async (d, id) => {
+  const secundarios = [...document.querySelectorAll("[data-secundarios] input:checked")].map((i) => i.value);
+  const atual = acharEx(id);
+  await api("/api/exercicio/salvar", { ...d, unilateral: !!d.unilateral, secundarios, imagens: EX.imagens, base: EX.base,
+    apelidos: atual ? atual.apelidos : [], novo: !id });
+  toast(id ? "Exercício atualizado" : "Exercício criado");
   carregar();
 });
 
@@ -466,6 +635,21 @@ const ACOES = {
     if (!confirm(`Dispensar o pedido de ${a.nome} sem importar treino?`)) return;
     await api(urlAluno("dispensar", id), {});
     toast("Pedido dispensado");
+    carregar();
+  },
+  "novo-exercicio": () => abrirExercicio(),
+  "editar-exercicio": (id) => abrirExercicio(acharEx(id)),
+  "excluir-exercicio": async (id) => {
+    const c = acharEx(id);
+    if (!confirm(`Excluir ${c.nome} do catálogo?`)) return;
+    await api("/api/exercicio/excluir?id=" + encodeURIComponent(id), {});
+    $("#dlg-exercicio").close();
+    toast("Exercício excluído");
+    carregar();
+  },
+  "semente": async () => {
+    const r = await api("/api/exercicio/semente", {});
+    toast(`Catálogo enviado: ${plural(r.exercicios, "exercício", "exercícios")} · ${plural(r.treinos_ligados, "treino ligado", "treinos ligados")}`);
     carregar();
   },
   "novo-personal": () => abrirPersonal(),

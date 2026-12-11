@@ -36,6 +36,8 @@ export const store = {
   estadoSync: "ok", // ok | pendente | enviando | offline | erro
   ouvir(f) { ouvintes.add(f); return () => ouvintes.delete(f); },
   get user() { return user; },
+  // catálogo de exercícios (o mesmo para todos): {ex_id: {nome, imagens, grupo, ...}}
+  catalogo() { return LS.get("tr.catalogo", { itens: {} }).itens; },
 
   async init() {
     if (this.modo === "nuvem") {
@@ -136,6 +138,7 @@ export const store = {
           if (!local || local.atualizado_em < r.atualizado_em) { db[t][r.id] = r; mudou = true; }
         }
       }
+      if (await puxarCatalogo()) mudou = true;
       db.ultimoPull = agora();
       persistir();
       this.estadoSync = "ok";
@@ -146,6 +149,22 @@ export const store = {
     }
   },
 };
+
+// Catálogo de exercícios: traz só o que mudou desde a última vez. Tabela ainda não criada: segue sem catálogo.
+async function puxarCatalogo() {
+  const c = LS.get("tr.catalogo", { itens: {}, desde: null });
+  let q = sb.from("exercicios").select("id,dados,atualizado_em,excluido");
+  if (c.desde) q = q.gt("atualizado_em", c.desde);
+  const { data, error } = await q;
+  if (error) { if (!semTabela(error)) console.error(error); return false; }
+  if (!data.length) return false;
+  for (const r of data) {
+    if (r.excluido) delete c.itens[r.id]; else c.itens[r.id] = r.dados;
+    if (!c.desde || r.atualizado_em > c.desde) c.desde = r.atualizado_em;
+  }
+  LS.set("tr.catalogo", c);
+  return true;
+}
 
 // A sessão guardada no aparelho pode estar velha: busca a conta no servidor para pegar o personal atual.
 async function atualizarConta() {

@@ -179,6 +179,38 @@ dialog .erro { margin-top: 12px; }
 .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 10; padding: 10px 18px; border-radius: 10px; background: #1f2a40; color: var(--tx); box-shadow: 0 8px 24px rgb(0 0 0 / .4); opacity: 0; transition: opacity .2s; pointer-events: none; }
 .toast.on { opacity: 1; }
 
+/* ---------------------------------------------------------------- 10. Exercícios (catálogo) */
+.grade.ex { grid-template-columns: minmax(220px, 2.2fr) minmax(110px, 1fr) minmax(150px, 1.4fr) minmax(90px, .8fr) max-content; }
+.thumb { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--card2); flex: none; }
+.pessoa .thumb + div { min-width: 0; }
+.campos .curto { min-height: 80px; font: inherit; }
+.campos .check { display: flex; align-items: center; gap: 8px; font-weight: 500; color: var(--tx); }
+.campos .check input { width: auto; }
+.secundarios { border: 1px solid var(--linha); border-radius: 10px; padding: 8px 12px 12px; }
+.secundarios legend { color: var(--tx2); font-size: 13px; font-weight: 600; padding: 0 4px; }
+.secundarios div { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.secundarios label { display: flex; align-items: center; gap: 6px; font-weight: 500; color: var(--tx); }
+.secundarios input { width: auto; }
+.imagens { display: grid; gap: 8px; }
+.imagens > b { color: var(--tx2); font-size: 13px; }
+.thumbs { display: flex; flex-wrap: wrap; gap: 8px; min-height: 20px; }
+.thumbs figure { position: relative; margin: 0; }
+.thumbs img { width: 110px; height: 80px; object-fit: cover; border-radius: 8px; background: var(--card2); }
+.thumbs button { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: rgb(0 0 0 / .7); color: #fff; cursor: pointer; }
+.busca-base { display: flex; gap: 8px; }
+.busca-base input { flex: 1; }
+.resultados { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; max-height: 260px; overflow: auto; }
+.resultados button { display: grid; gap: 4px; padding: 6px; border: 1px solid var(--linha); border-radius: 8px; background: var(--card2); color: var(--tx); cursor: pointer; text-align: left; font-size: 12px; }
+.resultados button:hover { border-color: var(--ac-borda); }
+.resultados img { width: 100%; height: 70px; object-fit: cover; border-radius: 6px; }
+/* importar: exercícios fora do catálogo */
+.novos { margin-top: 16px; display: grid; gap: 10px; }
+.novos h4 { font-size: 14px; }
+.novo { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 8px; align-items: center; padding: 10px; border: 1px solid var(--linha); border-radius: 10px; }
+.novo b { font-size: 13px; }
+.novo .sub { font-size: 12px; }
+.semente { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
 /* Janela estreita: o menu lateral vira uma barra no topo */
 @media (max-width: 760px) {
   .app { grid-template-columns: minmax(0, 1fr); }

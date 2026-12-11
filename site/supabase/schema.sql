@@ -46,3 +46,22 @@ create table if not exists public.personais (
 alter table public.personais enable row level security;
 revoke all on public.personais from anon, authenticated;
 grant select, insert, update, delete on public.personais to service_role;
+
+-- Catálogo de exercícios: ID fixo (ex.: "cadeira-abdutora"), categorias e imagens.
+-- O painel admin grava (Secret key); quem tem login só lê (o app pega as imagens daqui pelo ex_id do treino).
+create table if not exists public.exercicios (
+  id text primary key,
+  dados jsonb not null,
+  atualizado_em timestamptz not null default now(),
+  excluido boolean not null default false
+);
+alter table public.exercicios enable row level security;
+drop policy if exists "login le" on public.exercicios;
+create policy "login le" on public.exercicios for select to authenticated using (true);
+grant select on public.exercicios to authenticated;
+revoke all on public.exercicios from anon;
+grant select, insert, update, delete on public.exercicios to service_role;
+create index if not exists exercicios_sync on public.exercicios (atualizado_em);
+
+-- Fotos próprias dos exercícios (Storage): pasta pública para ler; só o painel (Secret key) envia.
+insert into storage.buckets (id, name, public) values ('exercicios', 'exercicios', true) on conflict (id) do nothing;
