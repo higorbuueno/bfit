@@ -1020,7 +1020,7 @@ const $desc = document.getElementById("descanso");
 const $pular = $desc.querySelector(".pular");
 function iniciarDescanso(seg, corpo = "") {
   pararGuia();
-  T.fim = Date.now() + seg * 1000; T.total = seg; T.avisado = false; T.corpo = corpo;
+  T.fim = Date.now() + seg * 1000; T.total = seg; T.avisado = false; T.visto = 0; T.corpo = corpo;
   if (avisoLigado()) store.avisarDescanso(seg, corpo);
   sessionStorage.setItem("tr.descanso", JSON.stringify(T));
   $desc.classList.remove("acabou");
@@ -1036,7 +1036,11 @@ function tickDescanso() {
   if (!T.fim) return;
   const rest = Math.ceil((T.fim - Date.now()) / 1000);
   if (rest <= 0) {
-    // "Bora!" fica na tela até tocar em OK (ou marcar a próxima série)
+    // "Bora!" some sozinho 5 s depois de aparecer com o app à vista (OK fecha antes).
+    // Se acabou com a tela bloqueada, os 5 s só contam quando o app volta à frente.
+    if (document.hidden) return;
+    if (!T.visto) { T.visto = Date.now(); sessionStorage.setItem("tr.descanso", JSON.stringify(T)); }
+    if (Date.now() - T.visto > 5000) return pararDescanso();
     if (!$desc.classList.contains("acabou")) {
       $desc.classList.add("on", "acabou");
       document.body.classList.add("com-descanso");
@@ -1064,7 +1068,7 @@ $desc.addEventListener("click", (e) => {
   if (!b) return;
   const v = b.dataset.d;
   if (v === "pular") return pararDescanso();
-  T.fim = Math.max(Date.now() + 5000, T.fim + +v * 1000); T.total = Math.max(T.total, Math.ceil((T.fim - Date.now()) / 1000)); T.avisado = false;
+  T.fim = Math.max(Date.now() + 5000, T.fim + +v * 1000); T.total = Math.max(T.total, Math.ceil((T.fim - Date.now()) / 1000)); T.avisado = false; T.visto = 0;
   if (avisoLigado()) store.avisarDescanso(Math.ceil((T.fim - Date.now()) / 1000), T.corpo);
   $desc.classList.remove("acabou");
   $pular.textContent = "Pular";
