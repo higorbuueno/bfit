@@ -1,0 +1,715 @@
+{
+ "titulo": "Treino Masculino — Hipertrofia",
+ "subtitulo": "Início: segunda 07/12/2026 · 12 semanas (até 28/02/2027) · 5 dias por semana · divisão híbrida Superior/Inferior com dia de ombros e braços · repetições próprias por exercício · foco em costas largas, ombros e braços",
+ "regras": [
+  "Divisão: Seg Superiores A (costas e peito pesados), Ter Inferiores A (quadríceps), Qua Ombros e braços, Qui Inferiores B (posterior e glúteo), Sex Superiores B (costas e peito com reps mais altas). Cada grupo é treinado 2 vezes por semana, com 48 h ou mais entre sessões do mesmo grupo. Sáb e dom: descanso, caminhada.",
+  "Sessões de 65 a 75 min (Qui e Sex podem chegar a 75 a 80 min). Aquecimento: 5 min leves + 2 séries progressivas (cerca de 50% e 75% da carga) só no 1º exercício de cada grupo; isoladores dispensam. Descanso: 2 a 3 min nos compostos, 60 a 90 s nos isoladores e panturrilha.",
+  "RIR = repetições que sobrariam. Compostos livres (agachamento, terra romeno, barra fixa, remada, supinos): termine com RIR 1 a 2. Máquinas, polias e isoladores: última série com RIR 0 a 1. Nunca vá à falha total com barra sobre o corpo sem apoio ou parceiro.",
+  "RIR por semana (série final): S1 = 3 (acertar cargas) · S2 = 2 a 3 · S3 = 2 · S4 = 1 a 2 · S5 = 0 a 1 (pico) · S6 = deload · S7 = 2 · S8 = 2 · S9 = 1 a 2 · S10 = 1 · S11 = 0 a 1 · S12 = deload.",
+  "Progressão (dupla progressão): cada exercício tem uma faixa de repetições. Primeiro suba as repetições; quando bater o teto da faixa em todas as séries com técnica limpa e RIR 1 ou mais, suba a carga (+2,5 a 5% ou o menor incremento: halteres +1 a 2 kg, barra +2,5 kg) e volte ao início da faixa. Descida controlada de 2 a 3 s em tudo.",
+  "Anote carga, repetições e RIR de cada série. Sem registro não há progressão. Carga travada por 3 semanas? Cheque sono, calorias, técnica e volume antes de mudar o exercício.",
+  "Deload nas semanas 6 e 12 (ou antes se o rendimento cair por 2 treinos, houver dor articular ou sono ruim): metade das séries de cada exercício, 85 a 90% da carga, RIR 3 a 4, sem falha. Mantenha os 5 dias, só mais curtos.",
+  "Nutrição para recuperar e ganhar massa (74 kg, pesagem em jejum, 3 manhãs por semana, tire a média): manutenção estimada 74 kg x 35 kcal = 2.590 kcal (faixa 2.440 a 2.740). Meta com superávit magro de +250 a +400 kcal = 2.850 a 3.000 kcal/dia (use 2.900 como alvo). Ritmo certo: +0,2 a +0,35 kg por semana (0,25 a 0,5% do peso). Subindo mais que 0,5 kg/semana, corte 150 a 200 kcal; abaixo de 0,1 kg por 2 semanas, some 150 a 200 kcal.",
+  "Proteína: 1,8 a 2,2 g/kg = 74 x 1,8 = 133 g até 74 x 2,2 = 163 g por dia (alvo 150 g), em 4 refeições de 35 a 40 g. Gordura: cerca de 1 g/kg = 74 g (666 kcal). Carboidrato: o restante, (2.900 − 150x4 − 666) / 4 = cerca de 400 g, concentrado em volta do treino.",
+  "Creatina monoidratada 3 a 5 g por dia, todos os dias (inclusive no descanso). Sono 7 a 9 h, que é o suplemento mais forte. Cafeína antes do treino é opcional; consulte médico ou nutricionista antes de qualquer suplemento.",
+  "Leitura honesta do seu momento: pesar cerca de 74 kg contra 79,9 kg (14,4% de gordura, ~68 kg de massa magra) em 11/2025 indica perda real de massa magra, provavelmente alguns quilos, junto de alguma gordura. Faça a pesagem real e as medidas na semana 0 (antes de 07/12). Recuperar o que foi perdido costuma ser rápido porque as fibras musculares guardam os núcleos celulares ganhos antes (memória muscular). Em 12 semanas, recuperar boa parte (algo como +2 a 4 kg de massa magra, peso total +2,5 a 4 kg) é realista; voltar a 80 kg com o mesmo físico em 2 a 3 meses é otimista, pois forçar o ritmo vira gordura.",
+  "Passos: 8.000 a 10.000 por dia (mais que isso come o superávit). Cardio: opcional, 1 a 2 sessões de 20 a 30 min leves (zona 2, esteira ou bicicleta) após o treino de inferiores, só para saúde cardiovascular; sem HIIT.",
+  "Medidas e fotos (frente, perfil, costas) nas semanas 0, 6 e 12, sempre em jejum: peso, cintura, abdome, tórax, braço relaxado e contraído, coxa, panturrilha. Compare com 11/2025 (cintura 77,5, abdome 84,5, tórax 94, braço ~35, coxa 53 a 54, panturrilha ~38) e olhe a tendência de 2 a 4 semanas, não o dia a dia. Faça nova dobra cutânea ao fim do bloco 2."
+ ],
+ "volume": [
+  [
+   "Costas (dorsal, redondo, romboides)",
+   "14 (Seg 7 + Sex 7), mais 3 de face pull"
+  ],
+  [
+   "Peito (10 delas no peitoral superior)",
+   "12 (Seg 7 + Sex 5)"
+  ],
+  [
+   "Deltoide lateral",
+   "12 (Seg 4 + Qua 4 + Sex 4)"
+  ],
+  [
+   "Deltoide posterior",
+   "7 diretas (face pull 3 + crucifixo inverso 4), mais as remadas"
+  ],
+  [
+   "Deltoide anterior",
+   "3 diretas (desenvolvimento) + indiretas dos supinos"
+  ],
+  [
+   "Bíceps",
+   "9 diretas (Qua 6 + Sex 3), mais cerca de 14 indiretas das puxadas e remadas"
+  ],
+  [
+   "Tríceps",
+   "7 diretas (Qua 4 + Sex 3), mais cerca de 15 indiretas dos supinos e desenvolvimento"
+  ],
+  [
+   "Quadríceps",
+   "14 (Ter 10 + Qui 4)"
+  ],
+  [
+   "Posterior de coxa",
+   "10 (Ter 3 + Qui 7), com o terra romeno na posição alongada"
+  ],
+  [
+   "Glúteo",
+   "3 diretas (hip thrust), mais indiretas de agachamento, passada, terra romeno e leg press"
+  ],
+  [
+   "Panturrilha",
+   "10 (Ter 5 + Qui 5)"
+  ],
+  [
+   "Abdômen",
+   "6 diretas (Ter 3 + Qui 3), mais estabilização dos compostos"
+  ]
+ ],
+ "dias": [
+  {
+   "nome": "Segunda",
+   "foco": "Superiores A: costas largas e peito superior (pesado)",
+   "exercicios": [
+    {
+     "nome": "Barra fixa pronada (com peso se passar de 10)",
+     "ingles": "Pullups",
+     "id": "Pullups",
+     "musculo": "Dorsal largo, redondo maior e bíceps",
+     "descanso": "2–3 min",
+     "series": 4,
+     "reps": "6–10",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "última série: RIR 1 (0 se for máquina)"
+     ],
+     "explicacao": "Pegada pronada um pouco além dos ombros, escápulas puxadas para baixo antes de subir. Suba o queixo acima da barra levando os cotovelos para o bolso e desça em 3 s até o braço quase estendido, sem relaxar o ombro. Solte o ar ao subir. Erro comum: balançar, usar impulso e descer pela metade. Não passa de 6? Use a máquina assistida ou a puxada alta."
+    },
+    {
+     "nome": "Supino inclinado com halteres (30°)",
+     "ingles": "Incline Dumbbell Press",
+     "id": "Incline_Dumbbell_Press",
+     "musculo": "Peitoral superior e ombro anterior",
+     "descanso": "2–3 min",
+     "series": 4,
+     "reps": "6–10",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "última série: RIR 1 (0 se for máquina)"
+     ],
+     "explicacao": "Banco a 30°, escápulas juntas e firmes. Desça em 3 s até os halteres ficarem na linha do peito alto, com cotovelos a 45° do tronco, e empurre soltando o ar. Erro comum: banco alto demais (vira ombro) e cotovelos abertos a 90°."
+    },
+    {
+     "nome": "Remada curvada com barra, pegada supinada",
+     "ingles": "Reverse Grip Bent-Over Rows",
+     "id": "Reverse_Grip_Bent-Over_Rows",
+     "musculo": "Dorsal, romboides e bíceps",
+     "descanso": "2–3 min",
+     "series": 3,
+     "reps": "6–10",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "última série: RIR 1 (0 se for máquina)"
+     ],
+     "explicacao": "Tronco a cerca de 45°, joelhos semiflexionados, coluna neutra e barra perto das coxas. Puxe a barra até a base do abdômen, cotovelos junto ao corpo, e desça em 2 a 3 s alongando o dorsal. Erro comum: erguer o tronco a cada repetição e encolher os ombros."
+    },
+    {
+     "nome": "Crossover baixo para alto na polia",
+     "ingles": "Low Cable Crossover",
+     "id": "Low_Cable_Crossover",
+     "musculo": "Peitoral superior (cabeça clavicular)",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "10–15",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: RIR 0-1, técnica limpa"
+     ],
+     "explicacao": "Polias na altura mais baixa, passo à frente e tronco levemente inclinado. Com os cotovelos semiflexionados, leve as mãos em arco até a altura do queixo, apertando o peito 1 s, e volte controlando o alongamento. Erro comum: transformar em rosca ou em supino, dobrando demais os cotovelos."
+    },
+    {
+     "nome": "Elevação lateral com halteres",
+     "ingles": "Side Lateral Raise",
+     "id": "Side_Lateral_Raise",
+     "musculo": "Deltoide lateral",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "12–20",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "mesma carga: RIR 1-2",
+      "última série: RIR 0-1, técnica limpa"
+     ],
+     "explicacao": "Em pé, leve inclinação à frente e cotovelos semiflexionados. Eleve em arco até a altura dos ombros, cotovelo um pouco acima da mão, e desça em 3 s. Erro comum: carga alta demais, balançar o tronco e subir o trapézio."
+    },
+    {
+     "nome": "Face pull na polia",
+     "ingles": "Face Pull",
+     "id": "Face_Pull",
+     "musculo": "Deltoide posterior, manguito e trapézio médio",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "12–20",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: RIR 0-1, técnica limpa"
+     ],
+     "explicacao": "Corda na altura do rosto, pegada neutra. Puxe em direção ao rosto abrindo as mãos e levando os cotovelos para trás e para cima, segure 1 s. Solte o ar ao puxar. Erro comum: usar muito peso e puxar com o tronco inclinando para trás."
+    }
+   ],
+   "abs": [],
+   "data": "Semana 1: 07/12"
+  },
+  {
+   "nome": "Terça",
+   "foco": "Inferiores A: quadríceps e panturrilha",
+   "exercicios": [
+    {
+     "nome": "Agachamento livre com barra (profundo)",
+     "ingles": "Barbell Squat",
+     "id": "Barbell_Squat",
+     "musculo": "Quadríceps e glúteo",
+     "descanso": "2–3 min",
+     "series": 4,
+     "reps": "6–10",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "última série: RIR 1 (0 se for máquina)"
+     ],
+     "explicacao": "Barra alta no trapézio, pés na largura dos ombros com pontas levemente abertas. Desça em 3 s até pelo menos as coxas paralelas, joelhos acompanhando os pés, e suba empurrando o chão. Inspire e trave o abdômen ao descer; solte o ar ao passar a parte mais difícil. Use sempre o rack com travas de segurança. Erro comum: calcanhar saindo do chão e joelhos para dentro."
+    },
+    {
+     "nome": "Passada com halteres (avanço)",
+     "ingles": "Dumbbell Lunges",
+     "id": "Dumbbell_Lunges",
+     "musculo": "Quadríceps e glúteo (unilateral)",
+     "descanso": "2–3 min",
+     "series": 3,
+     "reps": "8–12 por perna",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "última série: RIR 1 (0 se for máquina)"
+     ],
+     "explicacao": "Passo longo, tronco ereto. Desça até o joelho de trás quase tocar o chão, joelho da frente alinhado ao pé, e suba empurrando pelo calcanhar da frente. Erro comum: passo curto, que sobrecarrega o joelho, e tronco caindo para a frente."
+    },
+    {
+     "nome": "Cadeira extensora (pausa em cima)",
+     "ingles": "Leg Extensions",
+     "id": "Leg_Extensions",
+     "musculo": "Quadríceps (reto femoral e vastos)",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "10–15",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: RIR 0-1, técnica limpa"
+     ],
+     "explicacao": "Costas coladas no encosto, rolo no tornozelo e encosto ajustado para o joelho alinhar com o eixo. Estenda até quase travar, segure 1 s apertando a coxa e desça em 3 s. Erro comum: jogar a carga com impulso e tirar o quadril do banco."
+    },
+    {
+     "nome": "Cadeira flexora sentada",
+     "ingles": "Seated Leg Curl",
+     "id": "Seated_Leg_Curl",
+     "musculo": "Posterior de coxa (alongado)",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "10–15",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: RIR 0-1, técnica limpa"
+     ],
+     "explicacao": "Quadril bem encaixado no banco, rolo logo acima do calcanhar. Flexione até o fim, segure 1 s e volte em 3 s alongando bem o posterior. Erro comum: subir o quadril do banco e fazer repetição curta."
+    },
+    {
+     "nome": "Panturrilha em pé na máquina (pausa embaixo)",
+     "ingles": "Standing Calf Raises",
+     "id": "Standing_Calf_Raises",
+     "musculo": "Panturrilha (gastrocnêmio)",
+     "descanso": "60–90 s",
+     "series": 5,
+     "reps": "8–15",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "mesma carga: RIR 1-2",
+      "mesma carga: RIR 1-2",
+      "última série: RIR 0-1, técnica limpa"
+     ],
+     "explicacao": "Ponta dos pés na plataforma, joelhos quase estendidos. Desça alongando ao máximo, pause 1 a 2 s embaixo e suba o mais alto que conseguir. Erro comum: repetição curta e rápida, com rebote."
+    },
+    {
+     "nome": "Elevação de pernas suspenso",
+     "ingles": "Hanging Leg Raise",
+     "id": "Hanging_Leg_Raise",
+     "musculo": "Abdômen inferior e flexores do quadril",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "10–15",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: RIR 0-1, técnica limpa"
+     ],
+     "explicacao": "Pendurado na barra com ombros firmes. Suba as pernas flexionando o quadril e enrole a pelve para cima no topo; desça sem balançar. Solte o ar ao subir. Erro comum: usar impulso. Se for difícil, flexione os joelhos."
+    }
+   ],
+   "abs": [],
+   "data": "Semana 1: 08/12"
+  },
+  {
+   "nome": "Quarta",
+   "foco": "Ombros e braços (deltoide lateral e posterior, bíceps, tríceps)",
+   "exercicios": [
+    {
+     "nome": "Elevação lateral unilateral na polia",
+     "ingles": "Cable Seated Lateral Raise",
+     "id": "Cable_Seated_Lateral_Raise",
+     "musculo": "Deltoide lateral (tensão constante)",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "10–15 por lado",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "mesma carga: RIR 1-2",
+      "última série: RIR 0-1, técnica limpa"
+     ],
+     "explicacao": "Polia baixa, o cabo cruza na frente do corpo e a mão de fora trabalha. Eleve o braço em arco até a altura do ombro, sem balançar, e desça em 3 s. A polia mantém tensão na parte baixa, onde o halter perde. Erro comum: subir o ombro e girar o tronco."
+    },
+    {
+     "nome": "Desenvolvimento com halteres sentado",
+     "ingles": "Dumbbell Shoulder Press",
+     "id": "Dumbbell_Shoulder_Press",
+     "musculo": "Deltoide anterior e lateral, tríceps",
+     "descanso": "2–3 min",
+     "series": 3,
+     "reps": "6–10",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "última série: RIR 1 (0 se for máquina)"
+     ],
+     "explicacao": "Encosto quase reto (80 a 90°), halteres na altura das orelhas e antebraços verticais. Empurre para cima sem bater os halteres e desça em 3 s até a altura das orelhas. Solte o ar ao subir. Erro comum: arquear a lombar e descer pouco."
+    },
+    {
+     "nome": "Crucifixo inverso na máquina",
+     "ingles": "Reverse Machine Flyes",
+     "id": "Reverse_Machine_Flyes",
+     "musculo": "Deltoide posterior",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "12–20",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "mesma carga: RIR 1-2",
+      "última série: RIR 0-1, técnica limpa"
+     ],
+     "explicacao": "Peito apoiado, pegada neutra ou pronada. Abra os braços em arco até a linha dos ombros, cotovelos levemente flexionados, apertando 1 s, e volte controlando. Erro comum: puxar com as costas e fechar as escápulas em vez de abrir os braços."
+    },
+    {
+     "nome": "Rosca inclinada com halteres",
+     "ingles": "Incline Dumbbell Curl",
+     "id": "Incline_Dumbbell_Curl",
+     "musculo": "Bíceps (cabeça longa, alongado)",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "8–12",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: RIR 0-1, técnica limpa"
+     ],
+     "explicacao": "Banco a 45 a 60°, braços pendurados para trás do tronco. Flexione sem tirar os cotovelos de trás do corpo e desça em 3 s até quase estender, mantendo o alongamento. Erro comum: levar os cotovelos para a frente e jogar o ombro."
+    },
+    {
+     "nome": "Rosca martelo na polia com corda",
+     "ingles": "Cable Hammer Curls - Rope Attachment",
+     "id": "Cable_Hammer_Curls_-_Rope_Attachment",
+     "musculo": "Braquial e braquiorradial",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "10–15",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: RIR 0-1, técnica limpa"
+     ],
+     "explicacao": "Polia baixa, pegada neutra, cotovelos colados nas costelas. Suba até a altura do peito e desça em 3 s sem soltar a tensão. Erro comum: balançar o tronco."
+    },
+    {
+     "nome": "Tríceps francês sentado com halter",
+     "ingles": "Seated Triceps Press",
+     "id": "Seated_Triceps_Press",
+     "musculo": "Tríceps (cabeça longa, alongado)",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "8–12",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "mesma carga: RIR 1-2",
+      "última série: RIR 0-1, técnica limpa"
+     ],
+     "explicacao": "Sentado com um halter nas duas mãos acima da cabeça, cotovelos apontando para cima e fechados. Desça atrás da cabeça em 3 s, alongando o tríceps, e estenda sem abrir os cotovelos. Erro comum: cotovelos abertos e arco na lombar."
+    }
+   ],
+   "abs": [],
+   "data": "Semana 1: 09/12"
+  },
+  {
+   "nome": "Quinta",
+   "foco": "Inferiores B: posterior, glúteo e quadríceps",
+   "exercicios": [
+    {
+     "nome": "Terra romeno com halteres",
+     "ingles": "Stiff-Legged Dumbbell Deadlift",
+     "id": "Stiff-Legged_Dumbbell_Deadlift",
+     "musculo": "Posterior de coxa e glúteo (alongado)",
+     "descanso": "2–3 min",
+     "series": 4,
+     "reps": "8–12",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "última série: RIR 1 (0 se for máquina)"
+     ],
+     "explicacao": "Joelhos levemente flexionados e fixos, coluna neutra, halteres rente às pernas. Empurre o quadril para trás até sentir o posterior alongar (em geral abaixo do joelho) e suba levando o quadril à frente. Erro comum: arredondar a lombar e flexionar os joelhos como agachamento."
+    },
+    {
+     "nome": "Leg press 45° (pés baixos e juntos)",
+     "ingles": "Leg Press",
+     "id": "Leg_Press",
+     "musculo": "Quadríceps",
+     "descanso": "2–3 min",
+     "series": 4,
+     "reps": "10–15",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "última série: RIR 1 (0 se for máquina)"
+     ],
+     "explicacao": "Pés baixos na plataforma, na largura dos ombros. Desça em 3 s até o joelho chegar perto do peito sem a lombar descolar do banco e empurre sem travar os joelhos. Erro comum: tirar o quadril do banco no fundo e travar os joelhos."
+    },
+    {
+     "nome": "Mesa flexora (deitado)",
+     "ingles": "Lying Leg Curls",
+     "id": "Lying_Leg_Curls",
+     "musculo": "Posterior de coxa",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "8–12",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: RIR 0-1, técnica limpa"
+     ],
+     "explicacao": "Quadril colado no banco, rolo acima do calcanhar. Flexione até o fim, segure 1 s e desça em 3 s. Erro comum: levantar o quadril e usar impulso."
+    },
+    {
+     "nome": "Hip thrust com barra",
+     "ingles": "Barbell Hip Thrust",
+     "id": "Barbell_Hip_Thrust",
+     "musculo": "Glúteo máximo",
+     "descanso": "2–3 min",
+     "series": 3,
+     "reps": "8–12",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "última série: RIR 1 (0 se for máquina)"
+     ],
+     "explicacao": "Escápulas apoiadas no banco, barra no quadril (use proteção), pés na largura do quadril. Suba até o tronco ficar alinhado com as coxas, queixo no peito, aperte o glúteo 1 s e desça controlando. Erro comum: hiperestender a lombar no topo."
+    },
+    {
+     "nome": "Panturrilha sentado na máquina",
+     "ingles": "Seated Calf Raise",
+     "id": "Seated_Calf_Raise",
+     "musculo": "Panturrilha (sóleo)",
+     "descanso": "60–90 s",
+     "series": 5,
+     "reps": "10–15",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "mesma carga: RIR 1-2",
+      "mesma carga: RIR 1-2",
+      "última série: RIR 0-1, técnica limpa"
+     ],
+     "explicacao": "Joelhos a 90°, ponta dos pés na plataforma. Desça alongando ao máximo, pause 1 a 2 s e suba. Erro comum: repetição curta e rápida."
+    },
+    {
+     "nome": "Abdominal na polia (ajoelhado)",
+     "ingles": "Cable Crunch",
+     "id": "Cable_Crunch",
+     "musculo": "Reto abdominal",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "10–15",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: RIR 0-1, técnica limpa"
+     ],
+     "explicacao": "Ajoelhado com a corda junto à cabeça. Enrole o tronco levando os cotovelos aos joelhos, expirando, e volte devagar. O movimento é da coluna, não do quadril. Erro comum: puxar com os braços e sentar nos calcanhares."
+    }
+   ],
+   "abs": [],
+   "data": "Semana 1: 10/12"
+  },
+  {
+   "nome": "Sexta",
+   "foco": "Superiores B: costas largas, peito superior e braços (reps mais altas)",
+   "exercicios": [
+    {
+     "nome": "Puxada alta pegada supinada",
+     "ingles": "Underhand Cable Pulldowns",
+     "id": "Underhand_Cable_Pulldowns",
+     "musculo": "Dorsal largo (parte inferior) e bíceps",
+     "descanso": "2–3 min",
+     "series": 4,
+     "reps": "8–12",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "última série: RIR 1 (0 se for máquina)"
+     ],
+     "explicacao": "Pegada supinada na largura dos ombros, tronco levemente inclinado. Puxe a barra até a parte alta do peito levando os cotovelos para baixo e desça em 3 s com alongamento completo. Erro comum: balançar e puxar só com o bíceps."
+    },
+    {
+     "nome": "Remada T apoiada no peito",
+     "ingles": "Lying T-Bar Row",
+     "id": "Lying_T-Bar_Row",
+     "musculo": "Costas médias (dorsal, romboides, trapézio)",
+     "descanso": "2–3 min",
+     "series": 3,
+     "reps": "8–12",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "última série: RIR 1 (0 se for máquina)"
+     ],
+     "explicacao": "Peito apoiado, sem usar a lombar. Puxe as alças levando os cotovelos para trás e junte as escápulas 1 s; desça em 3 s deixando as escápulas abrirem. Erro comum: levantar o peito do apoio e encolher os ombros."
+    },
+    {
+     "nome": "Supino inclinado na Smith (20 a 30°)",
+     "ingles": "Smith Machine Incline Bench Press",
+     "id": "Smith_Machine_Incline_Bench_Press",
+     "musculo": "Peitoral superior",
+     "descanso": "2–3 min",
+     "series": 3,
+     "reps": "8–12",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "última série: RIR 1 (0 se for máquina)"
+     ],
+     "explicacao": "Banco a 20 a 30° e barra descendo na parte alta do peito. Escápulas firmes, desça em 3 s e empurre soltando o ar. A trava da Smith deixa chegar perto da falha com segurança. Erro comum: banco alto demais e quadril saindo do banco."
+    },
+    {
+     "nome": "Peck deck (crucifixo na máquina)",
+     "ingles": "Butterfly",
+     "id": "Butterfly",
+     "musculo": "Peitoral (alongado)",
+     "descanso": "60–90 s",
+     "series": 2,
+     "reps": "12–15",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "última série: RIR 0-1, técnica limpa"
+     ],
+     "explicacao": "Cotovelos na altura do peito, escápulas encostadas no banco. Junte os braços apertando o peito 1 s e volte em 3 s até sentir o alongamento, sem deixar o ombro ir para a frente. Erro comum: carga alta que força o ombro na volta."
+    },
+    {
+     "nome": "Elevação lateral sentado com halteres",
+     "ingles": "Seated Side Lateral Raise",
+     "id": "Seated_Side_Lateral_Raise",
+     "musculo": "Deltoide lateral",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "12–20",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "mesma carga: RIR 1-2",
+      "última série: RIR 0-1, técnica limpa"
+     ],
+     "explicacao": "Sentado, tronco firme, cotovelos levemente flexionados. Eleve em arco até a altura dos ombros e desça em 3 s. Sentado elimina o balanço, o que aumenta o trabalho do deltoide. Erro comum: ombros encolhidos."
+    },
+    {
+     "nome": "Rosca direta no cabo com barra",
+     "ingles": "Standing Biceps Cable Curl",
+     "id": "Standing_Biceps_Cable_Curl",
+     "musculo": "Bíceps",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "10–15",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: RIR 0-1, técnica limpa"
+     ],
+     "explicacao": "Polia baixa, cotovelos colados ao corpo. Suba até o bíceps contrair, segure 1 s e desça em 3 s sem soltar a tensão. Erro comum: usar o tronco e subir o ombro."
+    },
+    {
+     "nome": "Tríceps na polia com corda",
+     "ingles": "Triceps Pushdown - Rope Attachment",
+     "id": "Triceps_Pushdown_-_Rope_Attachment",
+     "musculo": "Tríceps (cabeças lateral e medial)",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "10–15",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: RIR 0-1, técnica limpa"
+     ],
+     "explicacao": "Cotovelos fixos ao lado do corpo. Estenda abrindo a corda no final, aperte 1 s e volte em 2 a 3 s até 90°. Erro comum: inclinar o tronco, abrir os cotovelos e usar impulso."
+    }
+   ],
+   "abs": [],
+   "data": "Semana 1: 11/12"
+  }
+ ],
+ "periodizacao": {
+  "titulo": "Periodização: 12 semanas (2 blocos de 6)",
+  "colunas": [
+   "Sem",
+   "Datas",
+   "Foco",
+   "RIR série final",
+   "O que fazer"
+  ],
+  "linhas": [
+   [
+    "1",
+    "07/12 a 11/12",
+    "Adaptação e calibragem",
+    "3",
+    "Achar as cargas de trabalho em cada exercício. Técnica e descida de 2 a 3 s. Anotar tudo."
+   ],
+   [
+    "2",
+    "14/12 a 18/12",
+    "Acúmulo",
+    "2 a 3",
+    "Dupla progressão: bateu o teto da faixa com RIR 1 ou mais? Sobe a carga."
+   ],
+   [
+    "3",
+    "21/12 a 26/12",
+    "Acúmulo (Natal)",
+    "2",
+    "Sex 25/12 (feriado): faça Superiores B no sáb 26/12. Mesma regra de progressão."
+   ],
+   [
+    "4",
+    "28/12 a 02/01",
+    "Acúmulo (Ano Novo)",
+    "1 a 2",
+    "Sex 01/01 (feriado): faça Superiores B no sáb 02/01. Mesma regra."
+   ],
+   [
+    "5",
+    "04/01 a 08/01",
+    "Pico do bloco 1",
+    "0 a 1",
+    "Semana mais dura: última série de cada exercício perto da falha (máquinas e polias RIR 0)."
+   ],
+   [
+    "6",
+    "11/01 a 15/01",
+    "DELOAD + medidas",
+    "3 a 4",
+    "Metade das séries, 85 a 90% das cargas da sem. 5, sem falha. Peso, medidas e fotos."
+   ],
+   [
+    "7",
+    "18/01 a 22/01",
+    "Bloco 2: retomada",
+    "2",
+    "Entram os exercícios trocados (começam 10 a 20% mais leves). Mantidos voltam às cargas da sem. 5."
+   ],
+   [
+    "8",
+    "25/01 a 29/01",
+    "Acúmulo",
+    "2",
+    "Dupla progressão normal."
+   ],
+   [
+    "9",
+    "01/02 a 05/02",
+    "Acúmulo",
+    "1 a 2",
+    "Mesma regra. Travou 2 semanas? Revise sono e calorias."
+   ],
+   [
+    "10",
+    "08/02 a 12/02",
+    "Acúmulo forte (Carnaval)",
+    "1",
+    "Ter 09/02 (Carnaval): se a academia fechar, faça Inferiores A no sáb 13/02."
+   ],
+   [
+    "11",
+    "15/02 a 19/02",
+    "Pico do bloco 2",
+    "0 a 1",
+    "Semana mais dura do bloco 2."
+   ],
+   [
+    "12",
+    "22/02 a 26/02",
+    "DELOAD + reavaliação",
+    "3 a 4",
+    "Metade das séries, 85 a 90% das cargas. Medidas, fotos, dobras cutâneas se possível. Fecha 28/02."
+   ]
+  ],
+  "notas": [
+   [
+    "Troca de exercícios no bloco 2 (semana 7; máximo 2 por dia, mesmo padrão de movimento, mesma faixa de reps)",
+    [
+     "Segunda: remada curvada supinada vira remada apoiada no banco inclinado com halteres (Dumbbell Incline Row); crossover baixo para alto vira crucifixo inclinado na polia (Incline Cable Flye).",
+     "Terça: agachamento livre vira hack squat (máquina, mais quadríceps e menos lombar); passada vira afundo reverso com halteres (Dumbbell Rear Lunge).",
+     "Quarta: rosca martelo na polia vira martelo cruzado com halteres (Cross Body Hammer Curl); tríceps francês com halter vira extensão acima da cabeça na polia com corda (Cable Rope Overhead Triceps Extension).",
+     "Quinta: terra romeno com halteres vira terra romeno com barra (Romanian Deadlift); leg press pés baixos vira leg press de base estreita (Narrow Stance Leg Press).",
+     "Sexta: puxada supinada vira puxada na V-bar pegada neutra (V-Bar Pulldown); supino inclinado na Smith vira supino inclinado na máquina (Leverage Incline Chest Press).",
+     "Mantidos nos dois blocos: barra fixa, supino inclinado com halteres, elevações laterais, face pull, extensora, flexora sentada, panturrilhas, hip thrust, mesa flexora e abdominais: são seus marcadores de progresso."
+    ]
+   ],
+   [
+    "Festas e feriados",
+    [
+     "No máximo 1 treino perdido por semana; nunca dobre treino para compensar e nunca corte o sono.",
+     "Perdeu 2 ou mais treinos na semana? Repita as cargas da semana anterior em vez de subir.",
+     "Mantenha passos e proteína nos dias de festa e coma perto do alvo: uma refeição não muda o balanço da semana."
+    ]
+   ],
+   [
+    "Decisão ao fim da semana 12",
+    [
+     "Cargas subiram, aderência acima de 80% e medidas melhorando? Renove o plano trocando 1 a 2 secundários por dia.",
+     "Peso parado por 2 semanas com treino em dia? Some 150 a 200 kcal. Ganhando mais de 0,5 kg/semana ou cintura subindo rápido? Corte 150 a 200 kcal.",
+     "Cargas travadas por 3 semanas com sono e comida em dia, ou aderência abaixo de 70%? Revise rotina e estrutura."
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,417 @@
+{
+ "titulo": "Treino da academia — Hipertrofia (A, B, C e D)",
+ "subtitulo": "Copiado do app da academia · começou em 28/10/2026 · válido até 06/01/2027 (50 sessões) · musculação de segunda a sexta, cardio de 1 h todo dia",
+ "regras": [
+  "Este é o treino passado pela academia, copiado sem mudanças de exercícios, séries e repetições. Os números entre parênteses (aparelho 25, 45...) são os números que o app da academia mostra ao lado de cada exercício.",
+  "Rodízio: A, B, C, D, A, B... em qualquer dia em que você treinar. O site mostra no início qual é o próximo e conta as sessões (as 25 feitas antes de usar o site já estão contadas). Faltou um dia? Não tem problema: o próximo continua sendo o da fila.",
+  "Como ler as repetições: '12/10/8' = uma série de cada, subindo a carga a cada série; '10 a 12' = faixa: quando fizer 12 em todas as séries, suba a carga; '10+10' = drop-set (10 reps, tira cerca de 30% da carga, mais 10 sem descanso); '12+3s' = 12 reps e segura 3 s no fim; dois exercícios marcados como bi-set = um logo depois do outro, sem descanso.",
+  "Descanso: o app da academia não mostra. Use 60 a 90 s nos exercícios menores e 90 a 120 s nos pesados (agachamento, pêndulo, leg press, elevação pélvica, remada cavalinho).",
+  "No drop-set e no 8+8, anote no site a carga da primeira parte."
+ ],
+ "modo": "rodizio",
+ "rodizio": {
+  "sessoes_total": 50,
+  "sessoes_feitas_antes": 25,
+  "proximo": "C",
+  "validade": "2027-01-06"
+ },
+ "semanas": 11,
+ "dias": [
+  {
+   "nome": "Treino A",
+   "letra": "A",
+   "foco": "Quadríceps",
+   "exercicios": [
+    {
+     "nome": "Cadeira extensora (aparelho 25)",
+     "id": "Leg_Extensions",
+     "musculo": "Quadríceps",
+     "descanso": "60–90 s",
+     "series": 6,
+     "reps": [
+      "20",
+      "15",
+      "12",
+      "10",
+      "8",
+      "8"
+     ],
+     "explicacao": "Costas coladas no encosto, eixo da máquina alinhado ao joelho. Estenda quase até travar, segure 1 s e desça controlando. Pirâmide: a carga sobe a cada série."
+    },
+    {
+     "nome": "Agachamento livre com barra",
+     "id": "Barbell_Squat",
+     "musculo": "Quadríceps e glúteo",
+     "descanso": "90–120 s",
+     "series": 4,
+     "reps": [
+      "12",
+      "10",
+      "8",
+      "8"
+     ],
+     "explicacao": "Barra apoiada no trapézio, pés na largura dos ombros. Desça com o tronco firme e os joelhos seguindo a direção dos pés, suba empurrando o chão. A carga sobe a cada série."
+    },
+    {
+     "nome": "Agachamento pêndulo (aparelho 39)",
+     "id": "Hack_Squat",
+     "musculo": "Quadríceps",
+     "descanso": "90–120 s",
+     "series": 4,
+     "reps": "10–12",
+     "explicacao": "Costas apoiadas, pés no meio da plataforma. Desça fundo e controlado, sem tirar o quadril do apoio, e suba sem travar os joelhos. (Foto aproximada: hack squat.)"
+    },
+    {
+     "nome": "Leg press 45° (aparelho 35)",
+     "id": "Leg_Press",
+     "musculo": "Quadríceps e glúteo",
+     "descanso": "90–120 s",
+     "series": 4,
+     "reps": "10+10",
+     "explicacao": "Lombar e quadril colados no encosto. Desça até os joelhos perto do peito sem a lombar descolar e empurre sem travar os joelhos.",
+     "notas_series": [
+      "drop-set: faça as reps, tire cerca de 30% da carga e faça as reps do segundo número sem descanso (no app da academia: 10+10)",
+      "drop-set: faça as reps, tire cerca de 30% da carga e faça as reps do segundo número sem descanso (no app da academia: 10+10)",
+      "drop-set: faça as reps, tire cerca de 30% da carga e faça as reps do segundo número sem descanso (no app da academia: 10+10)",
+      "drop-set: faça as reps, tire cerca de 30% da carga e faça as reps do segundo número sem descanso (no app da academia: 10+10)"
+     ]
+    },
+    {
+     "nome": "Cadeira adutora",
+     "id": "Thigh_Adductor",
+     "musculo": "Adutores (parte interna da coxa)",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "12",
+     "explicacao": "Costas no encosto, feche as pernas com controle, segure 1 s e volte devagar."
+    },
+    {
+     "nome": "Agachamento búlgaro",
+     "id": "Split_Squat_with_Dumbbells",
+     "musculo": "Quadríceps e glúteo",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "12 por perna",
+     "explicacao": "Pé de trás apoiado no banco, pé da frente bem à frente. Desça reto até a coxa da frente ficar paralela e suba empurrando com o calcanhar da frente."
+    },
+    {
+     "nome": "Panturrilha sentado (aparelho 20)",
+     "id": "Seated_Calf_Raise",
+     "musculo": "Panturrilha (sóleo)",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "15–20",
+     "explicacao": "Desça o calcanhar até alongar bem, segure 1 s embaixo e suba o máximo que puder."
+    },
+    {
+     "nome": "Abdominal remador",
+     "id": "Jackknife_Sit-Up",
+     "musculo": "Abdômen",
+     "descanso": "sem descanso: vá direto para o próximo do par; 60–90 s ao fim do par",
+     "series": 4,
+     "reps": "15",
+     "explicacao": "Deitada, traga joelhos e tronco ao mesmo tempo em direção ao centro e volte estendendo devagar.",
+     "biset": true
+    },
+    {
+     "nome": "Abdominal supra",
+     "id": "Crunches",
+     "musculo": "Abdômen (reto abdominal)",
+     "descanso": "60–90 s ao fim do par",
+     "series": 4,
+     "reps": "15",
+     "explicacao": "Joelhos dobrados, suba só até as escápulas saírem do chão, soltando o ar. Não puxe o pescoço.",
+     "biset": true
+    }
+   ]
+  },
+  {
+   "nome": "Treino B",
+   "letra": "B",
+   "foco": "Superior 1 (ombro, costas, peito e tríceps)",
+   "exercicios": [
+    {
+     "nome": "Desenvolvimento na máquina",
+     "id": "Machine_Shoulder_Military_Press",
+     "musculo": "Ombros (deltoide anterior e lateral)",
+     "descanso": "sem descanso: vá direto para o próximo do par; 60–90 s ao fim do par",
+     "series": 4,
+     "reps": "12",
+     "explicacao": "Costas no encosto, empurre as alças para cima sem travar os cotovelos e desça até a altura das orelhas.",
+     "biset": true
+    },
+    {
+     "nome": "Elevação frontal",
+     "id": "Front_Dumbbell_Raise",
+     "musculo": "Deltoide anterior",
+     "descanso": "60–90 s ao fim do par",
+     "series": 4,
+     "reps": "12",
+     "explicacao": "Braços quase estendidos, suba até a altura dos ombros sem balançar o tronco e desça devagar.",
+     "biset": true
+    },
+    {
+     "nome": "Elevação lateral com halteres",
+     "id": "Side_Lateral_Raise",
+     "musculo": "Deltoide lateral",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "10–12",
+     "explicacao": "Cotovelos levemente dobrados, suba os braços pelos lados até a altura dos ombros e desça devagar. Sem impulso."
+    },
+    {
+     "nome": "Puxador com triângulo (aparelho 17)",
+     "id": "V-Bar_Pulldown",
+     "musculo": "Costas (dorsal)",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": [
+      "15",
+      "12",
+      "10"
+     ],
+     "explicacao": "Peito para cima, puxe o triângulo até a parte de cima do peito levando os cotovelos para baixo e volte controlando. A carga sobe a cada série."
+    },
+    {
+     "nome": "Remada baixa, pegada supinada (aparelho 17)",
+     "id": "Seated_Cable_Rows",
+     "musculo": "Costas (dorsal e meio das costas)",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "10+10",
+     "explicacao": "No app da academia o nome aparece cortado: \"remada baixa (anatômico supinado peque…)\". Tronco firme, puxe até a barriga juntando as escápulas e volte sem curvar as costas.",
+     "notas_series": [
+      "drop-set: faça as reps, tire cerca de 30% da carga e faça as reps do segundo número sem descanso (no app da academia: 10+10)",
+      "drop-set: faça as reps, tire cerca de 30% da carga e faça as reps do segundo número sem descanso (no app da academia: 10+10)",
+      "drop-set: faça as reps, tire cerca de 30% da carga e faça as reps do segundo número sem descanso (no app da academia: 10+10)"
+     ]
+    },
+    {
+     "nome": "Crucifixo na máquina (aparelho 12)",
+     "id": "Butterfly",
+     "musculo": "Peitoral",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "8–10",
+     "explicacao": "Costas no encosto, cotovelos levemente dobrados. Feche os braços à frente do peito, segure 1 s e abra devagar."
+    },
+    {
+     "nome": "Tríceps francês com corda no crossover (aparelho 45)",
+     "id": "Cable_Rope_Overhead_Triceps_Extension",
+     "musculo": "Tríceps (cabeça longa)",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "8–12",
+     "explicacao": "De costas para a polia, corda atrás da cabeça. Estenda os cotovelos para a frente e para cima sem abrir os braços e volte alongando."
+    },
+    {
+     "nome": "Tríceps com barra W no crossover (aparelho 45)",
+     "id": "Triceps_Pushdown",
+     "musculo": "Tríceps",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "12+10",
+     "explicacao": "Cotovelos colados ao corpo, empurre a barra até estender os braços e volte até 90°.",
+     "notas_series": [
+      "drop-set: faça as reps, tire cerca de 30% da carga e faça as reps do segundo número sem descanso (no app da academia: 12+10)",
+      "drop-set: faça as reps, tire cerca de 30% da carga e faça as reps do segundo número sem descanso (no app da academia: 12+10)",
+      "drop-set: faça as reps, tire cerca de 30% da carga e faça as reps do segundo número sem descanso (no app da academia: 12+10)",
+      "drop-set: faça as reps, tire cerca de 30% da carga e faça as reps do segundo número sem descanso (no app da academia: 12+10)"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Treino C",
+   "letra": "C",
+   "foco": "Posterior e glúteo",
+   "exercicios": [
+    {
+     "nome": "Cadeira abdutora (aparelho 27)",
+     "id": "Thigh_Abductor",
+     "musculo": "Glúteo médio",
+     "descanso": "60–90 s",
+     "series": 5,
+     "reps": "20",
+     "explicacao": "Abra as pernas com controle, segure 1 s aberta e volte devagar."
+    },
+    {
+     "nome": "Elevação pélvica na máquina (Cimerian), com elástico no joelho",
+     "id": "Barbell_Hip_Thrust",
+     "musculo": "Glúteo máximo",
+     "descanso": "90–120 s",
+     "series": 4,
+     "reps": [
+      "12",
+      "10",
+      "10",
+      "8+8"
+     ],
+     "explicacao": "Elástico acima dos joelhos, empurrando para fora. Suba o quadril até alinhar com o tronco, aperte o glúteo 1 s em cima e desça controlando. Queixo para dentro, sem arquear a lombar.",
+     "notas_series": [
+      "",
+      "",
+      "",
+      "drop-set: faça as reps, tire cerca de 30% da carga e faça as reps do segundo número sem descanso (no app da academia: 8+8)"
+     ]
+    },
+    {
+     "nome": "Extensão de quadril no crossover (coice) (aparelho 45)",
+     "id": "One-Legged_Cable_Kickback",
+     "musculo": "Glúteo máximo",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "10–12 por perna",
+     "explicacao": "Caneleira na polia baixa, tronco levemente inclinado. Leve a perna para trás apertando o glúteo, sem arquear a lombar, e volte devagar."
+    },
+    {
+     "nome": "Agachamento sumô",
+     "id": "Plie_Dumbbell_Squat",
+     "musculo": "Glúteo, adutores e quadríceps",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": [
+      "15",
+      "12",
+      "10",
+      "8"
+     ],
+     "explicacao": "Pés bem afastados e virados para fora, peso entre as pernas. Desça com o tronco reto e os joelhos abrindo na direção dos pés. A carga sobe a cada série."
+    },
+    {
+     "nome": "Cadeira flexora (aparelho 24)",
+     "id": "Seated_Leg_Curl",
+     "musculo": "Posterior de coxa",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "12+3s",
+     "explicacao": "Joelho alinhado ao eixo da máquina. Flexione puxando o rolo para baixo e volte devagar.",
+     "notas_series": [
+      "12 reps + 3 s segurando com a perna dobrada no fim (no app da academia: 12+3seg)",
+      "12 reps + 3 s segurando com a perna dobrada no fim (no app da academia: 12+3seg)",
+      "12 reps + 3 s segurando com a perna dobrada no fim (no app da academia: 12+3seg)",
+      "12 reps + 3 s segurando com a perna dobrada no fim (no app da academia: 12+3seg)"
+     ]
+    },
+    {
+     "nome": "Mesa flexora (aparelho 26)",
+     "id": "Lying_Leg_Curls",
+     "musculo": "Posterior de coxa",
+     "descanso": "sem descanso: vá direto para o próximo do par; 60–90 s ao fim do par",
+     "series": 4,
+     "reps": "12",
+     "explicacao": "Quadril colado no banco, puxe o rolo em direção ao glúteo e desça devagar.",
+     "biset": true
+    },
+    {
+     "nome": "Stiff",
+     "id": "Stiff-Legged_Dumbbell_Deadlift",
+     "musculo": "Posterior de coxa e glúteo",
+     "descanso": "60–90 s ao fim do par",
+     "series": 4,
+     "reps": "10",
+     "explicacao": "Joelhos levemente dobrados e coluna reta. Desça o peso rente às pernas levando o quadril para trás até alongar o posterior e suba apertando o glúteo.",
+     "biset": true
+    },
+    {
+     "nome": "Flexora em pé",
+     "id": "Standing_Leg_Curl",
+     "musculo": "Posterior de coxa",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "12 por perna",
+     "explicacao": "Tronco apoiado, flexione uma perna de cada vez, sem tirar o quadril do lugar, e volte devagar."
+    },
+    {
+     "nome": "Abdominal no banco declinado",
+     "id": "Decline_Crunch",
+     "musculo": "Abdômen",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "12–15",
+     "explicacao": "Pés presos, suba enrolando o tronco até a metade do caminho e desça devagar. Não puxe o pescoço."
+    }
+   ]
+  },
+  {
+   "nome": "Treino D",
+   "letra": "D",
+   "foco": "Superior 2 (ombro, costas e bíceps)",
+   "exercicios": [
+    {
+     "nome": "Elevação frontal alternada",
+     "id": "Front_Dumbbell_Raise",
+     "musculo": "Deltoide anterior",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "10–12",
+     "explicacao": "Um braço de cada vez, suba até a altura do ombro sem balançar o tronco e desça devagar."
+    },
+    {
+     "nome": "Crucifixo inverso na máquina (aparelho 12)",
+     "id": "Reverse_Machine_Flyes",
+     "musculo": "Deltoide posterior e meio das costas",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "10–12",
+     "explicacao": "Peito no encosto, abra os braços para trás juntando as escápulas, segure 1 s e volte devagar."
+    },
+    {
+     "nome": "Remada cavalinho com barra livre",
+     "id": "T-Bar_Row_with_Handle",
+     "musculo": "Costas (meio das costas e dorsal)",
+     "descanso": "90–120 s",
+     "series": 4,
+     "reps": "8–12",
+     "explicacao": "Tronco inclinado e coluna reta, puxe a barra até o abdômen levando os cotovelos para trás e desça controlando."
+    },
+    {
+     "nome": "Low row (remada baixa na máquina)",
+     "id": "Leverage_Iso_Row",
+     "musculo": "Costas (dorsal)",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": [
+      "15",
+      "12",
+      "10",
+      "8"
+     ],
+     "explicacao": "Peito apoiado, puxe as alças até a cintura juntando as escápulas e volte alongando. A carga sobe a cada série. (Foto aproximada.)"
+    },
+    {
+     "nome": "Puxador frontal (aparelho 17)",
+     "id": "Wide-Grip_Lat_Pulldown",
+     "musculo": "Costas (dorsal)",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "10+10",
+     "explicacao": "Pegada aberta, peito para cima. Puxe a barra até a parte de cima do peito e volte controlando.",
+     "notas_series": [
+      "drop-set: faça as reps, tire cerca de 30% da carga e faça as reps do segundo número sem descanso (no app da academia: 10+10)",
+      "drop-set: faça as reps, tire cerca de 30% da carga e faça as reps do segundo número sem descanso (no app da academia: 10+10)",
+      "drop-set: faça as reps, tire cerca de 30% da carga e faça as reps do segundo número sem descanso (no app da academia: 10+10)"
+     ]
+    },
+    {
+     "nome": "Rosca martelo alternada",
+     "id": "Alternate_Hammer_Curl",
+     "musculo": "Bíceps e braquial",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "15",
+     "explicacao": "Palmas viradas uma para a outra, cotovelos colados ao corpo. Suba um braço de cada vez sem balançar o tronco."
+    },
+    {
+     "nome": "Puxador articulado (cruzado)",
+     "id": "Leverage_High_Row",
+     "musculo": "Costas (dorsal)",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "12",
+     "explicacao": "Na máquina articulada, pegue as alças cruzadas e puxe para baixo e para trás, levando os cotovelos em direção ao quadril. (Foto aproximada.)"
+    }
+   ]
+  }
+ ]
+}

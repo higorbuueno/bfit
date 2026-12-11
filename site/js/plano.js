@@ -1,0 +1,178 @@
+// Lê o JSON do plano (o mesmo do PDF, preparado com preparar_app.py) e calcula semanas, datas e cargas.
+
+const DIA_MS = 86400000;
+export const DIAS_CURTO = ["", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+export const DIAS_LONGO = ["", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"];
+const NOMES = { segunda: 1, terca: 2, quarta: 3, quinta: 4, sexta: 5, sabado: 6, domingo: 7 };
+const PADRAO_12_10_8 = [
+  { alvo: "12", nota: "carga moderada: pega o ritmo e a técnica" },
+  { alvo: "10", nota: "sobe a carga em relação à 1ª" },
+  { alvo: "8", nota: "a mais pesada, perto da falha (sobram 0 a 2), técnica limpa" },
+];
+
+const semAcento = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+// ---- datas (sempre em dia local, sem hora)
+export function dataISO(d) {
+  const z = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
+}
+export function deISO(s) { const [a, m, d] = s.split("-").map(Number); return new Date(a, m - 1, d); }
+export function hoje() { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+const diasEntre = (a, b) => Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / DIA_MS);
+export const diaSemanaISO = (d) => ((d.getDay() + 6) % 7) + 1;
+export const fmtData = (d) => d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+
+// ---- validação e normalização
+export function validar(p) {
+  if (!p || typeof p !== "object") throw new Error("Arquivo vazio ou inválido.");
+  if (p.formato === "treino-registros") throw new Error("Esse arquivo é de registros (exportado do site). Para importar treino, cole o treino que seu personal mandou.");
+  if (!Array.isArray(p.dias) || !p.dias.length) throw new Error("O arquivo não tem a lista de dias de treino.");
+  if (!p.inicio || !/^\d{4}-\d{2}-\d{2}$/.test(p.inicio)) throw new Error("O plano não tem a data de início (campo \"inicio\", AAAA-MM-DD).");
+  for (const d of p.dias) {
+    if (!rodizio(p) && !d.dia_semana && !NOMES[semAcento(d.nome).split(/[\s-]/)[0]]) throw new Error("Dia sem dia da semana: " + d.nome);
+    if (!Array.isArray(d.exercicios)) throw new Error("Dia sem exercícios: " + d.nome);
+  }
+  return true;
+}
+
+export function descansoSeg(txt) {
+  const t = semAcento(txt);
+  const nums = (t.match(/\d+(?:[.,]\d+)?/g) || []).map((n) => parseFloat(n.replace(",", ".")));
+  if (!nums.length) return 90;
+  const media = nums.length > 1 ? (nums[0] + nums[1]) / 2 : nums[0];
+  const seg = /min/.test(t) ? media * 60 : media;
+  return Math.max(15, Math.round(seg / 15) * 15);
+}
+
+function series(ex) {
+  if (!ex.series) return PADRAO_12_10_8.map((s) => ({ ...s }));
+  const n = parseInt(ex.series, 10);
+  const reps = Array.isArray(ex.reps) ? ex.reps : Array(n).fill(ex.reps || "");
+  const notas = ex.notas_series || [];
+  return Array.from({ length: n }, (_, i) => ({ alvo: String(reps[i] ?? reps[reps.length - 1] ?? ""), nota: notas[i] || "" }));
+}
+
+// Fotos: o .app.json guarda só "Pasta/0.jpg" (texto mais curto para caber numa mensagem do WhatsApp).
+const FOTOS = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
+const foto = (src) => (/^(https?:|data:|\/)/.test(src) ? src : FOTOS + src);
+
+function exercicio(ex, extra = {}) {
+  return {
+    nome: ex.nome,
+    musculo: ex.musculo || "",
+    descanso: ex.descanso || "",
+    descansoSeg: descansoSeg(ex.descanso || ""),
+    explicacao: ex.explicacao || "",
+    imagens: (ex.imagens || []).map(foto),
+    biset: !!ex.biset,
+    series: series(ex),
+    ...extra,
+  };
+}
+
+// Rodízio: os treinos (A, B, C...) seguem em sequência, sem dia fixo da semana.
+// Cada treino feito é uma "sessão" numerada; no lugar do dia da semana, usa-se a posição do treino (1 = primeiro).
+export const rodizio = (p) => p.modo === "rodizio";
+const letraDe = (d, i) => d.letra || (String(d.nome || "").match(/\b([A-Z])\s*$/) || [])[1] || String.fromCharCode(65 + i);
+
+export function normalizar(p) {
+  const rod = rodizio(p);
+  const dias = p.dias.map((d, idx) => {
+    const ds = rod ? idx + 1 : d.dia_semana || NOMES[semAcento(d.nome).split(/[\s-]/)[0]];
+    const itens = [...d.exercicios, ...(d.abs || [])].map((e) => exercicio(e));
+    const c = d.circuito;
+    if (c && c.itens) {
+      const rod = c.rodadas || 2;
+      c.itens.forEach((it, i) => {
+        const ultimo = i === c.itens.length - 1;
+        itens.push(exercicio(
+          { nome: it.nome, imagens: it.imagens, musculo: "Circuito", explicacao: c.explicacao, series: rod, reps: it.reps, descanso: ultimo ? "1 min" : "0 s" },
+          { circuito: c.nome, circuitoPos: `${i + 1}/${c.itens.length}`, descansoSeg: ultimo ? 60 : 0 },
+        ));
+      });
+    }
+    if (rod) return { dia_semana: ds, nome: d.nome || `Treino ${letraDe(d, idx)}`, letra: letraDe(d, idx), foco: d.foco || "", itens };
+    return { dia_semana: ds, nome: DIAS_LONGO[ds], foco: d.foco || "", itens };
+  });
+  if (!rod) dias.sort((a, b) => a.dia_semana - b.dia_semana);
+  const per = p.periodizacao || null;
+  const r = p.rodizio || {};
+  const prim = rod ? Math.max(0, dias.findIndex((d) => semAcento(d.letra) === semAcento(r.proximo || ""))) + 1 : null;
+  return {
+    modo: rod ? "rodizio" : "semanal",
+    rodizio: rod ? {
+      total: parseInt(r.sessoes_total, 10) || null,          // ex.: 50 sessões no contrato da academia
+      antes: parseInt(r.sessoes_feitas_antes, 10) || 0,      // sessões feitas antes de usar o site
+      primeiro: prim,                                        // posição do treino que vem primeiro no site
+      validade: r.validade && /^\d{4}-\d{2}-\d{2}$/.test(r.validade) ? deISO(r.validade) : null,
+    } : null,
+    id: p.id_plano || `${semAcento(p.titulo || "plano").replace(/[^a-z0-9]+/g, "-").slice(0, 40)}-${p.inicio}`,
+    titulo: p.titulo || "Treino",
+    subtitulo: p.subtitulo || "",
+    inicio: deISO(p.inicio),
+    semanas: p.semanas || (per ? per.linhas.length : 12),
+    regras: p.regras || [],
+    periodizacao: per,
+    dias,
+  };
+}
+
+// ---- semanas e datas
+export function semanaDe(plano, d = hoje()) { return Math.floor(diasEntre(plano.inicio, d) / 7) + 1; }
+export function dataDoDia(plano, semana, ds) {
+  const d = new Date(plano.inicio);
+  d.setDate(d.getDate() + (semana - 1) * 7 + (ds - 1));
+  return d;
+}
+export function linhaPeriodizacao(plano, semana) {
+  const per = plano.periodizacao;
+  if (!per) return null;
+  const linha = per.linhas.find((l) => parseInt(l[0], 10) === semana) || per.linhas[semana - 1];
+  if (!linha) return null;
+  return per.colunas.map((c, i) => ({ coluna: c, valor: linha[i] ?? "" }));
+}
+// No rodízio, "semana" é o número da sessão e "ds" a posição do treino.
+export const idSessao = (plano, semana, ds) => plano.modo === "rodizio" ? `${plano.id}_n${semana}_t${ds}` : `${plano.id}_s${semana}_d${ds}`;
+
+// Onde o rodízio está: sessão em andamento hoje, número da próxima sessão e qual treino vem.
+// Uma sessão "conta" quando foi concluída ou quando ficou pela metade num dia que já passou.
+export function estadoRodizio(plano, sessoes) {
+  const r = plano.rodizio, n = plano.dias.length, hj = dataISO(hoje());
+  const doPlano = sessoes.filter((s) => s.dados.plano_id === plano.id && s.dados.sessao);
+  const comSerie = (s) => s.dados.exercicios.some((e) => e.series.some((x) => x.feito));
+  const contam = doPlano
+    .filter((s) => s.dados.status === "concluido" || (comSerie(s) && s.dados.data < hj))
+    .sort((a, b) => a.dados.sessao - b.dados.sessao || (a.dados.fim || a.dados.inicio || "").localeCompare(b.dados.fim || b.dados.inicio || ""));
+  const atual = doPlano.filter((s) => s.dados.status !== "concluido" && comSerie(s) && s.dados.data === hj)
+    .sort((a, b) => b.dados.sessao - a.dados.sessao)[0] || null;
+  const ultima = contam[contam.length - 1] || null;
+  const numeros = new Set(contam.map((s) => s.dados.sessao));
+  const ultimaPorTreino = {};
+  for (const s of contam) ultimaPorTreino[s.dados.dia_semana] = s.dados.data;
+  return {
+    atual,
+    numero: atual ? atual.dados.sessao : Math.max(r.antes, ...numeros) + 1,
+    ds: atual ? atual.dados.dia_semana : ultima ? (ultima.dados.dia_semana % n) + 1 : r.primeiro,
+    feitas: r.antes + numeros.size,
+    hoje: contam.filter((s) => s.dados.status === "concluido" && s.dados.data === hj),
+    ultimaPorTreino,
+  };
+}
+
+// ---- histórico de cargas
+// Última vez em que o exercício foi feito com carga anotada, antes da sessão atual.
+export function ultimaVez(sessoes, nome, idAtual) {
+  const n = semAcento(nome);
+  const lista = sessoes
+    .filter((s) => s.id !== idAtual)
+    .map((s) => ({ s, ex: (s.dados.exercicios || []).find((e) => semAcento(e.nome) === n) }))
+    .filter((x) => x.ex && x.ex.series.some((r) => r.feito && (r.kg != null || r.reps != null)))
+    .sort((a, b) => (b.s.dados.fim || b.s.dados.data || "").localeCompare(a.s.dados.fim || a.s.dados.data || ""));
+  if (!lista.length) return null;
+  const { s, ex } = lista[0];
+  return { semana: s.dados.semana, sessao: s.dados.sessao || null, data: s.dados.data, series: ex.series.filter((r) => r.feito) };
+}
+
+// Estimativa de 1RM (Epley), usada só para comparar progresso entre semanas.
+export const e1rm = (kg, reps) => (kg && reps ? kg * (1 + reps / 30) : 0);

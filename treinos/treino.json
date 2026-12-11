@@ -1,0 +1,421 @@
+{
+ "titulo": "Treino Feminino — Hipertrofia e Emagrecimento",
+ "subtitulo": "Início: segunda 07/12/2026 · 12 semanas (até 28/02/2027) · 5 dias por semana (seg, qui, sex, sáb e dom) · 4 exercícios por dia · 3 séries de 12 / 10 / 8 com a carga subindo",
+ "regras": [
+  "Em todos os exercícios: 3 séries de 12, 10 e 8 repetições, aumentando a carga a cada série. Nos unilaterais, as repetições valem por lado.",
+  "RIR = repetições que sobrariam. Série 1: 3 · Série 2: 2 · Série 3: 0 a 1 (nos compostos livres, sempre deixe 1 a 2).",
+  "Descanso: 2 a 3 min nos compostos e 60 a 90 s nos isoladores. Aquecimento: 1 a 2 séries leves no primeiro exercício do dia.",
+  "Progressão: fechou as 12, 10 e 8 com técnica limpa e RIR 1 ou mais na última série? Na semana seguinte suba a carga (+2,5 a 5% ou o menor incremento da máquina). Não fechou? Mantenha a carga e tente mais 1 repetição.",
+  "Anote carga, repetições e RIR de cada série. Sem registro não há progressão.",
+  "Deload a cada 6 semanas (ou antes se o sono, a energia ou as articulações piorarem): 2 séries por exercício, 80 a 90% da carga, 3 de reserva.",
+  "Passos: 8.000 a 12.000 por dia. Cardio: 2 a 3 sessões de 20 a 30 min leves ou moderadas (esteira inclinada ou bicicleta), depois do treino de superiores ou na terça e quarta.",
+  "Emagrecimento: déficit de 300 a 500 kcal e proteína de 1,6 a 2,2 g por kg (ex.: 65 kg x 1,8 g = 117 g por dia). Fotos e medidas a cada 2 a 4 semanas.",
+  "Terça e quarta: descanso ativo, caminhada e cardio leve. Nada de HIIT na quarta: atrapalha o stiff de quinta."
+ ],
+ "volume": [
+  [
+   "Quadríceps",
+   "12"
+  ],
+  [
+   "Glúteo (diretas)",
+   "9 (mais 12 indiretas dos compostos)"
+  ],
+  [
+   "Posterior de coxa",
+   "9"
+  ],
+  [
+   "Costas",
+   "9"
+  ],
+  [
+   "Peito",
+   "6"
+  ],
+  [
+   "Ombro lateral",
+   "3 (mais 3 do desenvolvimento)"
+  ],
+  [
+   "Ombro posterior",
+   "3 (mais as remadas)"
+  ],
+  [
+   "Bíceps e tríceps",
+   "indiretos (puxadas e empurradas)"
+  ],
+  [
+   "Panturrilha",
+   "6"
+  ],
+  [
+   "Abdômen",
+   "12"
+  ]
+ ],
+ "dias": [
+  {
+   "nome": "Segunda",
+   "foco": "Inferiores A (quadríceps e glúteo)",
+   "exercicios": [
+    {
+     "nome": "Agachamento no Smith",
+     "ingles": "Smith Machine Squat",
+     "musculo": "Quadríceps e glúteo",
+     "descanso": "2–3 min",
+     "explicacao": "Pés um pouco à frente da barra, na largura dos ombros, barra no trapézio e core firme. Desça em 2 a 3 s até as coxas ficarem paralelas ou mais fundo, sem tirar o calcanhar do chão, e suba empurrando o chão. Inspire ao descer, solte o ar ao subir. Erro comum: joelhos para dentro e descer curto."
+    },
+    {
+     "nome": "Passada com halteres",
+     "ingles": "Dumbbell Lunges",
+     "musculo": "Quadríceps e glúteo",
+     "descanso": "2–3 min",
+     "explicacao": "Tronco ereto e passo longo. Desça até o joelho de trás quase tocar o chão, com o joelho da frente alinhado ao pé, e empurre pelo calcanhar da frente. Erro comum: passo curto, que sobrecarrega o joelho, ou tronco muito inclinado à frente."
+    },
+    {
+     "nome": "Cadeira extensora",
+     "ingles": "Leg Extensions",
+     "musculo": "Quadríceps",
+     "descanso": "60–90 s",
+     "explicacao": "Costas coladas no encosto e o rolo no tornozelo. Estenda até quase travar o joelho, segure 1 s no topo e desça em 2 a 3 s. Solte o ar ao subir. Erro comum: jogar o peso com impulso e tirar o quadril do banco."
+    },
+    {
+     "nome": "Panturrilha em pé",
+     "ingles": "Standing Calf Raises",
+     "musculo": "Panturrilha (gastrocnêmio)",
+     "descanso": "60–90 s",
+     "explicacao": "Ponta do pé na plataforma e joelhos quase estendidos. Desça alongando bem o calcanhar, pause 1 s e suba o máximo que conseguir. Erro comum: amplitude curta e repetições rápidas com rebote."
+    }
+   ],
+   "abs": [],
+   "data": "Semana 1: 07/12",
+   "dia_semana": 1
+  },
+  {
+   "nome": "Quinta",
+   "foco": "Inferiores B (posterior e glúteo)",
+   "exercicios": [
+    {
+     "nome": "Stiff com barra",
+     "ingles": "Romanian Deadlift",
+     "musculo": "Posterior de coxa e glúteo",
+     "descanso": "2–3 min",
+     "explicacao": "Joelhos levemente flexionados e coluna neutra. Empurre o quadril para trás, com a barra rente às pernas, até sentir o posterior alongar (meio da canela). Volte contraindo o glúteo. Erro comum: arredondar a lombar e afastar a barra do corpo."
+    },
+    {
+     "nome": "Elevação pélvica com barra",
+     "ingles": "Barbell Hip Thrust",
+     "musculo": "Glúteo máximo",
+     "descanso": "2–3 min",
+     "explicacao": "Escápulas apoiadas no banco, pés na largura do quadril e queixo no peito. Suba o quadril até o tronco alinhar com as coxas, aperte o glúteo por 1 s no topo e desça devagar. Erro comum: hiperestender a lombar no topo."
+    },
+    {
+     "nome": "Mesa flexora",
+     "ingles": "Lying Leg Curls",
+     "musculo": "Posterior de coxa",
+     "descanso": "60–90 s",
+     "explicacao": "Quadril colado ao banco e o rolo logo acima do calcanhar. Flexione o joelho levando o calcanhar ao glúteo e desça em 2 a 3 s. Erro comum: levantar o quadril do banco para ajudar."
+    },
+    {
+     "nome": "Cadeira abdutora",
+     "ingles": "Thigh Abductor",
+     "musculo": "Glúteo médio",
+     "descanso": "60–90 s",
+     "explicacao": "Sentada com o tronco levemente inclinado à frente (recruta mais o glúteo). Abra as pernas até onde conseguir, segure 1 s e volte devagar sem bater os pesos. Erro comum: usar impulso e deixar o peso cair na volta."
+    }
+   ],
+   "abs": [],
+   "data": "Semana 1: 10/12",
+   "dia_semana": 4
+  },
+  {
+   "nome": "Sexta",
+   "foco": "Superiores A",
+   "exercicios": [
+    {
+     "nome": "Puxada frontal pegada aberta",
+     "ingles": "Wide-Grip Lat Pulldown",
+     "musculo": "Dorsal e redondo maior",
+     "descanso": "2–3 min",
+     "explicacao": "Peito aberto e leve inclinação do tronco para trás. Puxe a barra até a parte alta do peito, levando os cotovelos para baixo e para trás. Solte o ar ao puxar. Erro comum: puxar só com os braços, balançar o tronco e levar a barra atrás do pescoço."
+    },
+    {
+     "nome": "Supino inclinado com halteres",
+     "ingles": "Incline Dumbbell Press",
+     "musculo": "Peito superior e ombro anterior",
+     "descanso": "2–3 min",
+     "explicacao": "Banco a 30 a 45 graus, escápulas juntas e firmes no banco. Desça os halteres até a linha do peito em 2 a 3 s, com os cotovelos a cerca de 45 graus do tronco, e empurre soltando o ar. Erro comum: banco muito alto e cotovelos abertos a 90 graus."
+    },
+    {
+     "nome": "Remada baixa no cabo",
+     "ingles": "Seated Cable Rows",
+     "musculo": "Dorsal e romboides",
+     "descanso": "2–3 min",
+     "explicacao": "Joelhos levemente flexionados e peito aberto. Puxe o triângulo até o abdômen juntando as escápulas e volte devagar, deixando as escápulas abrirem. Erro comum: balançar o tronco e encolher os ombros."
+    },
+    {
+     "nome": "Elevação lateral com halteres",
+     "ingles": "Side Lateral Raise",
+     "musculo": "Deltoide lateral",
+     "descanso": "60–90 s",
+     "explicacao": "Cotovelos levemente flexionados e halteres ao lado do corpo. Eleve em arco até a altura dos ombros, com o cotovelo um pouco acima da mão, e desça em 2 a 3 s. Erro comum: carga alta demais, que faz balançar e usar o trapézio."
+    }
+   ],
+   "abs": [
+    {
+     "nome": "Abdômen: elevação de pernas na cadeira romana (3 x 12 a 15)",
+     "ingles": "Hanging Leg Raise",
+     "musculo": "Abdômen inferior e flexores do quadril",
+     "descanso": "60 s",
+     "explicacao": "Antebraços apoiados e lombar colada no encosto. Suba as pernas flexionando o quadril e incline a pelve para cima no topo; desça sem balançar. Erro comum: usar impulso e perder a pelve neutra."
+    },
+    {
+     "nome": "Abdômen: Pallof press (3 x 15 a 20 por lado)",
+     "ingles": "Pallof Press",
+     "musculo": "Core (anti-rotação)",
+     "descanso": "60 s",
+     "explicacao": "Cabo na altura do peito, ao lado do corpo. Estenda os braços à frente e segure 2 s sem deixar o tronco girar; volte devagar. Erro comum: rodar o tronco e dobrar o quadril."
+    }
+   ],
+   "data": "Semana 1: 11/12",
+   "dia_semana": 5
+  },
+  {
+   "nome": "Sábado",
+   "foco": "Inferiores C (glúteo e perna completa)",
+   "exercicios": [
+    {
+     "nome": "Agachamento búlgaro",
+     "ingles": "Single Leg Squat",
+     "id": "Split_Squat_with_Dumbbells",
+     "musculo": "Quadríceps e glúteo",
+     "descanso": "2–3 min",
+     "explicacao": "Pé de trás apoiado no banco, passo longo e tronco levemente inclinado à frente. Desça até a coxa da frente ficar paralela ao chão e suba empurrando o calcanhar da frente. Erro comum: passo curto demais, que sobrecarrega o joelho da frente."
+    },
+    {
+     "nome": "Coice no cabo",
+     "ingles": "One-Legged Cable Kickback",
+     "id": "One-Legged_Cable_Kickback",
+     "musculo": "Glúteo máximo",
+     "descanso": "60–90 s",
+     "explicacao": "Tornozeleira no cabo baixo, mãos apoiadas e tronco levemente inclinado. Estenda o quadril levando a perna para trás e aperte o glúteo por 1 s; volte devagar. Erro comum: arquear a lombar para subir mais a perna."
+    },
+    {
+     "nome": "Cadeira flexora sentada",
+     "ingles": "Seated Leg Curl",
+     "musculo": "Posterior de coxa",
+     "descanso": "60–90 s",
+     "explicacao": "Coxas presas e o rolo logo acima do calcanhar. Flexione os joelhos em direção ao banco e retorne em 2 a 3 s sem deixar o peso cair. Erro comum: soltar o peso de repente na volta."
+    },
+    {
+     "nome": "Panturrilha sentada",
+     "ingles": "Seated Calf Raise",
+     "musculo": "Panturrilha (sóleo)",
+     "descanso": "60–90 s",
+     "explicacao": "Joelhos a 90 graus e a coxa presa sob o apoio. Desça alongando o calcanhar, pause 1 s e suba o máximo que conseguir. Erro comum: repetições rápidas e curtas."
+    }
+   ],
+   "abs": [],
+   "data": "Semana 1: 12/12",
+   "dia_semana": 6
+  },
+  {
+   "nome": "Domingo",
+   "foco": "Superiores B",
+   "exercicios": [
+    {
+     "nome": "Supino reto com halteres",
+     "ingles": "Dumbbell Bench Press",
+     "musculo": "Peitoral maior",
+     "descanso": "2–3 min",
+     "explicacao": "Escápulas juntas e pés firmes no chão. Desça até os halteres ficarem na linha do peito, com cotovelos a 45 graus, e suba sem bater os halteres. Erro comum: cotovelos abertos e escápulas soltas no banco."
+    },
+    {
+     "nome": "Remada unilateral com halter",
+     "ingles": "One-Arm Dumbbell Row",
+     "musculo": "Dorsal e romboides",
+     "descanso": "2–3 min",
+     "explicacao": "Uma mão e um joelho apoiados no banco, coluna neutra. Puxe o halter em direção ao quadril, com o cotovelo rente ao corpo, e desça alongando a escápula. Erro comum: girar o tronco para levantar o peso e puxar só com o bíceps."
+    },
+    {
+     "nome": "Desenvolvimento com halteres sentada",
+     "ingles": "Seated Dumbbell Press",
+     "musculo": "Deltoides e tríceps",
+     "descanso": "2–3 min",
+     "explicacao": "Costas apoiadas, abdômen firme e halteres na altura das orelhas. Empurre acima da cabeça sem bater os halteres e desça em 2 a 3 s até 90 graus de cotovelo. Erro comum: arquear a lombar e perder o controle na descida."
+    },
+    {
+     "nome": "Crucifixo inverso na máquina",
+     "ingles": "Reverse Machine Flyes",
+     "musculo": "Deltoide posterior",
+     "descanso": "60–90 s",
+     "explicacao": "Peito apoiado e alças na altura dos ombros. Abra os braços para trás, quase esticados, sem encolher o trapézio, e volte em 2 a 3 s. Erro comum: usar muita carga e puxar com as costas em vez do deltoide."
+    }
+   ],
+   "abs": [],
+   "circuito": {
+    "nome": "Superior completo + abdômen: circuito de abdômen (2 rodadas)",
+    "resumo": "Flexão de tronco com corda no cross + zombie crunch com halteres + russian twist com halteres + prancha baixa",
+    "itens": [
+     {
+      "nome": "Flexão de tronco com corda no cross",
+      "ingles": "Rope Crunch",
+      "id": "Rope_Crunch",
+      "reps": "15 a 20 pesadas"
+     },
+     {
+      "nome": "Zombie crunch com halteres",
+      "ingles": "Crunch - Hands Overhead",
+      "id": "Crunch_-_Hands_Overhead",
+      "reps": "10 desenvolvendo"
+     },
+     {
+      "nome": "Russian twist com halteres",
+      "ingles": "Russian Twist",
+      "id": "Russian_Twist",
+      "reps": "10 por lado"
+     },
+     {
+      "nome": "Prancha baixa",
+      "ingles": "Plank",
+      "id": "Plank",
+      "reps": "40 s a 1 min"
+     }
+    ],
+    "rodadas": 2,
+    "explicacao": "1ª e 2ª rodada: comece com 15 a 20 repetições pesadas da flexão de tronco com corda no cross. Sem descanso, vá ao chão, pegue um par de halteres e faça 10 repetições do zombie crunch desenvolvendo. Siga direto para 10 repetições de cada lado do russian twist e, para finalizar, permaneça de 40 s a 1 min em prancha baixa. Descanse 1 minuto entre as rodadas."
+   },
+   "data": "Semana 1: 13/12",
+   "dia_semana": 7
+  }
+ ],
+ "periodizacao": {
+  "titulo": "Periodização: 12 semanas (2 blocos de 6)",
+  "colunas": [
+   "Sem",
+   "Datas",
+   "Foco",
+   "RIR série 3",
+   "O que fazer"
+  ],
+  "linhas": [
+   [
+    "1",
+    "07/12 a 13/12",
+    "Adaptação e calibragem",
+    "3",
+    "Achar as cargas de trabalho. Técnica e descida de 2 a 3 s. Anotar tudo."
+   ],
+   [
+    "2",
+    "14/12 a 20/12",
+    "Acúmulo",
+    "2",
+    "Fechou 12/10/8 com RIR 1 ou mais na série 3? Sobe a carga. Senão, +1 repetição."
+   ],
+   [
+    "3",
+    "21/12 a 27/12",
+    "Acúmulo (Natal)",
+    "2",
+    "Mesma regra. Sexta 25/12 (Natal): se não der para treinar, pule o treino desse dia. Não junte com outro."
+   ],
+   [
+    "4",
+    "28/12 a 03/01",
+    "Acúmulo (Ano Novo)",
+    "1 a 2",
+    "Mesma regra. Sexta 01/01 (Ano Novo): se não der para treinar, pule o treino desse dia. Não junte com outro."
+   ],
+   [
+    "5",
+    "04/01 a 10/01",
+    "Pico do bloco 1",
+    "0 a 1",
+    "Semana mais dura. Sobe carga onde bateu o teto, mantém onde não bateu."
+   ],
+   [
+    "6",
+    "11/01 a 17/01",
+    "DELOAD + medidas",
+    "3 a 4",
+    "2 séries por exercício, 80 a 90% das cargas da sem. 5, sem falha, abdômen pela metade."
+   ],
+   [
+    "7",
+    "18/01 a 24/01",
+    "Bloco 2: retomada",
+    "2 a 3",
+    "Volta às cargas da sem. 5. Entram os exercícios trocados (começam 10 a 20% mais leves)."
+   ],
+   [
+    "8",
+    "25/01 a 31/01",
+    "Acúmulo",
+    "2",
+    "Dupla progressão normal."
+   ],
+   [
+    "9",
+    "01/02 a 07/02",
+    "Acúmulo",
+    "1 a 2",
+    "Mesma regra. Se travar 2 semanas, revise sono e comida."
+   ],
+   [
+    "10",
+    "08/02 a 14/02",
+    "Acúmulo forte",
+    "1",
+    "Conferência rápida de medidas e cargas."
+   ],
+   [
+    "11",
+    "15/02 a 21/02",
+    "Pico do bloco 2",
+    "0 a 1",
+    "Semana mais dura do bloco 2."
+   ],
+   [
+    "12",
+    "22/02 a 28/02",
+    "DELOAD + reavaliação",
+    "3 a 4",
+    "2 séries por exercício, 80 a 90% das cargas. Medidas e fotos finais."
+   ]
+  ],
+  "notas": [
+   [
+    "Troca de exercícios no bloco 2 (máximo 1 por dia, mesmo padrão de movimento, 12/10/8 mantido)",
+    [
+     "Inferiores A: cadeira extensora vira leg press com pés baixos.",
+     "Superiores A: remada baixa vira remada unilateral no cabo.",
+     "Inferiores B: mesa flexora vira cadeira flexora (posição alongada).",
+     "Superiores B: crucifixo inverso vira crossover baixo para alto.",
+     "Inferiores C: cadeira flexora sentada vira mesa flexora; panturrilha sentada vira em pé (ou o contrário).",
+     "Circuito de abdômen: troque 1 a 2 movimentos e mantenha uma anti-extensão (prancha ou rollout)."
+    ]
+   ],
+   [
+    "Festas de fim de ano",
+    [
+     "No máximo 1 treino perdido por semana. Nunca dobre treino para compensar e nunca corte o sono.",
+     "Perdeu 2 ou mais treinos na semana? Repita as cargas da semana anterior em vez de subir.",
+     "Mantenha passos e proteína nos dias de festa. Uma refeição não muda o balanço da semana."
+    ]
+   ],
+   [
+    "Medidas, fotos e decisão",
+    [
+     "Linha de base antes de 07/12: cintura, quadril, coxa, braço, peso e fotos (frente, perfil, costas). Meça sempre de manhã, em jejum.",
+     "Medidas completas nas semanas 6 e 12. Olhe a tendência de 2 a 4 semanas, não o dia a dia.",
+     "Semana 12: cargas subiram, adesão acima de 80% e medidas melhorando? Renove o plano trocando 1 a 2 secundários por dia. Cargas travadas por 3 semanas com sono e comida em dia, ou adesão abaixo de 70%? Revise a rotina e a estrutura.",
+     "Deload antecipado se o desempenho cair por 2 treinos seguidos, houver dor articular persistente ou o sono ficar ruim."
+    ]
+   ]
+  ]
+ },
+ "cor": "rosa",
+ "id_plano": "bruna-2026-12-07-treino-feminino-hipertrofia-e"
+}

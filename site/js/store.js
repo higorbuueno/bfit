@@ -1,0 +1,185 @@
+// Camada de dados: o aparelho é sempre a fonte imediata (funciona offline na academia).
+// Em modo nuvem, cada gravação entra numa fila e é enviada ao Supabase quando houver conexão.
+import { CONFIG } from "../config.js";
+
+const TABELAS = ["planos", "sessoes", "medidas", "pedidos"];
+// Tabela "pedidos" ainda não criada no Supabase (schema.sql não rodado de novo): o resto continua sincronizando.
+const OPCIONAIS = ["pedidos"];
+const semTabela = (e) => /PGRST205|42P01/.test((e && e.code) || "") || /schema cache|does not exist/i.test((e && e.message) || "");
+const LS = {
+  get: (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+};
+const agora = () => new Date().toISOString();
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+
+let sb = null;          // cliente Supabase (modo nuvem)
+let user = null;        // { id, nome, email }
+let db = null;          // dados do usuário em memória
+let timerSync = null;
+const ouvintes = new Set();
+
+const chave = () => "tr.u." + user.id;
+const vazio = () => ({ planos: {}, sessoes: {}, medidas: {}, pedidos: {}, pendentes: [], ultimoPull: null });
+const persistir = () => LS.set(chave(), db);
+// O nome da pessoa fica no perfil da conta (metadados do Supabase), não no treino.
+// O personal do aluno fica em app_metadata, que só o painel admin altera (o aluno não consegue mudar).
+const daConta = (u) => ({
+  id: u.id, email: u.email,
+  nome: ((u.user_metadata && u.user_metadata.nome) || "").trim(),
+  personal: ((u.app_metadata && u.app_metadata.personal) || "").trim(),
+});
+const avisar = (e) => ouvintes.forEach((f) => f(e));
+
+export const store = {
+  modo: CONFIG.SUPABASE_URL && CONFIG.SUPABASE_KEY ? "nuvem" : "local",
+  estadoSync: "ok", // ok | pendente | enviando | offline | erro
+  ouvir(f) { ouvintes.add(f); return () => ouvintes.delete(f); },
+  get user() { return user; },
+
+  async init() {
+    if (this.modo === "nuvem") {
+      const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.120.0");
+      sb = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY, { auth: { persistSession: true } });
+      const { data } = await sb.auth.getSession();
+      if (data.session) { await abrir(daConta(data.session.user)); atualizarConta(); }
+      window.addEventListener("online", () => { this.sync(); atualizarConta(); });
+    } else {
+      const atual = LS.get("tr.perfilAtual", null);
+      const p = this.perfis().find((x) => x.id === atual);
+      if (p) await abrir(p);
+    }
+    return user;
+  },
+
+  // ---- modo local: perfis no aparelho
+  perfis() { return LS.get("tr.perfis", []); },
+  async criarPerfil(nome) {
+    const p = { id: uid(), nome: nome.trim() };
+    LS.set("tr.perfis", [...this.perfis(), p]);
+    await this.usarPerfil(p.id);
+  },
+  async usarPerfil(id) {
+    const p = this.perfis().find((x) => x.id === id);
+    LS.set("tr.perfilAtual", id);
+    await abrir(p);
+  },
+
+  // ---- modo nuvem: conta
+  async entrar(email, senha) {
+    const { data, error } = await sb.auth.signInWithPassword({ email, password: senha });
+    if (error) throw traduzir(error);
+    await abrir(daConta(data.user));
+  },
+  async criarConta(email, senha, nome) {
+    const { data, error } = await sb.auth.signUp({ email, password: senha, options: { data: { nome: nome.trim() } } });
+    if (error) throw traduzir(error);
+    if (!data.session) return "confirme";
+    await abrir(daConta(data.user));
+  },
+  async mudarNome(nome) {
+    nome = nome.trim();
+    if (this.modo === "nuvem") {
+      const { error } = await sb.auth.updateUser({ data: { nome } });
+      if (error) throw traduzir(error);
+    } else {
+      LS.set("tr.perfis", this.perfis().map((p) => (p.id === user.id ? { ...p, nome } : p)));
+    }
+    user = { ...user, nome };
+  },
+  async sair() {
+    if (sb) await sb.auth.signOut();
+    LS.set("tr.perfilAtual", null);
+    user = null; db = null;
+  },
+
+  // ---- registros
+  todos(t) { return Object.values(db[t]).filter((r) => !r.excluido); },
+  pegar(t, id) { const r = db[t][id]; return r && !r.excluido ? r : null; },
+  gravar(t, id, dados) {
+    db[t][id] = { id, dados, atualizado_em: agora(), excluido: false };
+    marcar(t, id);
+    return db[t][id];
+  },
+  excluir(t, id) {
+    if (!db[t][id]) return;
+    db[t][id] = { ...db[t][id], excluido: true, atualizado_em: agora() };
+    marcar(t, id);
+  },
+
+  async sync() {
+    if (this.modo !== "nuvem" || !user) return;
+    if (!navigator.onLine) { this.estadoSync = db.pendentes.length ? "offline" : "ok"; avisar("sync"); return; }
+    this.estadoSync = "enviando"; avisar("sync");
+    try {
+      // envia o que está na fila
+      for (const t of TABELAS) {
+        const ids = [...new Set(db.pendentes.filter((p) => p.t === t).map((p) => p.id))];
+        if (!ids.length) continue;
+        const linhas = ids.map((id) => ({ id, user_id: user.id, dados: db[t][id].dados, atualizado_em: db[t][id].atualizado_em, excluido: !!db[t][id].excluido }));
+        const { error } = await sb.from(t).upsert(linhas, { onConflict: "user_id,id" });
+        if (error && OPCIONAIS.includes(t) && semTabela(error)) continue; // fica na fila até a tabela existir
+        if (error) throw error;
+        db.pendentes = db.pendentes.filter((p) => !(p.t === t && ids.includes(p.id)));
+      }
+      // traz o que mudou em outros aparelhos
+      const desde = db.ultimoPull;
+      let mudou = false;
+      for (const t of TABELAS) {
+        let q = sb.from(t).select("id,dados,atualizado_em,excluido");
+        if (desde) q = q.gt("atualizado_em", desde);
+        const { data, error } = await q;
+        if (error && OPCIONAIS.includes(t) && semTabela(error)) continue;
+        if (error) throw error;
+        for (const r of data) {
+          const local = db[t][r.id];
+          if (!local || local.atualizado_em < r.atualizado_em) { db[t][r.id] = r; mudou = true; }
+        }
+      }
+      db.ultimoPull = agora();
+      persistir();
+      this.estadoSync = "ok";
+      avisar(mudou ? "dados" : "sync");
+    } catch (e) {
+      console.error(e);
+      this.estadoSync = "erro"; avisar("sync");
+    }
+  },
+};
+
+// A sessão guardada no aparelho pode estar velha: busca a conta no servidor para pegar o personal atual.
+async function atualizarConta() {
+  if (!sb || !user || !navigator.onLine) return;
+  try {
+    const { data } = await sb.auth.getUser();
+    if (!data || !data.user || !user || data.user.id !== user.id) return;
+    const novo = daConta(data.user);
+    if (novo.personal !== user.personal || novo.nome !== user.nome) { user = { ...user, ...novo }; avisar("dados"); }
+  } catch {}
+}
+
+async function abrir(u) {
+  user = u;
+  db = Object.assign(vazio(), LS.get(chave(), {}));
+  if (store.modo === "nuvem") store.sync();
+}
+
+function marcar(t, id) {
+  persistir();
+  if (store.modo !== "nuvem") return;
+  db.pendentes.push({ t, id });
+  persistir();
+  store.estadoSync = "pendente"; avisar("sync");
+  clearTimeout(timerSync);
+  timerSync = setTimeout(() => store.sync(), 1500);
+}
+
+function traduzir(e) {
+  const m = (e && e.message) || String(e);
+  if (/Invalid login/i.test(m)) return new Error("E-mail ou senha incorretos.");
+  if (/already registered/i.test(m)) return new Error("Esse e-mail já tem conta. Use Entrar.");
+  if (/Password should be/i.test(m)) return new Error("A senha precisa ter pelo menos 6 caracteres.");
+  if (/fetch|network|load failed/i.test(m)) return new Error("Sem conexão com o servidor de login. Confira a internet.");
+  if (/Email not confirmed/i.test(m)) return new Error("Confirme o e-mail pelo link que chegou na sua caixa de entrada.");
+  return new Error(m);
+}

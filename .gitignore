@@ -1,0 +1,10 @@
+# Secret key do Supabase (só no seu PC: nunca vai para o repositório)
+admin/config.local.json
+
+# Cache e arquivos gerados
+__pycache__/
+*.pyc
+treinos/ex_cache/
+
+# Configurações locais do Claude Code
+.claude/settings.local.json

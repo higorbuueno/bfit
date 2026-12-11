@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BFIT Admin</title>
+<link rel="stylesheet" href="/painel.css">
+<script src="/painel.js" defer></script>
+</head>
+<body>
+<!-- Estrutura fixa. As telas (Visão geral, Alunos, Personais) são desenhadas pelo painel.js dentro de #tela. -->
+<div class="app">
+  <aside class="lateral">
+    <div class="marca"><span class="logo">BF</span><div><b>BFIT</b><small>Painel admin</small></div></div>
+    <nav id="menu" aria-label="Menu"></nav>
+    <div class="lateral-rodape">
+      <span id="quando">Carregando…</span>
+      <button class="btn" id="atualizar">Atualizar</button>
+      <button class="btn" id="avisos" hidden>Ativar avisos do Windows</button>
+    </div>
+  </aside>
+  <main>
+    <p class="erro" id="erro" role="alert"></p>
+    <div id="aviso"></div>
+    <div id="tela"></div>
+  </main>
+</div>
+
+<!-- Aluno: novo e editar -->
+<dialog id="dlg-aluno">
+  <form novalidate autocomplete="off">
+    <h3></h3>
+    <p class="desc"></p>
+    <div class="campos">
+      <label>Nome<input name="nome" maxlength="40"></label>
+      <label>E-mail (login do app)<input name="email" type="email" spellcheck="false"></label>
+      <div class="dupla">
+        <label><span data-senha-rot></span><input name="senha" type="text" spellcheck="false"></label>
+        <label>Personal<select name="personal_id"></select></label>
+      </div>
+      <small class="dica" data-senha-dica></small>
+    </div>
+    <p class="erro"></p>
+    <div class="rodape"><button type="button" class="btn texto-perigo" data-acao="excluir-aluno" data-excluir hidden>Excluir aluno</button><button type="button" class="btn" data-fechar>Cancelar</button><button type="submit" class="btn pri">Salvar</button></div>
+  </form>
+</dialog>
+
+<!-- Personal: novo e editar -->
+<dialog id="dlg-personal">
+  <form novalidate autocomplete="off">
+    <h3></h3>
+    <p class="desc">O nome aparece no app dos alunos dele ("Solicitar treino para …").</p>
+    <div class="campos">
+      <label>Nome<input name="nome" maxlength="60"></label>
+      <div class="dupla">
+        <label>E-mail <span class="dica">(opcional)</span><input name="email" type="email" spellcheck="false"></label>
+        <label>Telefone <span class="dica">(opcional)</span><input name="telefone" maxlength="30"></label>
+      </div>
+    </div>
+    <p class="erro"></p>
+    <div class="rodape"><button type="button" class="btn texto-perigo" data-acao="excluir-personal" data-excluir hidden>Excluir personal</button><button type="button" class="btn" data-fechar>Cancelar</button><button type="submit" class="btn pri">Salvar</button></div>
+  </form>
+</dialog>
+
+<!-- Importar treino -->
+<dialog id="dlg-importar" class="largo">
+  <form novalidate>
+    <h3></h3>
+    <p class="desc">Cole o <b>.app.json</b> ou escolha o arquivo. O treino atual vira histórico; registros e medidas continuam salvos. Se o aluno pediu treino, o pedido fecha sozinho.</p>
+    <div class="campos">
+      <input type="file" id="arquivo" accept=".json,application/json">
+      <textarea name="json" placeholder='{"formato":"treino-plano", ...}'></textarea>
+      <label>Começa em <span class="dica" data-inicio-dica></span><input name="inicio" type="date"></label>
+    </div>
+    <p class="erro"></p>
+    <div class="rodape"><button type="button" class="btn" data-fechar>Cancelar</button><button type="submit" class="btn pri">Importar</button></div>
+  </form>
+</dialog>
+
+<!-- Excluir aluno -->
+<dialog id="dlg-excluir">
+  <form novalidate autocomplete="off">
+    <h3>Excluir aluno</h3>
+    <p class="desc">Isso apaga a conta de <b data-nome></b> e <b>todos</b> os dados: treinos, registros e medidas. Não dá para desfazer. Se quiser guardar, baixe os registros antes.</p>
+    <div class="campos">
+      <label>Digite o e-mail <b data-email></b> para confirmar<input name="confirmacao" spellcheck="false"></label>
+    </div>
+    <p class="erro"></p>
+    <div class="rodape"><button type="button" class="btn" data-fechar>Cancelar</button><button type="submit" class="btn perigo" disabled>Excluir para sempre</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>

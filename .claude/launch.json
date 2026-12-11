@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bfit-site",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5173", "--directory", "E:\\Trabalho\\MEU-MUNDO\\bfit\\site"],
+      "port": 5173
+    },
+    {
+      "name": "bfit-admin-teste",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-c", "import sys; sys.path.insert(0, r'E:\\Trabalho\\MEU-MUNDO\\bfit\\admin'); import admin; admin.PORTA = 8791; from http.server import ThreadingHTTPServer; ThreadingHTTPServer(('127.0.0.1', 8791), admin.Handler).serve_forever()"],
+      "port": 8791
+    }
+  ]
+}

@@ -1,0 +1,928 @@
+{
+ "titulo": "Treino Masculino — Hipertrofia (lombar segura)",
+ "subtitulo": "Início: segunda 07/12/2026 · 12 semanas (até 28/02/2027) · 5 dias por semana (Seg, Ter, Qui, Sex, Sáb; quarta de folga) · divisão híbrida Superior/Inferior · máquinas e apoio no lugar de exercícios de alta carga lombar · bloco lombo-pélvico em todos os dias (Big 3 de McGill em 4 dias, com os componentes distribuídos)",
+ "regras": [
+  "Divisão (5 sessões, quarta de folga): Seg Inferiores A (quadríceps e posterior) · Ter Superiores A (costas e peito pesados) · QUA: DESCANSO (folga do meio da semana: caminhada leve, mobilidade, creatina e comida em dia; também pode repor só a Superiores A (terça) ou a Inferiores B (quinta) perdida; treino perdido de segunda, sexta ou sábado vai para o domingo) · Qui Inferiores B (glúteo e posterior) · Sex Superiores B (ombros e braços) · Sáb Superiores C (sessão com bi-sets, até 82 min) · Dom descanso. Pernas nunca em dias seguidos (Seg a Qui = 72 h; Qui a Seg = 96 h). Costas e peito 2x (Ter e Sáb; exceto nas semanas de Natal e Ano Novo, em que caem para 1x, ver regra própria), ombro lateral 3x, pernas 2x, com 48 h ou mais entre sessões do mesmo grupo, exceto ombro lateral, bíceps, tríceps e deltoide anterior na sexta e no sábado (24 h, volume pequeno ou indireto).",
+  "Aviso: sou treinador, não médico, e não diagnostico dor lombar. Você tem facilidade para dor lombar (sem diagnóstico e sem dor aguda hoje); em caso de dúvida, faça uma avaliação com médico ou fisioterapeuta e leve este plano.",
+  "Segurança da lombar (regras fixas): (1) PARE e procure médico ou fisioterapeuta se tiver dor que irradia para a nádega ou perna, formigamento ou dormência, fraqueza na perna, dor que piora no dia seguinte ou dor que acorda você; (2) dor na coluna durante o exercício = pare e troque o exercício (hack squat, Smith, máquinas com apoio); não existe 'dor boa' na coluna; (3) cinto NÃO é muleta: só em série pesada de exercício que comprime a coluna, nunca no aquecimento nem para disfarçar técnica ruim; (4) respiração e bracing: inspire pelo abdômen, enrijeça o tronco como quem vai receber um soco leve, solte o ar na fase difícil e não prenda o ar por muito tempo; (5) não vá à falha em exercício que carrega a coluna ou o tronco (hack squat, hip thrust, desenvolvimento, barra fixa, agachamento dividido na Smith): a última série segue a tabela de RIR por semana (no pico, semana 5, fica em RIR 1 a 2; no agachamento dividido, nunca abaixo de RIR 2); a extensão 45° não entra nessa regra e fica sempre em RIR 3 a 4; (6) RIR mais conservador nos exercícios de tronco livre, na extensão 45° e no bloco lombar: RIR 3 a 4 (nas isometrias, pare 2 a 3 s antes de a técnica falhar), pare a série quando a técnica falhar; (7) coluna neutra: nada de arredondar a lombar sob carga e amplitude limitada ao ponto em que a pelve não rola. Em TODAS as semanas, nenhuma série intermediária fica mais perto da falha que a última: se a tabela pede RIR 3 na última série, as anteriores ficam em RIR 3 ou mais (os RIR 2 e 1 a 2 das notas de série valem para o pico).",
+  "Exercícios fora deste plano (compressão e cisalhamento lombar): agachamento livre profundo com barra, terra, terra romeno ou stiff pesado, remada curvada com barra, desenvolvimento em pé pesado, good morning. No lugar: hack squat, Smith, hip thrust, remada apoiada no peito, extensão 45° leve, supinos e desenvolvimento sentados com apoio.",
+  "Bloco fixo lombo-pélvico (10 a 14 min, no FIM de cada sessão, nos 5 dias; base de McGill: resistência e controle, não força máxima): o Big 3 de McGill (curl-up modificado, prancha lateral e bird dog) aparece em 4 dias (Seg, Qui, Sex e Sáb), com os componentes distribuídos, e não na terça; mais dead bug e Pallof (anti-extensão e anti-rotação), extensão 45° (quinta), ponte via hip thrust (já está no treino) e farmer's walk leve. Distribuição (Big 3 completo na segunda; sexta com bird dog e curl-up; prancha lateral também na quinta e no sábado): Seg = prancha lateral + bird dog + curl-up · Ter = dead bug + Pallof · Qui = extensão 45° + prancha lateral · Sex = bird dog + curl-up · Sáb = Pallof + farmer's walk + prancha lateral. Pausa de 30 a 60 s entre séries, coluna neutra, respiração contínua.",
+  "Progressão do bloco lombar (segura): semanas 1 a 2 só aprender, 2 séries de qualidade (exceção: o curl-up mantém as 3 séries curtas de 8, 6 e 4, a pirâmide descendente do método McGill); depois some 5 s nas pranchas e na pausa do bird dog por semana (teto 45 s e 10 s); Pallof +1 placa e farmer's walk +2 kg apenas quando as 2 séries saírem perfeitas; extensão 45° só com o peso do corpo até a semana 4, anilha leve no peito depois, sempre em RIR 3 a 4 e nunca à falha. Nas semanas de deload (6 e 12), 1 série de cada. Se a técnica cair ou a lombar reclamar, volte para a semana anterior.",
+  "Aquecimento (8 a 10 min): 5 min leves (bicicleta ou esteira) + o exercício de mobilidade do dia, 2 séries (alongamento do mundo na segunda; gato-camelo na terça, quinta, sexta e sábado) + 2 séries progressivas (cerca de 50% e 75% da carga) só no 1º exercício de cada grupo. Em dia de inferiores, some 10 repetições de ponte de glúteo com o peso do corpo. A mobilidade não conta como série de trabalho.",
+  "Sessões: Seg 74 a 84 min, Ter 79 a 89 min, Qui 77 a 87 min, Sex 74 a 79 min, Sáb até 82 min (usa dois bi-sets: elevação lateral + martelo e peck deck + Pallof). Bi-set = dois exercícios seguidos, sem descanso entre eles, com 60 a 90 s ao fim do par. Descanso: 2 a 3 min nos compostos e máquinas pesadas, 60 a 90 s nos isoladores, 30 a 60 s no bloco lombar (exceto o Pallof do bi-set de sábado, que segue os 60 a 90 s do par).",
+  "RIR = repetições que sobrariam. Valores do pico (semana 5) na última série: compostos e exercícios que carregam a coluna, RIR 1 a 2; isoladores em máquina e polia, RIR 0 a 1; nas demais semanas siga a tabela de RIR por semana. Bloco lombar, tronco livre e extensão 45°: RIR 3 a 4 em todas as semanas. Nunca vá à falha com barra sobre o corpo.",
+  "RIR por semana (série final dos isoladores): S1 = 3 (acertar cargas) · S2 = 2 a 3 · S3 = 2 · S4 = 1 a 2 · S5 = 0 a 1 (pico) · S6 = deload · S7 = 2 · S8 = 2 · S9 = 1 a 2 · S10 = 1 · S11 = 0 a 1 · S12 = deload. Nos compostos, some 1 de RIR (mínimo 1). As notas de série das séries finais mostram o valor do pico (semana 5). As notas das séries iniciais e intermediárias são a referência de acúmulo; na semana 1 e nos deloads use, em todas as séries, no mínimo o RIR da tabela (nunca mais perto da falha que a série final).",
+  "Progressão (dupla progressão): cada exercício tem uma faixa de repetições. Primeiro suba as repetições; ao bater o teto da faixa em todas as séries com técnica limpa e RIR 1 ou mais, suba a carga (+2,5 a 5% ou o menor incremento) e volte ao início da faixa. Descida controlada de 2 a 3 s. Anote carga, repetições e RIR de cada série. Carga travada por 3 semanas? Cheque sono, calorias, técnica e volume.",
+  "Deload nas semanas 6 e 12 (ou antes se o rendimento cair por 2 treinos, houver dor articular ou lombar persistente ou sono ruim): metade das séries de cada exercício, 85 a 90% da carga, RIR 3 a 4, sem falha. Mantenha os 5 dias, só mais curtos.",
+  "Natal e Ano Novo: Sex 25/12 e Sex 01/01 são feriado. NÃO antecipe a sexta para a quarta (Seg Inf A, Ter Sup A, Qua e Qui Inf B formariam 4 dias seguidos de treino). Nessas duas semanas, o Sáb 26/12 e o Sáb 02/01 viram Superiores B (ombros e braços, a lista da sexta); a Superiores C dessas semanas é perdida. AVISO: nessas duas semanas costas e peito caem para 1x (só na terça, Superiores A: costas 7 e peito 7 séries) e o volume semanal desses grupos cai; é aceitável, e perder 1 de 5 sessões não prejudica o resultado. A Superiores C NÃO é reposta no domingo (27/12 e 03/01): ficaria 24 h depois da Superiores B (ombro lateral e bíceps repetem) e formaria Sáb, Dom, Seg e Ter seguidos. O domingo só serve para repor um treino perdido de surpresa, com 48 h de folga do último treino do mesmo grupo e sem criar 4 dias seguidos. No máximo 1 reposição por semana; nunca dobre treino, nunca corte o sono. Perdeu 2 ou mais treinos? Repita as cargas da semana anterior em vez de subir.",
+  "Carnaval (Seg 08/02 e Ter 09/02/2027): academia aberta, siga normal. Fechada nos dois dias: mantenha Qui 04/02 Inf B, Sex 05/02 Sup B e Sáb 06/02 Sup C (3 dias seguidos), Dom 07/02 descanso e Seg 08 e Ter 09 sem treino; depois Qua 10/02 Inferiores A, Qui 11/02 Superiores A, Sex 12/02 Inferiores B (3 dias seguidos; pernas na quarta e na sexta, 48 h com a Sup A no meio), Sáb 13/02 descanso e Dom 14/02 Superiores B (72 h depois da Sup A; Seg 15/02 Inf A fica 72 h depois da Inf B). Dom 14, Seg 15 e Ter 16 são 3 dias seguidos e a quarta 17/02 é folga. A Superiores C da semana 10 é perdida (costas e peito 1x nessa semana). Fechada só na terça: Seg 08/02 Inf A normal, Qua 10/02 Superiores A, Qui 11/02 Inf B normal, Sex 12/02 descanso e Sáb 13/02 Superiores B (a Superiores C é perdida). Fechada só na segunda: perca a Inferiores A (não a reponha na quarta, porque a Inf B é na quinta); Ter 09, Qui 11, Sex 12 e Sáb 13 normais. Regras: pernas nunca em dias seguidos; nunca 4 dias de treino seguidos.",
+  "Nutrição para recuperar e ganhar massa (74 kg, pesagem em jejum, 3 manhãs por semana, tire a média): manutenção estimada 74 kg x 35 kcal = 2.590 kcal (faixa 2.440 a 2.740). Meta com superávit magro de +250 a +400 kcal = 2.850 a 3.000 kcal/dia (alvo 2.900). Ritmo certo: +0,2 a +0,35 kg por semana (0,25 a 0,5% do peso). Subindo mais que 0,5 kg/semana, corte 150 a 200 kcal; abaixo de 0,1 kg por 2 semanas, some 150 a 200 kcal.",
+  "Proteína: 1,8 a 2,2 g/kg = 74 x 1,8 = 133 g até 74 x 2,2 = 163 g por dia (alvo 150 g), em 4 refeições de 35 a 40 g. Gordura: cerca de 1 g/kg = 74 g (666 kcal). Carboidrato: o restante, (2.900 − 150x4 − 666) / 4 = cerca de 400 g, concentrado em volta do treino.",
+  "Creatina monoidratada 3 a 5 g por dia, todos os dias (inclusive na quarta de folga e no fim de semana). Sono 7 a 9 h, que é o suplemento mais forte. Cafeína antes do treino é opcional; consulte médico ou nutricionista antes de qualquer suplemento.",
+  "Leitura honesta do seu momento: pesar cerca de 74 kg contra 79,9 kg (14,4% de gordura, ~68 kg de massa magra) em 11/2025 indica perda real de massa magra, provavelmente alguns quilos, junto de alguma gordura. Faça a pesagem real e as medidas na semana 0 (antes de 07/12). Recuperar costuma ser rápido pela memória muscular. Em 12 semanas, recuperar boa parte (algo como +1,5 a 3 kg de massa magra, peso total +2,5 a 4 kg) é realista; voltar a 80 kg com o mesmo físico em 2 a 3 meses é otimista, pois forçar o ritmo vira gordura.",
+  "Passos: 8.000 a 10.000 por dia (mais come o superávit); na quarta de folga, caminhada leve de 30 a 40 min ajuda a lombar. Cardio: opcional, 1 a 2 sessões de 20 a 30 min leves (zona 2) após as sessões de inferiores, sem HIIT.",
+  "Medidas e fotos (frente, perfil, costas) nas semanas 0, 6 e 12, sempre em jejum: peso, cintura, abdome, tórax, braço relaxado e contraído, coxa, panturrilha. Compare com 11/2025 (cintura 77,5, abdome 84,5, tórax 94, braço ~35, coxa 53 a 54, panturrilha ~38) e olhe a tendência de 2 a 4 semanas. Nova dobra cutânea ao fim do bloco 2."
+ ],
+ "volume": [
+  [
+   "Costas (dorsal, redondo, romboides)",
+   "14 (Ter 7 + Sáb 7), mais 3 de face pull"
+  ],
+  [
+   "Peito (maior parte no peitoral superior)",
+   "13 (Ter 7 + Sáb 6)"
+  ],
+  [
+   "Deltoide lateral",
+   "10 (Ter 3 + Sex 4 + Sáb 3)"
+  ],
+  [
+   "Deltoide posterior",
+   "7 diretas (face pull 3 + crucifixo inverso 4), mais as remadas"
+  ],
+  [
+   "Deltoide anterior",
+   "3 diretas (desenvolvimento) + indiretas dos supinos"
+  ],
+  [
+   "Bíceps",
+   "6 diretas (Sex 3 + Sáb 3), mais cerca de 14 indiretas das puxadas e remadas"
+  ],
+  [
+   "Tríceps",
+   "7 diretas (Sex 7), mais cerca de 15 indiretas dos supinos e desenvolvimento"
+  ],
+  [
+   "Quadríceps",
+   "13 (Seg 9 [hack 4 + extensora 5] + Qui 4 [agachamento dividido]), mais indiretas do hip thrust"
+  ],
+  [
+   "Posterior de coxa",
+   "10 diretas (flexora sentada 4 na Seg + mesa flexora 6 na Qui), mais 3 de extensão 45°"
+  ],
+  [
+   "Glúteo",
+   "12 diretas (hip thrust 4 + abdutora 5 [Seg 2 + Qui 3] + extensão 45° 3), mais indiretas de hack e agachamento dividido"
+  ],
+  [
+   "Panturrilha",
+   "7 (Seg 4 na máquina do leg press + Qui 3 sentada)"
+  ],
+  [
+   "Core e lombo-pélvico (bloco fixo)",
+   "Prancha lateral 6 · bird dog 4 · curl-up 6 · dead bug 2 · Pallof 4 · farmer's walk 2 · extensão 45° 3 · isometrias: pare antes de a técnica falhar; demais, incluindo a extensão 45°, RIR 3 a 4"
+  ],
+  [
+   "Séries de trabalho por sessão (sem mobilidade e bloco lombar)",
+   "Seg 19 · Ter 20 · Qui 20 (mais 3 de extensão 45°) · Sex 21 · Sáb 19"
+  ]
+ ],
+ "dias": [
+  {
+   "nome": "Segunda",
+   "foco": "Inferiores A: quadríceps, posterior, glúteo médio e panturrilha (máquinas e apoio) + lombo-pélvico (Big 3)",
+   "data": "Semana 1: 07/12",
+   "abs": [],
+   "exercicios": [
+    {
+     "nome": "Mobilidade: alongamento do mundo (quadril e torácica)",
+     "ingles": "World's Greatest Stretch",
+     "id": "Worlds_Greatest_Stretch",
+     "musculo": "Quadril, torácica e posterior (preparação)",
+     "descanso": "30–60 s",
+     "series": 2,
+     "reps": "5 por lado",
+     "notas_series": [
+      "movimento lento, sem forçar o fim da amplitude",
+      "movimento lento, sem forçar o fim da amplitude"
+     ],
+     "explicacao": "Passo longo à frente, mão do lado oposto no chão, gire o tronco abrindo o braço para o teto e acompanhe com o olhar. Respire fundo, 2 s no topo. Não conta como série de trabalho. Erro comum: girar pela lombar em vez de pela torácica."
+    },
+    {
+     "nome": "Hack squat (máquina, costas apoiadas)",
+     "ingles": "Hack Squat",
+     "id": "Hack_Squat",
+     "musculo": "Quadríceps e glúteo",
+     "descanso": "2–3 min",
+     "series": 4,
+     "reps": "8–12",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2",
+      "carga cheia, RIR 2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Não vá à falha (carrega a coluna ou o tronco)"
+     ],
+     "explicacao": "Costas e quadril colados no encosto, pés na largura dos ombros, um pouco à frente. Desça em 3 s até as coxas paralelas, parando ANTES de o quadril descolar do encosto, e suba empurrando a plataforma. Bracing: inspire, abdômen firme e solte o ar na subida. Erro comum: descer fundo demais e perder o apoio lombar."
+    },
+    {
+     "nome": "Cadeira extensora (pausa em cima)",
+     "ingles": "Leg Extensions",
+     "id": "Leg_Extensions",
+     "musculo": "Quadríceps (reto femoral e vastos)",
+     "descanso": "60–90 s",
+     "series": 5,
+     "reps": "10–15",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "mesma carga: RIR 1-2",
+      "mesma carga: RIR 1-2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Técnica limpa"
+     ],
+     "explicacao": "Costas coladas no encosto, rolo no tornozelo e eixo alinhado ao joelho. Estenda quase até travar, segure 1 s e desça em 3 s. Erro comum: impulso e quadril saindo do banco."
+    },
+    {
+     "nome": "Cadeira flexora sentada",
+     "ingles": "Seated Leg Curl",
+     "id": "Seated_Leg_Curl",
+     "musculo": "Posterior de coxa (alongado)",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "10–15",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "mesma carga: RIR 1-2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Técnica limpa"
+     ],
+     "explicacao": "Quadril encaixado, rolo acima do calcanhar. Flexione até o fim, segure 1 s e volte em 3 s com alongamento completo. Erro comum: subir o quadril e fazer repetição curta."
+    },
+    {
+     "nome": "Cadeira abdutora (glúteo médio, 2º estímulo da semana)",
+     "ingles": "Thigh Abductor",
+     "id": "Thigh_Abductor",
+     "musculo": "Glúteo médio e mínimo",
+     "descanso": "60–90 s",
+     "series": 2,
+     "reps": "12–20",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Técnica limpa"
+     ],
+     "explicacao": "Costas coladas, tronco ligeiramente inclinado à frente para trabalhar mais o glúteo. Abra em 1 s, segure 1 s e volte em 3 s. Erro comum: usar impulso e tirar o quadril do banco."
+    },
+    {
+     "nome": "Panturrilha no leg press (pausa embaixo)",
+     "ingles": "Calf Press On The Leg Press Machine",
+     "id": "Calf_Press_On_The_Leg_Press_Machine",
+     "musculo": "Panturrilha (gastrocnêmio), com a coluna descarregada",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "10–15",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "mesma carga: RIR 1-2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Técnica limpa"
+     ],
+     "explicacao": "Costas e quadril apoiados no leg press, pés na parte de baixo da plataforma só com a ponta, joelhos quase estendidos (sem travar). Desça os calcanhares alongando, pause 1 a 2 s embaixo e suba o mais alto possível. Comece com carga leve e use as travas de segurança. Erro comum: dobrar os joelhos ou fazer repetição curta com rebote."
+    },
+    {
+     "nome": "Prancha lateral (Big 3)",
+     "ingles": "Side Bridge",
+     "id": "Side_Bridge",
+     "musculo": "Oblíquos e quadrado lombar (estabilizador)",
+     "descanso": "30–60 s",
+     "series": 2,
+     "reps": "20–30 s por lado",
+     "notas_series": [
+      "pare 2 a 3 s antes de a técnica falhar; sem tremor nem compensação, respiração contínua",
+      "pare 2 a 3 s antes de a técnica falhar; sem tremor nem compensação, respiração contínua"
+     ],
+     "explicacao": "Deitado de lado, cotovelo sob o ombro, joelhos ou pés empilhados. Suba o quadril até alinhar ombro, quadril e joelho, abdômen firme, respirando normal. Progressão: some 5 s por semana até 45 s; só então troque joelhos por pés. Erro comum: quadril caindo ou girando para a frente."
+    },
+    {
+     "nome": "Bird dog, quatro apoios (Big 3)",
+     "ingles": "",
+     "id": "",
+     "musculo": "Lombar profunda, glúteo e ombro (estabilizador)",
+     "descanso": "30–60 s",
+     "series": 2,
+     "reps": "6–8 por lado, pausa de 5–8 s",
+     "notas_series": [
+      "pare 2 a 3 s antes de a técnica falhar; sem tremor nem compensação, respiração contínua",
+      "pare 2 a 3 s antes de a técnica falhar; sem tremor nem compensação, respiração contínua"
+     ],
+     "explicacao": "Quatro apoios, coluna neutra. Estenda braço e perna opostos até a altura do tronco (sem ir além), segure 5 a 8 s sem a lombar arquear nem o quadril girar e volte. Dica: imagine um copo de água nas costas. Progressão: pausa maior, depois caneleira leve."
+    },
+    {
+     "nome": "Curl-up modificado (Big 3)",
+     "ingles": "",
+     "id": "",
+     "musculo": "Reto abdominal com coluna rígida (estabilizador)",
+     "descanso": "30–60 s",
+     "series": 3,
+     "reps": "8, 6 e 4 com pausa de 7 s",
+     "notas_series": [
+      "pare 2 a 3 s antes de a técnica falhar; sem tremor nem compensação, respiração contínua",
+      "pare 2 a 3 s antes de a técnica falhar; sem tremor nem compensação, respiração contínua",
+      "pare 2 a 3 s antes de a técnica falhar; sem tremor nem compensação, respiração contínua"
+     ],
+     "explicacao": "Deitado, um joelho flexionado e a outra perna esticada, mãos sob a curvatura da lombar (mantém a coluna neutra). Eleve só a cabeça e os ombros uns centímetros, sem flexionar a coluna, segure 7 s respirando e volte. Pirâmide descendente (8, 6, 4 repetições). Erro comum: puxar o queixo ou achatar a lombar no chão."
+    }
+   ]
+  },
+  {
+   "nome": "Terça",
+   "foco": "Superiores A: costas e peito pesados (com apoio) + anti-extensão e anti-rotação",
+   "data": "Semana 1: 08/12",
+   "abs": [],
+   "exercicios": [
+    {
+     "nome": "Mobilidade: gato-camelo (coluna e quadril)",
+     "ingles": "Cat Stretch",
+     "id": "Cat_Stretch",
+     "musculo": "Coluna e quadril (preparação)",
+     "descanso": "30–60 s",
+     "series": 2,
+     "reps": "8 ciclos lentos",
+     "notas_series": [
+      "movimento lento, sem forçar o fim da amplitude",
+      "movimento lento, sem forçar o fim da amplitude"
+     ],
+     "explicacao": "Em quatro apoios, alterne arredondar e estender a coluna devagar, 3 s para cada lado, SEM forçar o fim da amplitude. Serve para aquecer, não para alongar. Não conta como série de trabalho."
+    },
+    {
+     "nome": "Barra fixa pronada (com peso se passar de 10)",
+     "ingles": "Pullups",
+     "id": "Pullups",
+     "musculo": "Dorsal largo, redondo maior e bíceps",
+     "descanso": "2–3 min",
+     "series": 4,
+     "reps": "6–10",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Não vá à falha (carrega a coluna ou o tronco)"
+     ],
+     "explicacao": "Pegada pronada um pouco além dos ombros, escápulas para baixo antes de subir, abdômen firme (sem arquear a lombar nem balançar). Suba o queixo acima da barra levando os cotovelos ao bolso e desça em 3 s. Não passa de 6? Use a máquina assistida ou a puxada alta."
+    },
+    {
+     "nome": "Supino inclinado com halteres (30°, banco com apoio)",
+     "ingles": "Incline Dumbbell Press",
+     "id": "Incline_Dumbbell_Press",
+     "musculo": "Peitoral superior e ombro anterior",
+     "descanso": "2–3 min",
+     "series": 4,
+     "reps": "6–10",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Não vá à falha (carrega a coluna ou o tronco)"
+     ],
+     "explicacao": "Banco a 30°, lombar e glúteo apoiados, escápulas juntas e firmes, pés plantados sem arquear a lombar. Desça em 3 s até a linha do peito alto, cotovelos a 45° do tronco, e empurre soltando o ar. Erro comum: banco alto demais e arco excessivo na lombar."
+    },
+    {
+     "nome": "Remada T apoiada no peito",
+     "ingles": "Lying T-Bar Row",
+     "id": "Lying_T-Bar_Row",
+     "musculo": "Costas médias (dorsal, romboides, trapézio)",
+     "descanso": "2–3 min",
+     "series": 3,
+     "reps": "8–12",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Máquina com apoio: pode chegar perto da falha"
+     ],
+     "explicacao": "Peito apoiado no suporte, o que tira a lombar do trabalho. Puxe as alças levando os cotovelos para trás e junte as escápulas 1 s; desça em 3 s deixando as escápulas abrirem. Erro comum: levantar o peito do apoio e encolher os ombros."
+    },
+    {
+     "nome": "Crossover baixo para alto na polia",
+     "ingles": "Low Cable Crossover",
+     "id": "Low_Cable_Crossover",
+     "musculo": "Peitoral superior (cabeça clavicular)",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "10–15",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Técnica limpa"
+     ],
+     "explicacao": "Polias baixas, um passo à frente, tronco levemente inclinado e abdômen firme. Cotovelos semiflexionados, leve as mãos em arco até a altura do queixo, aperte 1 s e volte controlando. Erro comum: transformar em supino ou rosca."
+    },
+    {
+     "nome": "Elevação lateral sentado com halteres (com encosto)",
+     "ingles": "Seated Side Lateral Raise",
+     "id": "Seated_Side_Lateral_Raise",
+     "musculo": "Deltoide lateral",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "12–20",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Técnica limpa"
+     ],
+     "explicacao": "Sentado, costas apoiadas, cotovelos levemente flexionados. Eleve em arco até a altura dos ombros e desça em 3 s. Sentado elimina o balanço e poupa a lombar. Erro comum: ombros encolhidos."
+    },
+    {
+     "nome": "Face pull na polia",
+     "ingles": "Face Pull",
+     "id": "Face_Pull",
+     "musculo": "Deltoide posterior, manguito e trapézio médio",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "12–20",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Técnica limpa"
+     ],
+     "explicacao": "Corda na altura do rosto, pegada neutra, um pé à frente e abdômen firme. Puxe abrindo as mãos e levando os cotovelos para trás, segure 1 s. Erro comum: muito peso e tronco inclinando para trás."
+    },
+    {
+     "nome": "Dead bug (anti-extensão)",
+     "ingles": "Dead Bug",
+     "id": "Dead_Bug",
+     "musculo": "Core profundo, anti-extensão",
+     "descanso": "30–60 s",
+     "series": 2,
+     "reps": "8–10 por lado",
+     "notas_series": [
+      "RIR 3-4: sobrariam 3 a 4 repetições; qualidade, não falha",
+      "RIR 3-4: sobrariam 3 a 4 repetições; qualidade, não falha"
+     ],
+     "explicacao": "Deitado, quadril e joelhos a 90°, braços ao teto, lombar levemente colada no chão (sem esmagar). Estenda braço e perna opostos devagar (3 s) sem a lombar descolar e volte. Se a lombar levantar, reduza a amplitude. Progressão: caneleiras leves."
+    },
+    {
+     "nome": "Pallof press na polia (anti-rotação)",
+     "ingles": "Pallof Press",
+     "id": "Pallof_Press",
+     "musculo": "Core, oblíquos (anti-rotação)",
+     "descanso": "30–60 s",
+     "series": 2,
+     "reps": "10–12 por lado, pausa de 2 s",
+     "notas_series": [
+      "RIR 3-4: sobrariam 3 a 4 repetições; qualidade, não falha",
+      "RIR 3-4: sobrariam 3 a 4 repetições; qualidade, não falha"
+     ],
+     "explicacao": "Polia na altura do peito, de lado para o cabo, pés na largura do quadril. Empurre as mãos à frente, segure 2 s resistindo à rotação e volte. Respire normal. Progressão: some uma placa quando fizer 12 limpas nas duas séries. Erro comum: girar o tronco ou arquear a lombar."
+    }
+   ]
+  },
+  {
+   "nome": "Quinta",
+   "foco": "Inferiores B: glúteo e posterior (hip thrust, mesa flexora e extensão controlada) + panturrilha + prancha lateral",
+   "data": "Semana 1: 10/12",
+   "abs": [],
+   "exercicios": [
+    {
+     "nome": "Mobilidade: gato-camelo (coluna e quadril)",
+     "ingles": "Cat Stretch",
+     "id": "Cat_Stretch",
+     "musculo": "Coluna e quadril (preparação)",
+     "descanso": "30–60 s",
+     "series": 2,
+     "reps": "8 ciclos lentos",
+     "notas_series": [
+      "movimento lento, sem forçar o fim da amplitude",
+      "movimento lento, sem forçar o fim da amplitude"
+     ],
+     "explicacao": "Em quatro apoios, alterne arredondar e estender a coluna devagar, 3 s para cada lado, SEM forçar o fim da amplitude. Serve para aquecer, não para alongar. Não conta como série de trabalho."
+    },
+    {
+     "nome": "Hip thrust com barra",
+     "ingles": "Barbell Hip Thrust",
+     "id": "Barbell_Hip_Thrust",
+     "musculo": "Glúteo máximo",
+     "descanso": "2–3 min",
+     "series": 4,
+     "reps": "8–12",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Não vá à falha (carrega a coluna ou o tronco)"
+     ],
+     "explicacao": "Escápulas apoiadas no banco, barra no quadril com proteção, pés na largura do quadril, queixo no peito. Suba até o tronco alinhar com as coxas, aperte o glúteo 1 s e desça em 2 a 3 s. Faz o papel da ponte com carga e poupa a coluna do terra. Erro comum: hiperestender a lombar no topo (pare no alinhamento)."
+    },
+    {
+     "nome": "Mesa flexora (deitado)",
+     "ingles": "Lying Leg Curls",
+     "id": "Lying_Leg_Curls",
+     "musculo": "Posterior de coxa",
+     "descanso": "60–90 s",
+     "series": 6,
+     "reps": "8–12",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "mesma carga: RIR 1-2",
+      "mesma carga: RIR 1-2",
+      "mesma carga: RIR 1-2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Técnica limpa"
+     ],
+     "explicacao": "Quadril colado no banco, rolo acima do calcanhar. Flexione até o fim, segure 1 s e desça em 3 s. Erro comum: levantar o quadril e usar impulso."
+    },
+    {
+     "nome": "Agachamento dividido na Smith (unilateral com apoio)",
+     "ingles": "",
+     "id": "",
+     "musculo": "Quadríceps e glúteo (unilateral)",
+     "descanso": "2–3 min",
+     "series": 4,
+     "reps": "8–12 por perna",
+     "notas_series": [
+      "carga de trabalho, RIR 3: semanas 1 e 2 sem barra, segurando num apoio",
+      "carga cheia, RIR 2",
+      "carga cheia, RIR 2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Não vá à falha (carrega a coluna ou o tronco); neste exercício nunca abaixo de RIR 2"
+     ],
+     "explicacao": "Semanas 1 e 2: SEM barra, segurando num apoio fixo (a própria Smith ou um suporte), só com o peso do corpo. A partir da semana 3, só carregue a barra se não houver nenhuma queixa na lombar, começando leve. Pé da frente à frente da barra para o joelho ficar alinhado ao pé, tronco ereto. Desça em 3 s até o joelho de trás quase tocar o chão e suba pelo calcanhar da frente. Se sentir a lombar, volte a fazer sem barra."
+    },
+    {
+     "nome": "Cadeira abdutora (glúteo médio)",
+     "ingles": "Thigh Abductor",
+     "id": "Thigh_Abductor",
+     "musculo": "Glúteo médio e mínimo",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "12–20",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Técnica limpa"
+     ],
+     "explicacao": "Costas coladas, tronco ligeiramente inclinado à frente para trabalhar mais o glúteo. Abra em 1 s, segure 1 s e volte em 3 s. Erro comum: usar impulso e tirar o quadril do banco."
+    },
+    {
+     "nome": "Panturrilha sentado na máquina",
+     "ingles": "Seated Calf Raise",
+     "id": "Seated_Calf_Raise",
+     "musculo": "Panturrilha (sóleo)",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "10–15",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Técnica limpa"
+     ],
+     "explicacao": "Joelhos a 90°, ponta dos pés na plataforma. Desça alongando ao máximo, pause 1 a 2 s e suba. Erro comum: repetição curta e rápida."
+    },
+    {
+     "nome": "Extensão lombar no banco 45° (amplitude controlada)",
+     "ingles": "",
+     "id": "",
+     "musculo": "Eretores, glúteo e posterior (quadril)",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "10–15, 3 s na descida",
+     "notas_series": [
+      "RIR 3-4: sobrariam 3 a 4 repetições; qualidade, não falha",
+      "RIR 3-4: sobrariam 3 a 4 repetições; qualidade, não falha",
+      "RIR 3-4: sobrariam 3 a 4 repetições; qualidade, não falha"
+     ],
+     "explicacao": "Banco a 45°, apoio na altura do osso do quadril. Desça em 3 s com a coluna NEUTRA (dobre no quadril) e suba até alinhar tronco e pernas, parando aí, sem hiperestender; aperte o glúteo no topo. Semanas 1 a 4: só o peso do corpo; depois, anilha leve no peito somente com 15 limpas. Sempre RIR 3 a 4; não é exercício de ir à falha. Se doer na lombar, pare e troque por ponte."
+    },
+    {
+     "nome": "Prancha lateral (Big 3)",
+     "ingles": "Side Bridge",
+     "id": "Side_Bridge",
+     "musculo": "Oblíquos e quadrado lombar (estabilizador)",
+     "descanso": "30–60 s",
+     "series": 2,
+     "reps": "20–30 s por lado",
+     "notas_series": [
+      "pare 2 a 3 s antes de a técnica falhar; sem tremor nem compensação, respiração contínua",
+      "pare 2 a 3 s antes de a técnica falhar; sem tremor nem compensação, respiração contínua"
+     ],
+     "explicacao": "Deitado de lado, cotovelo sob o ombro, joelhos ou pés empilhados. Suba o quadril até alinhar ombro, quadril e joelho, abdômen firme, respirando normal. Progressão: some 5 s por semana até 45 s; só então troque joelhos por pés. Erro comum: quadril caindo ou girando para a frente."
+    }
+   ]
+  },
+  {
+   "nome": "Sexta",
+   "foco": "Superiores B: ombros e braços (tudo sentado e com apoio) + bird dog e curl-up",
+   "data": "Semana 1: 11/12",
+   "abs": [],
+   "exercicios": [
+    {
+     "nome": "Mobilidade: gato-camelo (coluna e quadril)",
+     "ingles": "Cat Stretch",
+     "id": "Cat_Stretch",
+     "musculo": "Coluna e quadril (preparação)",
+     "descanso": "30–60 s",
+     "series": 2,
+     "reps": "8 ciclos lentos",
+     "notas_series": [
+      "movimento lento, sem forçar o fim da amplitude",
+      "movimento lento, sem forçar o fim da amplitude"
+     ],
+     "explicacao": "Em quatro apoios, alterne arredondar e estender a coluna devagar, 3 s para cada lado, SEM forçar o fim da amplitude. Serve para aquecer, não para alongar. Não conta como série de trabalho."
+    },
+    {
+     "nome": "Desenvolvimento com halteres sentado (encosto reto)",
+     "ingles": "Dumbbell Shoulder Press",
+     "id": "Dumbbell_Shoulder_Press",
+     "musculo": "Deltoide anterior e lateral, tríceps",
+     "descanso": "2–3 min",
+     "series": 3,
+     "reps": "6–10",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2: mesma carga ou um pouco mais",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Não vá à falha (carrega a coluna ou o tronco)"
+     ],
+     "explicacao": "Banco com encosto a 80 a 90°, glúteo, lombar e costas colados, halteres na altura das orelhas e antebraços verticais. Empurre sem bater os halteres e desça em 3 s. Abdômen firme, solte o ar ao subir. Se a lombar arquear, baixe o encosto 5° ou troque pela máquina. Erro comum: arquear a lombar para levantar mais carga."
+    },
+    {
+     "nome": "Elevação lateral unilateral na polia",
+     "ingles": "Cable Seated Lateral Raise",
+     "id": "Cable_Seated_Lateral_Raise",
+     "musculo": "Deltoide lateral (tensão constante)",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "10–15 por lado",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "mesma carga: RIR 1-2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Técnica limpa"
+     ],
+     "explicacao": "Sentado, polia baixa, o cabo cruza na frente do corpo e a mão de fora trabalha. Eleve em arco até a altura do ombro e desça em 3 s. Erro comum: subir o ombro e girar o tronco."
+    },
+    {
+     "nome": "Crucifixo inverso na máquina",
+     "ingles": "Reverse Machine Flyes",
+     "id": "Reverse_Machine_Flyes",
+     "musculo": "Deltoide posterior",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "12–20",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "mesma carga: RIR 1-2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Técnica limpa"
+     ],
+     "explicacao": "Peito apoiado, pegada neutra. Abra os braços em arco até a linha dos ombros, cotovelos levemente flexionados, aperte 1 s e volte controlando. Erro comum: fechar as escápulas em vez de abrir os braços."
+    },
+    {
+     "nome": "Rosca inclinada com halteres",
+     "ingles": "Incline Dumbbell Curl",
+     "id": "Incline_Dumbbell_Curl",
+     "musculo": "Bíceps (cabeça longa, alongado)",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "8–12",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Técnica limpa"
+     ],
+     "explicacao": "Banco a 45 a 60° com as costas apoiadas, braços pendurados para trás do tronco. Flexione sem tirar os cotovelos de trás do corpo e desça em 3 s até quase estender. Erro comum: levar os cotovelos à frente."
+    },
+    {
+     "nome": "Tríceps francês sentado com halter",
+     "ingles": "Seated Triceps Press",
+     "id": "Seated_Triceps_Press",
+     "musculo": "Tríceps (cabeça longa, alongado)",
+     "descanso": "60–90 s",
+     "series": 4,
+     "reps": "8–12",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "mesma carga: RIR 1-2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Técnica limpa"
+     ],
+     "explicacao": "Sentado com encosto, halter nas duas mãos acima da cabeça, cotovelos para cima e fechados. Desça atrás da cabeça em 3 s e estenda sem abrir os cotovelos. Abdômen firme. Se a lombar arquear, troque por polia."
+    },
+    {
+     "nome": "Tríceps na polia com corda",
+     "ingles": "Triceps Pushdown - Rope Attachment",
+     "id": "Triceps_Pushdown_-_Rope_Attachment",
+     "musculo": "Tríceps (cabeças lateral e medial)",
+     "descanso": "60–90 s",
+     "series": 3,
+     "reps": "10–15",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Técnica limpa"
+     ],
+     "explicacao": "Cotovelos fixos ao lado do corpo. Estenda abrindo a corda no final, aperte 1 s e volte em 2 a 3 s até 90°. Erro comum: inclinar o tronco e usar impulso."
+    },
+    {
+     "nome": "Bird dog, quatro apoios (Big 3)",
+     "ingles": "",
+     "id": "",
+     "musculo": "Lombar profunda, glúteo e ombro (estabilizador)",
+     "descanso": "30–60 s",
+     "series": 2,
+     "reps": "6–8 por lado, pausa de 5–8 s",
+     "notas_series": [
+      "pare 2 a 3 s antes de a técnica falhar; sem tremor nem compensação, respiração contínua",
+      "pare 2 a 3 s antes de a técnica falhar; sem tremor nem compensação, respiração contínua"
+     ],
+     "explicacao": "Quatro apoios, coluna neutra. Estenda braço e perna opostos até a altura do tronco (sem ir além), segure 5 a 8 s sem a lombar arquear nem o quadril girar e volte. Dica: imagine um copo de água nas costas. Progressão: pausa maior, depois caneleira leve."
+    },
+    {
+     "nome": "Curl-up modificado (Big 3)",
+     "ingles": "",
+     "id": "",
+     "musculo": "Reto abdominal com coluna rígida (estabilizador)",
+     "descanso": "30–60 s",
+     "series": 3,
+     "reps": "8, 6 e 4 com pausa de 7 s",
+     "notas_series": [
+      "pare 2 a 3 s antes de a técnica falhar; sem tremor nem compensação, respiração contínua",
+      "pare 2 a 3 s antes de a técnica falhar; sem tremor nem compensação, respiração contínua",
+      "pare 2 a 3 s antes de a técnica falhar; sem tremor nem compensação, respiração contínua"
+     ],
+     "explicacao": "Deitado, um joelho flexionado e a outra perna esticada, mãos sob a curvatura da lombar (mantém a coluna neutra). Eleve só a cabeça e os ombros uns centímetros, sem flexionar a coluna, segure 7 s respirando e volte. Pirâmide descendente (8, 6, 4 repetições). Erro comum: puxar o queixo ou achatar a lombar no chão."
+    }
+   ]
+  },
+  {
+   "nome": "Sábado",
+   "foco": "Superiores C (até 82 min, com bi-sets): costas, peito, ombro lateral e bíceps (máquinas e apoio) + anti-rotação e carregada",
+   "data": "Semana 1: 12/12",
+   "abs": [],
+   "exercicios": [
+    {
+     "nome": "Mobilidade: gato-camelo (coluna e quadril)",
+     "ingles": "Cat Stretch",
+     "id": "Cat_Stretch",
+     "musculo": "Coluna e quadril (preparação)",
+     "descanso": "30–60 s",
+     "series": 2,
+     "reps": "8 ciclos lentos",
+     "notas_series": [
+      "movimento lento, sem forçar o fim da amplitude",
+      "movimento lento, sem forçar o fim da amplitude"
+     ],
+     "explicacao": "Em quatro apoios, alterne arredondar e estender a coluna devagar, 3 s para cada lado, SEM forçar o fim da amplitude. Serve para aquecer, não para alongar. Não conta como série de trabalho."
+    },
+    {
+     "nome": "Puxada alta pegada supinada",
+     "ingles": "Underhand Cable Pulldowns",
+     "id": "Underhand_Cable_Pulldowns",
+     "musculo": "Dorsal largo (parte inferior) e bíceps",
+     "descanso": "2–3 min",
+     "series": 4,
+     "reps": "8–12",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2",
+      "carga cheia, RIR 2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Máquina com apoio: pode chegar perto da falha"
+     ],
+     "explicacao": "Pegada supinada na largura dos ombros, tronco levemente inclinado e coxas presas. Puxe a barra até a parte alta do peito levando os cotovelos para baixo e desça em 3 s com alongamento completo. Erro comum: balançar e puxar só com o bíceps."
+    },
+    {
+     "nome": "Remada na máquina com apoio no peito",
+     "ingles": "Leverage Iso Row",
+     "id": "Leverage_Iso_Row",
+     "musculo": "Costas médias (dorsal, romboides, trapézio)",
+     "descanso": "2–3 min",
+     "series": 3,
+     "reps": "8–12",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Máquina com apoio: pode chegar perto da falha"
+     ],
+     "explicacao": "Peito firme no apoio, pegada neutra. Puxe levando os cotovelos para trás, junte as escápulas 1 s e desça em 3 s. Substitui a remada curvada: o apoio tira a lombar. Erro comum: tirar o peito do apoio."
+    },
+    {
+     "nome": "Supino inclinado na Smith (20 a 30°)",
+     "ingles": "Smith Machine Incline Bench Press",
+     "id": "Smith_Machine_Incline_Bench_Press",
+     "musculo": "Peitoral superior",
+     "descanso": "2–3 min",
+     "series": 3,
+     "reps": "8–12",
+     "notas_series": [
+      "carga de trabalho, RIR 3: técnica perfeita",
+      "carga cheia, RIR 2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Máquina com apoio: pode chegar perto da falha"
+     ],
+     "explicacao": "Banco a 20 a 30°, lombar e glúteo apoiados, barra descendo na parte alta do peito. Escápulas firmes, desça em 3 s e empurre soltando o ar. A trava da Smith permite chegar perto da falha com segurança. Erro comum: banco alto demais e quadril saindo do banco."
+    },
+    {
+     "nome": "Peck deck (crucifixo na máquina)",
+     "ingles": "Butterfly",
+     "id": "Butterfly",
+     "musculo": "Peitoral (alongado)",
+     "descanso": "sem descanso até o Pallof; 60–90 s ao fim do par",
+     "series": 3,
+     "reps": "12–15",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Técnica limpa"
+     ],
+     "explicacao": "BI-SET com o Pallof press: faça uma série de peck deck, vá direto ao Pallof e descanse ao fim do par; repita nas 2 primeiras séries, a 3ª do peck deck é solo. Cotovelos na altura do peito, escápulas no banco. Junte os braços apertando 1 s e volte em 3 s sem deixar o ombro ir para a frente. Erro comum: carga alta forçando o ombro.",
+     "biset": true
+    },
+    {
+     "nome": "Pallof press na polia (anti-rotação)",
+     "ingles": "Pallof Press",
+     "id": "Pallof_Press",
+     "musculo": "Core, oblíquos (anti-rotação)",
+     "descanso": "60–90 s ao fim do par",
+     "series": 2,
+     "reps": "10–12 por lado, pausa de 2 s",
+     "notas_series": [
+      "RIR 3-4: sobrariam 3 a 4 repetições; qualidade, não falha",
+      "RIR 3-4: sobrariam 3 a 4 repetições; qualidade, não falha"
+     ],
+     "explicacao": "BI-SET com o peck deck (2 rodadas). Polia na altura do peito, de lado para o cabo, pés na largura do quadril. Empurre as mãos à frente, segure 2 s resistindo à rotação e volte. Respire normal. Progressão: some uma placa quando fizer 12 limpas nas duas séries. Erro comum: girar o tronco ou arquear a lombar.",
+     "biset": true
+    },
+    {
+     "nome": "Elevação lateral sentado com halteres",
+     "ingles": "Seated Side Lateral Raise",
+     "id": "Seated_Side_Lateral_Raise",
+     "musculo": "Deltoide lateral",
+     "descanso": "sem descanso até o martelo; 60–90 s ao fim do par",
+     "series": 3,
+     "reps": "12–20",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Técnica limpa"
+     ],
+     "explicacao": "BI-SET com a rosca martelo: uma série de elevação lateral, direto para o martelo, descanso ao fim do par; 3 rodadas. Sentado, tronco firme, cotovelos levemente flexionados. Eleve até a altura dos ombros e desça em 3 s. Erro comum: ombros encolhidos.",
+     "biset": true
+    },
+    {
+     "nome": "Rosca martelo na polia com corda",
+     "ingles": "Cable Hammer Curls - Rope Attachment",
+     "id": "Cable_Hammer_Curls_-_Rope_Attachment",
+     "musculo": "Braquial e braquiorradial",
+     "descanso": "60–90 s ao fim do par",
+     "series": 3,
+     "reps": "10–15",
+     "notas_series": [
+      "primeira série: sente o músculo, RIR 2-3",
+      "mesma carga: RIR 1-2",
+      "última série: valor do pico (semana 5); nas demais semanas siga a tabela de RIR por semana. Técnica limpa"
+     ],
+     "explicacao": "BI-SET com a elevação lateral (3 rodadas). Polia baixa, pegada neutra, cotovelos colados nas costelas. Suba até o peito e desça em 3 s mantendo a tensão. Erro comum: balançar o tronco.",
+     "biset": true
+    },
+    {
+     "nome": "Caminhada do fazendeiro (carregada leve)",
+     "ingles": "",
+     "id": "",
+     "musculo": "Core, trapézio e antebraço (anti-flexão lateral)",
+     "descanso": "30–60 s",
+     "series": 2,
+     "reps": "20–30 m (ou 30 s)",
+     "notas_series": [
+      "RIR 3-4: pare quando a postura piorar; qualidade, não falha",
+      "RIR 3-4: pare quando a postura piorar; qualidade, não falha"
+     ],
+     "explicacao": "Halteres moderados, ombros para baixo, tronco alto, passos curtos e firmes, abdômen travado sem prender a respiração. Comece com cerca de 20% do peso corporal no total (10% em cada mão) e suba só 2 kg quando fizer as 2 séries com postura perfeita. Sem cinto. Erro comum: inclinar o tronco ou ir pesado demais."
+    },
+    {
+     "nome": "Prancha lateral (Big 3)",
+     "ingles": "Side Bridge",
+     "id": "Side_Bridge",
+     "musculo": "Oblíquos e quadrado lombar (estabilizador)",
+     "descanso": "30–60 s",
+     "series": 2,
+     "reps": "20–30 s por lado",
+     "notas_series": [
+      "pare 2 a 3 s antes de a técnica falhar; sem tremor nem compensação, respiração contínua",
+      "pare 2 a 3 s antes de a técnica falhar; sem tremor nem compensação, respiração contínua"
+     ],
+     "explicacao": "Deitado de lado, cotovelo sob o ombro, joelhos ou pés empilhados. Suba o quadril até alinhar ombro, quadril e joelho, abdômen firme, respirando normal. Progressão: some 5 s por semana até 45 s; só então troque joelhos por pés. Erro comum: quadril caindo ou girando para a frente."
+    }
+   ]
+  }
+ ],
+ "periodizacao": {
+  "titulo": "Periodização: 12 semanas (2 blocos de 6)",
+  "colunas": [
+   "Sem",
+   "Datas",
+   "Foco",
+   "RIR série final",
+   "O que fazer"
+  ],
+  "linhas": [
+   [
+    "1",
+    "07/12 a 12/12",
+    "Adaptação e calibragem",
+    "3 (compostos 4)",
+    "Achar as cargas de trabalho. Datas: Seg 07, Ter 08, Qui 10, Sex 11, Sáb 12 (Qua 09 folga). Aprender o bloco lombar com 2 séries de qualidade."
+   ],
+   [
+    "2",
+    "14/12 a 19/12",
+    "Acúmulo",
+    "2 a 3",
+    "Dupla progressão: bateu o teto da faixa com RIR 1 ou mais? Sobe a carga."
+   ],
+   [
+    "3",
+    "21/12 a 26/12",
+    "Acúmulo (Natal)",
+    "2",
+    "Sex 25/12 (feriado): NÃO antecipe; Sáb 26/12 vira Superiores B (a Superiores C da semana é perdida). Costas e peito caem para 1x (só Ter 22/12), aceitável. Domingo NÃO repõe a Sup C (24 h depois da Sup B e 4 dias seguidos); só repõe treino perdido de surpresa, com 48 h de folga."
+   ],
+   [
+    "4",
+    "28/12 a 02/01",
+    "Acúmulo (Ano Novo)",
+    "1 a 2",
+    "Sex 01/01 (feriado): NÃO antecipe; Sáb 02/01 vira Superiores B (Superiores C perdida). Costas e peito 1x (só Ter 29/12), aceitável. Qui 31/12 pernas normal."
+   ],
+   [
+    "5",
+    "04/01 a 09/01",
+    "Pico do bloco 1",
+    "0 a 1 (compostos 1 a 2)",
+    "Semana mais dura: máquinas e polias RIR 0 a 1; compostos RIR 1 a 2, nunca à falha; extensão 45° sempre RIR 3 a 4."
+   ],
+   [
+    "6",
+    "11/01 a 16/01",
+    "DELOAD + medidas",
+    "3 a 4",
+    "Metade das séries, 85 a 90% das cargas, bloco lombar com 1 série. Peso, medidas e fotos."
+   ],
+   [
+    "7",
+    "18/01 a 23/01",
+    "Bloco 2: retomada",
+    "2",
+    "Entram os exercícios trocados (começam 10 a 20% mais leves). Mantidos voltam às cargas da sem. 5."
+   ],
+   [
+    "8",
+    "25/01 a 30/01",
+    "Acúmulo",
+    "2",
+    "Dupla progressão normal."
+   ],
+   [
+    "9",
+    "01/02 a 06/02",
+    "Acúmulo",
+    "1 a 2",
+    "Mesma regra. Travou 2 semanas? Revise sono e calorias. Sáb 06/02 Sup C normal."
+   ],
+   [
+    "10",
+    "08/02 a 13/02",
+    "Acúmulo forte (Carnaval)",
+    "1",
+    "Seg 08/02 e Ter 09/02 (Carnaval): se a academia fechar nos dois dias, Qua 10/02 Inferiores A, Qui 11/02 Superiores A, Sex 12/02 Inferiores B, Sáb 13/02 descanso e Dom 14/02 Superiores B (Sup C perdida; costas e peito 1x). Detalhes e variações nas regras."
+   ],
+   [
+    "11",
+    "15/02 a 20/02",
+    "Pico do bloco 2",
+    "0 a 1 (compostos 1 a 2)",
+    "Semana mais dura do bloco 2."
+   ],
+   [
+    "12",
+    "22/02 a 27/02",
+    "DELOAD + reavaliação",
+    "3 a 4",
+    "Metade das séries, 85 a 90% das cargas, bloco lombar com 1 série. Medidas, fotos e dobras. Fecha dom 28/02."
+   ]
+  ],
+  "notas": [
+   [
+    "Troca de exercícios no bloco 2 (semana 7; máximo 2 por dia, mesmo padrão, mesma faixa de reps, todos com apoio ou máquina)",
+    [
+     "Segunda: hack squat vira hack de base estreita (Narrow Stance Hack Squats), 4 séries, com joelho nunca além de 90° (1 troca; a extensora de 5 séries fica como marcador de progresso).",
+     "Terça: supino inclinado com halteres vira supino inclinado na máquina (Leverage Incline Chest Press); remada T apoiada vira remada inclinada com halteres apoiado no banco (Dumbbell Incline Row).",
+     "Quinta: o agachamento dividido na Smith fica (ou, se preferir variar, troque por leg press unilateral leve, com amplitude curta, pelve sem rolar e joelho até 90°); a extensão 45° fica, só com peso do corpo ou anilha leve (nunca trocar por reverse hyper, mais arriscado com lombar sensível).",
+     "Sexta: desenvolvimento com halteres vira desenvolvimento na máquina com apoio (Leverage Shoulder Press); tríceps francês vira extensão acima da cabeça na polia (Cable Rope Overhead Triceps Extension), sentado com apoio ou com afastamento de pernas, sem arquear a lombar.",
+     "Sábado (2 trocas): puxada supinada vira puxada na V-bar pegada neutra (V-Bar Pulldown); supino inclinado na Smith vira supino inclinado na polia (Incline Cable Chest Press); a rosca martelo na polia fica.",
+     "Mantidos nos dois blocos (marcadores de progresso): barra fixa, elevações laterais, face pull, extensora, flexoras, panturrilhas, hip thrust, abdutora, rosca martelo na polia e todo o bloco lombar, inclusive a extensão 45° (peso do corpo ou anilha leve; sem reverse hyper)."
+    ]
+   ],
+   [
+    "Festas e feriados",
+    [
+     "No máximo 1 treino perdido por semana; a quarta só repõe a Superiores A (terça) ou a Inferiores B (quinta); treino de segunda, sexta ou sábado vai para o domingo, só com 48 h de folga do mesmo grupo e sem criar 4 dias seguidos; nunca dobre treino e nunca corte o sono.",
+     "Perdeu 2 ou mais treinos na semana? Repita as cargas da semana anterior em vez de subir.",
+     "Mantenha passos e proteína nos dias de festa e coma perto do alvo."
+    ]
+   ],
+   [
+    "Decisão ao fim da semana 12",
+    [
+     "Cargas subiram, aderência acima de 80%, medidas melhorando e sem queixa lombar? Renove o plano trocando 1 a 2 secundários por dia.",
+     "Peso parado por 2 semanas com treino em dia? Some 150 a 200 kcal. Ganhando mais de 0,5 kg/semana ou cintura subindo rápido? Corte 150 a 200 kcal.",
+     "Dor lombar recorrente apesar do plano? Avaliação com fisioterapeuta ou médico antes de qualquer novo bloco."
+    ]
+   ]
+  ]
+ },
+ "cor": "azul"
+}

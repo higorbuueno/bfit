@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="BFIT">
+  <title>BFIT</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app"><p class="carregando">Carregando…</p></div>
+
+  <div id="descanso" class="descanso" role="timer" aria-live="polite">
+    <div class="barra"><i></i></div>
+    <div class="descanso-in">
+      <button class="btn-d" data-d="-15" aria-label="Menos 15 segundos">−15</button>
+      <div class="descanso-t"><b data-t>0:00</b><small data-r>Descansando</small></div>
+      <button class="btn-d" data-d="15" aria-label="Mais 15 segundos">+15</button>
+      <button class="btn-d pular" data-d="pular">Pular</button>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
