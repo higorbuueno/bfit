@@ -182,8 +182,17 @@ details.per p { margin-top: 10px; }
 }
 .serie .num { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: var(--card); color: var(--tx2); }
 .serie .alvo { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.serie .alvo { min-width: 0; text-align: center; }
 .serie .alvo b { font-size: 15px; white-space: nowrap; }
-.serie .alvo small { font-size: 11px; }
+.serie .alvo b.longo { font-size: 12px; }
+.serie .alvo small { font-size: 10px; line-height: 1.15; white-space: nowrap; }
+.ex .meta-serie { margin: 6px 0 2px; font-size: 13px; color: var(--tx2); }
+/* exercício por tempo: botão do cronômetro no lugar do RIR */
+.serie .cron-serie { height: 50px; border-radius: 12px; border: 0; background: var(--card); color: var(--ac); display: grid; place-items: center; cursor: pointer; }
+.serie .cron-serie .ic { width: 24px; height: 24px; fill: currentColor; }
+.serie.cronometrando { border-color: var(--ac); }
+.serie.cronometrando .cron-serie { background: var(--ac); color: #fff; }
+.serie.cronometrando input[data-k="reps"] { color: var(--ac); }
 .serie .campo { position: relative; margin: 0; }
 .serie .campo input { margin: 0; min-height: 50px; padding: 14px 4px 2px; text-align: center; font-size: 18px; font-weight: 700; background: var(--card); font-variant-numeric: tabular-nums; }
 .serie .campo input::placeholder { color: var(--tx2); opacity: .55; font-weight: 600; }

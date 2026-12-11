@@ -46,19 +46,66 @@ export function descansoSeg(txt) {
 }
 
 function series(ex) {
-  if (!ex.series) return PADRAO_12_10_8.map((s) => ({ ...s }));
+  if (!ex.series) return PADRAO_12_10_8.map((s, i) => ({ ...s, meta: meta(s.alvo, ex.unidade, i) }));
   const n = parseInt(ex.series, 10);
   const reps = Array.isArray(ex.reps) ? ex.reps : Array(n).fill(ex.reps || "");
   const notas = ex.notas_series || [];
-  return Array.from({ length: n }, (_, i) => ({ alvo: String(reps[i] ?? reps[reps.length - 1] ?? ""), nota: notas[i] || "" }));
+  return Array.from({ length: n }, (_, i) => {
+    const alvo = String(reps[i] ?? reps[reps.length - 1] ?? "");
+    return { alvo, nota: notas[i] || "", meta: meta(alvo, ex.unidade, i) };
+  });
 }
 
 // Fotos: o .app.json guarda só "Pasta/0.jpg" (texto mais curto para caber numa mensagem do WhatsApp).
 const FOTOS = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
 const foto = (src) => (/^(https?:|data:|\/)/.test(src) ? src : FOTOS + src);
 
-function exercicio(ex, extra = {}) {
+// ---- meta da série ("8–12 por perna", "20–30 s por lado", "40 s a 1 min"): número em destaque,
+// complemento curto embaixo e o texto inteiro numa linha à parte quando não cabe.
+// tempo = exercício por tempo (segundos no lugar de reps, sem RIR); seg = metas em segundos (para o cronômetro).
+const CURTOS = { "por perna": "/perna", "por lado": "/lado", "por braço": "/braço", "cada lado": "/lado", "cada perna": "/perna" };
+export function meta(alvo, unidade, j = 0) {
+  const txt = String(alvo ?? "").trim();
+  const lista = txt.match(/^(\d+(?:\s*,\s*\d+)*\s+e\s+\d+)\b/);  // "8, 6 e 4": uma meta por série
+  if (lista) {
+    const nums = lista[1].split(/\s*,\s*|\s+e\s+/);
+    return { num: nums[Math.min(j, nums.length - 1)], rot: "reps", nota: txt, tempo: false, seg: [] };
+  }
+  const m = txt.match(/^(\d+(?:[.,]\d+)?(?:\s*(?:[–-]|a)\s*\d+(?:[.,]\d+)?)?(?:\s*\+\s*\d+)*)\s*(.*)$/);
+  if (!m) return { num: txt ? "•" : "–", rot: txt ? "meta" : "reps", nota: txt, tempo: unidade === "s", seg: [] };
+  let num = m[1].replace(/\s*-\s*/g, "–").replace(/\s+a\s+/g, "–"), resto = m[2];
+  const un = num.includes("+") ? null : resto.match(/^(s|seg|segundos?|min|minutos?)\b\.?\s*/i);  // "12+3s" = reps + pausa
+  const tempo = unidade === "s" || !!un;
+  if (un) resto = resto.slice(un[0].length);
+  const mult = un && /^min/i.test(un[1]) ? 60 : 1;
+  const seg = tempo ? num.split(/[–+]/).map((n) => Math.round(parseFloat(n.replace(",", ".")) * mult)).filter((n) => n > 0) : [];
+  const curto = CURTOS[semAcento(resto).replace(/[.,;]$/, "")] || (resto.length <= 7 && /^[\p{L} ]*$/u.test(resto) ? resto : "");
+  const base = tempo ? (mult === 60 ? "min" : "seg") : "reps";
   return {
+    num, tempo, seg,
+    rot: curto ? (curto.startsWith("/") ? (tempo ? "s" : "") + curto : curto) : base,  // "8–12" + "/perna"
+    nota: resto && !curto ? txt : "",   // complemento comprido: vai inteiro numa linha embaixo
+  };
+}
+
+// ---- ritmo da repetição (modo guia): "sobe 3, segura 1, desce 1" -> fases com nome, segundos e direção
+export function cadencia(txt) {
+  if (!txt) return null;
+  const fases = [...String(txt).matchAll(/([\p{L}]+)\s*(\d+(?:[.,]\d+)?)\s*s?/gu)].map(([, nome, s]) => {
+    const n = semAcento(nome);
+    const dir = /^(sob|sub|empurr|pux|levant|contra|estend|flexion)/.test(n) ? 1
+      : /^(desc|volt|abaix|baix|solt|along)/.test(n) ? -1 : 0;
+    return { nome: nome[0].toUpperCase() + nome.slice(1).toLowerCase(), seg: parseFloat(s.replace(",", ".")), dir };
+  }).filter((f) => f.seg > 0);
+  return fases.length ? fases : null;
+}
+
+function exercicio(ex, extra = {}) {
+  const ss = series(ex);
+  return {
+    ex_id: ex.ex_id || null,
+    unidade: ex.unidade === "s" ? "s" : null,
+    cadencia: ex.cadencia || "",
     nome: ex.nome,
     musculo: ex.musculo || "",
     descanso: ex.descanso || "",
@@ -66,7 +113,8 @@ function exercicio(ex, extra = {}) {
     explicacao: ex.explicacao || "",
     imagens: (ex.imagens || []).map(foto),
     biset: !!ex.biset,
-    series: series(ex),
+    series: ss,
+    tempo: ex.unidade === "s" || ss.every((x) => x.meta.tempo),  // por tempo: segundos no lugar de reps, sem RIR
     ...extra,
   };
 }

@@ -37,6 +37,8 @@ const ICON = {
   dir: '<path d="M9 18l6-6-6-6"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  play: '<path d="M8 5.5v13l11-6.5z"/>',
+  stop: '<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>',
   colar: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
 };
 const ic = (n, cls = "") => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
@@ -601,7 +603,7 @@ function novaSessao(pl, dia, sem) {
   return {
     plano_id: pl.id, plano_titulo: pl.titulo, ...extra, dia_semana: dia.dia_semana, dia_nome: dia.nome, foco: rotuloDia(dia),
     data: P.dataISO(P.hoje()), inicio: null, fim: null, status: "andamento", nota: "", pagina: 0,
-    exercicios: dia.itens.map((ex) => ({ nome: ex.nome, series: ex.series.map((s) => ({ alvo: s.alvo, kg: null, reps: null, rir: null, feito: false })) })),
+    exercicios: dia.itens.map((ex) => ({ nome: ex.nome, ...(ex.ex_id ? { ex_id: ex.ex_id } : {}), ...(ex.tempo ? { unidade: "s" } : {}), series: ex.series.map((s) => ({ alvo: s.alvo, kg: null, reps: null, rir: null, feito: false })) })),
   };
 }
 
@@ -661,20 +663,27 @@ function desenharTreino(sem, ds, dia, pags) {
     const ex = dia.itens[i], reg = d.exercicios[i];
     const u = P.ultimaVez(todas, ex.nome, sessaoAtual.id);
     const rotGrupo = ex.circuito ? `Circuito · ${ex.circuitoPos}` : grupo.length > 1 ? `Bi-set · ${gi + 1}/2` : "";
+    // meta comprida igual em todas as séries ("6–8 por lado, pausa de 5–8 s"): uma linha só, acima das séries
+    const notasMeta = [...new Set(ex.series.map((s) => s.meta.nota))];
+    const metaUnica = notasMeta.length === 1 && notasMeta[0] ? notasMeta[0] : "";
     const linhas = ex.series.map((s, j) => {
-      const r = reg.series[j];
+      const r = reg.series[j], m = s.meta;
       // sugestão: mesma série da última vez; sem histórico, a carga da série anterior de hoje
       const ant = j > 0 ? reg.series[j - 1] : null;
       const sugKg = u ? (u.series[j] || u.series[u.series.length - 1] || {}).kg : ant && ant.kg != null ? ant.kg : null;
       const sugReps = u ? (u.series[j] || {}).reps : null;
-      return `<div class="serie ${r.feito ? "feita" : ""}" data-i="${i}" data-j="${j}">
+      const sugMeta = ex.tempo ? m.seg[m.seg.length - 1] : /^\d+$/.test(m.num) ? m.num : null;
+      const notaSerie = [!metaUnica && m.nota ? "Meta: " + m.nota : "", s.nota].filter(Boolean).join(" · ");
+      return `<div class="serie ${r.feito ? "feita" : ""} ${ex.tempo ? "tempo" : ""}" data-i="${i}" data-j="${j}">
         <span class="num">${j + 1}</span>
-        <div class="alvo"><b>${esc(s.alvo)}</b><small>reps</small></div>
+        <div class="alvo"><b class="${m.num.length > 5 ? "longo" : ""}">${esc(m.num)}</b><small>${esc(m.rot)}</small></div>
         <label class="campo"><input inputmode="decimal" enterkeyhint="next" data-k="kg" value="${r.kg ?? ""}" placeholder="${sugKg != null ? fmtKg(sugKg) : "–"}" aria-label="Carga em kg, série ${j + 1}"><small>kg</small></label>
-        <label class="campo"><input inputmode="numeric" enterkeyhint="next" data-k="reps" value="${r.reps ?? ""}" placeholder="${sugReps ?? (/^\d+$/.test(s.alvo) ? s.alvo : "–")}" aria-label="Repetições, série ${j + 1}"><small>reps</small></label>
-        <label class="campo rir"><input inputmode="numeric" enterkeyhint="done" data-k="rir" value="${r.rir ?? ""}" placeholder="–" aria-label="RIR, série ${j + 1}"><small>RIR</small></label>
+        <label class="campo"><input inputmode="numeric" enterkeyhint="next" data-k="reps" value="${r.reps ?? ""}" placeholder="${sugReps ?? sugMeta ?? "–"}" aria-label="${ex.tempo ? "Segundos" : "Repetições"}, série ${j + 1}"><small>${ex.tempo ? "seg" : "reps"}</small></label>
+        ${ex.tempo  // por tempo: sem RIR; no lugar dele, o cronômetro da série
+          ? `<button class="cron-serie" data-cronserie aria-label="Cronômetro da série ${j + 1}">${ic("play")}</button>`
+          : `<label class="campo rir"><input inputmode="numeric" enterkeyhint="done" data-k="rir" value="${r.rir ?? ""}" placeholder="–" aria-label="RIR, série ${j + 1}"><small>RIR</small></label>`}
         <button class="ok" data-ok aria-label="Marcar série ${j + 1} como feita">${ic("check")}</button>
-        ${s.nota ? `<p class="nota">${esc(s.nota)}</p>` : ""}
+        ${notaSerie ? `<p class="nota">${esc(notaSerie)}</p>` : ""}
       </div>`;
     }).join("");
     return `<article class="ex">
@@ -683,6 +692,7 @@ function desenharTreino(sem, ds, dia, pags) {
       <h2>${esc(ex.nome)}</h2>
       <p class="meta">${[ex.musculo, ex.descansoSeg ? `⏱ ${ex.descanso}` : ex.circuito ? "⏱ sem descanso, vá para o próximo" : ""].filter(Boolean).map(esc).join(" · ")}</p>
       ${ex.explicacao ? `<details class="como"><summary>Como fazer</summary><p>${esc(ex.explicacao)}</p></details>` : ""}
+      ${metaUnica ? `<p class="meta-serie">Meta: ${esc(metaUnica)}</p>` : ""}
       ${u ? `<p class="ultima">Última vez (${u.sessao ? P.fmtData(P.deISO(u.data)) : "sem. " + u.semana}): ${u.series.map((s) => `${fmtKg(s.kg)}${s.reps != null ? "×" + s.reps : ""}`).join(" · ")}</p>` : ""}
       <div class="series">${linhas}</div>
     </article>`;
@@ -769,11 +779,53 @@ function desenharTreino(sem, ds, dia, pags) {
     } else toast("Última série! Toque em Finalizar treino 💪", 3000);
   }));
 
+  // exercício por tempo: ▶ conta os segundos (apita em cada meta); ■ para, preenche os segundos e marca a série
+  $app.querySelectorAll("[data-cronserie]").forEach((b) => b.addEventListener("click", () => {
+    const row = b.closest(".serie"), i = +row.dataset.i, j = +row.dataset.j;
+    if (CS.row === row) return pararCronSerie(true);
+    pararCronSerie(false);
+    desbloquearSom();
+    pararDescanso();
+    Object.assign(CS, { row, inicio: Date.now(), metas: dia.itens[i].series[j].meta.seg, avisos: 0 });
+    b.innerHTML = ic("stop");
+    row.classList.add("cronometrando");
+    tickCronSerie();
+  }));
+
   function atualizarProgresso() {
     const f = d.exercicios.reduce((n, e) => n + e.series.filter((s) => s.feito).length, 0);
     const bar = $app.querySelector(".progresso i");
     if (bar) bar.style.width = (f / totalSeries) * 100 + "%";
   }
+}
+
+// ---- cronômetro da série (exercício por tempo)
+const CS = { row: null, inicio: 0, metas: [], avisos: 0 };
+const segCronSerie = () => Math.floor((Date.now() - CS.inicio) / 1000);
+function tickCronSerie() {
+  if (!CS.row) return;
+  if (!CS.row.isConnected) { CS.row = null; return; } // saiu da tela: para sem salvar
+  const s = segCronSerie();
+  const inp = CS.row.querySelector('input[data-k="reps"]');
+  if (inp && document.activeElement !== inp) inp.value = s;
+  if (CS.avisos < CS.metas.length && s >= CS.metas[CS.avisos]) {
+    CS.avisos++;
+    vibrar(CS.avisos === CS.metas.length ? [250, 120, 250] : 200);
+    bipe();
+  }
+}
+function pararCronSerie(salvar) {
+  const row = CS.row;
+  if (!row) return;
+  CS.row = null;
+  row.classList.remove("cronometrando");
+  const b = row.querySelector("[data-cronserie]");
+  if (b) b.innerHTML = ic("play");
+  if (!salvar || !row.isConnected) return;
+  const inp = row.querySelector('input[data-k="reps"]');
+  inp.value = Math.max(1, Math.floor((Date.now() - CS.inicio) / 1000));
+  inp.dispatchEvent(new Event("input"));
+  if (!row.classList.contains("feita")) row.querySelector("[data-ok]").click();
 }
 
 function tickCron() {
@@ -793,7 +845,9 @@ function telaFim(sem, ds) {
   const d = structuredClone(rec.dados);
   const series = d.exercicios.flatMap((e) => e.series);
   const feitas = series.filter((s) => s.feito);
-  const volume = feitas.reduce((t, s) => t + (s.kg || 0) * (s.reps || 0), 0);
+  // exercício por tempo não entra no volume (ali "reps" são segundos)
+  const volume = d.exercicios.filter((e) => e.unidade !== "s").flatMap((e) => e.series).filter((s) => s.feito)
+    .reduce((t, s) => t + (s.kg || 0) * (s.reps || 0), 0);
   const min = duracaoMin(d);
   pagina({
     titulo: "Fim do treino",
@@ -894,7 +948,7 @@ $desc.addEventListener("click", (e) => {
   sessionStorage.setItem("tr.descanso", JSON.stringify(T));
   tickDescanso();
 });
-setInterval(() => { tickDescanso(); tickCron(); }, 250);
+setInterval(() => { tickDescanso(); tickCron(); tickCronSerie(); }, 250);
 
 // ---------------------------------------------------------------- histórico e progresso
 function grafico(pontos, { sufixo = "" } = {}) {
