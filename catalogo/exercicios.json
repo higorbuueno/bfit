@@ -365,7 +365,10 @@
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/One-Legged_Cable_Kickback/0.jpg",
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/One-Legged_Cable_Kickback/1.jpg"
   ],
-  "imagens_f": [],
+  "imagens_f": [
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/coice-polia/f-0.jpg",
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/coice-polia/f-1.jpg"
+  ],
   "musculo": "Glúteo máximo",
   "explicacao": "Tornozeleira no cabo baixo, mãos apoiadas e tronco levemente inclinado. Estenda o quadril levando a perna para trás e aperte o glúteo por 1 s; volte devagar. Erro comum: arquear a lombar para subir mais a perna.",
   "grupo": "Glúteo",
