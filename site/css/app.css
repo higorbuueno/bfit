@@ -219,6 +219,7 @@ details.per p { margin-top: 10px; }
 .descanso-t small { color: inherit; opacity: .75; font-size: 12px; }
 .btn-d { min-width: 56px; height: 48px; border-radius: 14px; border: 0; background: rgb(127 127 127 / .22); color: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
 .btn-d.pular { background: var(--ac); color: #fff; }
+.descanso.acabou .btn-d.pular { background: #fff; color: var(--ok); min-width: 72px; font-size: 18px; }
 
 /* ---------- fim, histórico, medidas, ajustes ---------- */
 .resumo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 8px 0 16px; }

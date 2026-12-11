@@ -845,10 +845,12 @@ function bipe() {
 }
 const T = JSON.parse(sessionStorage.getItem("tr.descanso") || "null") || { fim: 0, total: 0 };
 const $desc = document.getElementById("descanso");
+const $pular = $desc.querySelector(".pular");
 function iniciarDescanso(seg) {
   T.fim = Date.now() + seg * 1000; T.total = seg; T.avisado = false;
   sessionStorage.setItem("tr.descanso", JSON.stringify(T));
   $desc.classList.remove("acabou");
+  $pular.textContent = "Pular";
   $desc.classList.add("on");
   document.body.classList.add("com-descanso");
   tickDescanso();
@@ -858,15 +860,20 @@ function tickDescanso() {
   if (!T.fim) return;
   const rest = Math.ceil((T.fim - Date.now()) / 1000);
   if (rest <= 0) {
-    if (!T.avisado) {
-      T.avisado = true;
-      $desc.classList.add("acabou");
+    // "Bora!" fica na tela até tocar em OK (ou marcar a próxima série)
+    if (!$desc.classList.contains("acabou")) {
+      $desc.classList.add("on", "acabou");
+      document.body.classList.add("com-descanso");
       $desc.querySelector("[data-t]").textContent = "Bora!";
       $desc.querySelector("[data-r]").textContent = "Descanso acabou: próxima série";
       $desc.querySelector(".barra i").style.width = "100%";
-      vibrar([250, 120, 250]);
-      bipe();
-      setTimeout(() => { if (T.avisado) pararDescanso(); }, 4000);
+      $pular.textContent = "OK";
+      if (!T.avisado) {  // só avisa uma vez (recarregar a página não apita de novo)
+        T.avisado = true;
+        sessionStorage.setItem("tr.descanso", JSON.stringify(T));
+        vibrar([250, 120, 250]);
+        bipe();
+      }
     }
     return;
   }
@@ -883,6 +890,7 @@ $desc.addEventListener("click", (e) => {
   if (v === "pular") return pararDescanso();
   T.fim = Math.max(Date.now() + 5000, T.fim + +v * 1000); T.total = Math.max(T.total, Math.ceil((T.fim - Date.now()) / 1000)); T.avisado = false;
   $desc.classList.remove("acabou");
+  $pular.textContent = "Pular";
   sessionStorage.setItem("tr.descanso", JSON.stringify(T));
   tickDescanso();
 });
