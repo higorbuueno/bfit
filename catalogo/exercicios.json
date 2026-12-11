@@ -965,7 +965,10 @@
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Dumbbell_Lunges/0.jpg",
    "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/base/Dumbbell_Lunges/1.jpg"
   ],
-  "imagens_f": [],
+  "imagens_f": [
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/passada-halteres/f-0.jpg?v=30761",
+   "https://djrvxonskcxpfddlhiqt.supabase.co/storage/v1/object/public/exercicios/passada-halteres/f-1.jpg?v=31406"
+  ],
   "musculo": "Quadríceps e glúteo",
   "explicacao": "Tronco ereto e passo longo. Desça até o joelho de trás quase tocar o chão, com o joelho da frente alinhado ao pé, e empurre pelo calcanhar da frente. Erro comum: passo curto, que sobrecarrega o joelho, ou tronco muito inclinado à frente.",
   "grupo": "Quadríceps",
