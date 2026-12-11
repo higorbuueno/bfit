@@ -686,11 +686,18 @@ function desenharTreino(sem, ds, dia, pags) {
         ${notaSerie ? `<p class="nota">${esc(notaSerie)}</p>` : ""}
       </div>`;
     }).join("");
+    const guia = guiaDisponivel() && !ex.tempo && !ex.circuito ? cadenciaDe(ex) : null;
+    const guiaOn = guia && prefs().guia;
     return `<article class="ex">
       ${rotGrupo ? `<span class="chip grupo">${rotGrupo}</span>` : ""}
       ${ex.imagens.length ? `<div class="fotos" data-fotos>${ex.imagens.map((src) => `<img src="${esc(src)}" alt="${esc(ex.nome)}" loading="lazy" onerror="this.remove()">`).join("")}</div>` : ""}
       <h2>${esc(ex.nome)}</h2>
-      <p class="meta">${[ex.musculo, ex.descansoSeg ? `⏱ ${ex.descanso}` : ex.circuito ? "⏱ sem descanso, vá para o próximo" : ""].filter(Boolean).map(esc).join(" · ")}</p>
+      <p class="meta">${[ex.musculo, ex.descansoSeg ? `⏱ ${ex.descanso}` : ex.circuito ? "⏱ sem descanso, vá para o próximo" : ""].filter(Boolean).map(esc).join(" · ")}
+        ${guia ? `<button class="chip-guia ${guiaOn ? "on" : ""}" data-guia-toggle aria-pressed="${!!guiaOn}" title="Modo guia: ritmo ${esc(guia.map((f) => `${f.nome.toLowerCase()} ${f.seg}s`).join(", "))}">Guia ${guia.map((f) => f.seg).join("-")}</button>` : ""}</p>
+      ${guiaOn ? `<div class="guia" data-guia="${i}">
+        <div class="guia-circ"><i></i><div class="guia-txt"><span class="guia-seta"></span><b>${esc(guia[0].nome)}</b><small>${guia.map((f) => f.seg).join(" · ")} s</small></div></div>
+        <button class="btn primario" data-guia-play>${ic("play")} Iniciar</button>
+      </div>` : ""}
       ${ex.explicacao ? `<details class="como"><summary>Como fazer</summary><p>${esc(ex.explicacao)}</p></details>` : ""}
       ${metaUnica ? `<p class="meta-serie">Meta: ${esc(metaUnica)}</p>` : ""}
       ${u ? `<p class="ultima">Última vez (${u.sessao ? P.fmtData(P.deISO(u.data)) : "sem. " + u.semana}): ${u.series.map((s) => `${fmtKg(s.kg)}${s.reps != null ? "×" + s.reps : ""}`).join(" · ")}</p>` : ""}
@@ -743,6 +750,7 @@ function desenharTreino(sem, ds, dia, pags) {
     const i = +row.dataset.i, j = +row.dataset.j;
     const r = d.exercicios[i].series[j];
     if (r.feito) { r.feito = false; row.classList.remove("feita"); salvarSessao(); atualizarProgresso(); return; }
+    pararGuia();
     // completa com as sugestões (placeholder) o que ficou em branco
     row.querySelectorAll("input").forEach((inp) => {
       if (inp.value === "" && inp.dataset.k !== "rir") {
@@ -779,6 +787,21 @@ function desenharTreino(sem, ds, dia, pags) {
     } else toast("Última série! Toque em Finalizar treino 💪", 3000);
   }));
 
+  // modo guia: liga/desliga (vale para todos os exercícios) e inicia/para o ritmo
+  $app.querySelectorAll("[data-guia-toggle]").forEach((b) => b.addEventListener("click", () => {
+    pararGuia();
+    salvarPrefs({ guia: !prefs().guia });
+    desenharTreino(sem, ds, dia, pags);
+  }));
+  $app.querySelectorAll("[data-guia-play]").forEach((b) => b.addEventListener("click", () => {
+    const box = b.closest("[data-guia]");
+    if (G.box === box) return pararGuia();
+    pararGuia();
+    desbloquearSom();
+    pararDescanso();
+    iniciarGuia(box, cadenciaDe(dia.itens[+box.dataset.guia]));
+  }));
+
   // exercício por tempo: ▶ conta os segundos (apita em cada meta); ■ para, preenche os segundos e marca a série
   $app.querySelectorAll("[data-cronserie]").forEach((b) => b.addEventListener("click", () => {
     const row = b.closest(".serie"), i = +row.dataset.i, j = +row.dataset.j;
@@ -797,6 +820,50 @@ function desenharTreino(sem, ds, dia, pags) {
     const bar = $app.querySelector(".progresso i");
     if (bar) bar.style.width = (f / totalSeries) * 100 + "%";
   }
+}
+
+// ---- modo guia (em teste): ritmo da repetição. Ligado aluno por aluno no painel (app_metadata.beta = ["guia"]).
+// O círculo enche na subida, fica cheio no "segura" e esvazia na descida, com bipe a cada troca de fase.
+const guiaDisponivel = () => !!(store.user && (store.user.beta || []).includes("guia"));
+const CADENCIA_PADRAO = "sobe 3, segura 1, desce 1"; // treino sem ritmo definido pelo agente
+const cadenciaDe = (ex) => P.cadencia(ex.cadencia) || P.cadencia(CADENCIA_PADRAO);
+const G = { box: null, fases: [], inicio: 0, raf: 0, fase: -1 };
+function iniciarGuia(box, fases) {
+  // nível do círculo no começo de cada fase: começa vazio, ou cheio se a 1ª fase é de descida
+  let nivel = fases[0].dir < 0 ? 1 : 0;
+  G.fases = fases.map((f) => { const de = nivel; nivel = f.dir > 0 ? 1 : f.dir < 0 ? 0 : nivel; return { ...f, de, ate: nivel }; });
+  G.total = fases.reduce((t, f) => t + f.seg, 0) * 1000;
+  Object.assign(G, { box, inicio: performance.now(), fase: -1 });
+  box.classList.add("rodando");
+  box.querySelector("[data-guia-play]").innerHTML = `${ic("stop")} Parar`;
+  manterTelaLigada(true);
+  G.raf = requestAnimationFrame(passoGuia);
+}
+function passoGuia(agora) {
+  if (!G.box || !G.box.isConnected) return pararGuia();
+  let t = (agora - G.inicio) % G.total, k = 0;
+  while (t >= G.fases[k].seg * 1000) { t -= G.fases[k].seg * 1000; k++; }
+  const f = G.fases[k], p = t / (f.seg * 1000);
+  if (k !== G.fase) {
+    G.fase = k;
+    G.box.querySelector(".guia-txt b").textContent = f.nome;
+    G.box.querySelector(".guia-seta").textContent = f.dir > 0 ? "↑" : f.dir < 0 ? "↓" : "•";
+    G.box.dataset.dir = f.dir;
+    bipeFase(f.dir);
+  }
+  G.box.querySelector(".guia-txt small").textContent = Math.ceil(f.seg - t / 1000) + " s";
+  G.box.style.setProperty("--nivel", (f.de + (f.ate - f.de) * p).toFixed(3));
+  G.raf = requestAnimationFrame(passoGuia);
+}
+function pararGuia() {
+  cancelAnimationFrame(G.raf);
+  const box = G.box;
+  G.box = null;
+  if (!box) return;
+  box.classList.remove("rodando");
+  box.style.removeProperty("--nivel");
+  const b = box.querySelector("[data-guia-play]");
+  if (b) b.innerHTML = `${ic("play")} Iniciar`;
 }
 
 // ---- cronômetro da série (exercício por tempo)
@@ -897,10 +964,22 @@ function bipe() {
     o.start(somCtx.currentTime + t); o.stop(somCtx.currentTime + t + 0.22);
   });
 }
+// bipe curto do modo guia: agudo na subida, grave na descida, médio no "segura"
+function bipeFase(dir) {
+  if (!somCtx) return;
+  const o = somCtx.createOscillator(), g = somCtx.createGain(), t = somCtx.currentTime;
+  o.frequency.value = dir > 0 ? 990 : dir < 0 ? 520 : 740;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.35, t + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+  o.connect(g).connect(somCtx.destination);
+  o.start(t); o.stop(t + 0.14);
+}
 const T = JSON.parse(sessionStorage.getItem("tr.descanso") || "null") || { fim: 0, total: 0 };
 const $desc = document.getElementById("descanso");
 const $pular = $desc.querySelector(".pular");
 function iniciarDescanso(seg) {
+  pararGuia();
   T.fim = Date.now() + seg * 1000; T.total = seg; T.avisado = false;
   sessionStorage.setItem("tr.descanso", JSON.stringify(T));
   $desc.classList.remove("acabou");

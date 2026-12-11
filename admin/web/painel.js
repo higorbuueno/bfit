@@ -402,11 +402,13 @@ function abrirAluno(a) {
   f.nome.value = a ? a.nome : "";
   f.email.value = a ? a.email : "";
   f.personal_id.value = a ? a.personal_id || "" : acharPersonal(filtro) ? filtro : personalSugerido();
+  f.beta_guia.checked = !!(a && (a.beta || []).includes("guia"));
   mostrarExcluir(dlg, a);
   abrir(dlg, a ? a.id : "");
   f.nome.focus();
 }
 enviar("#dlg-aluno", async (d, id) => {
+  d.beta_guia = !!d.beta_guia;
   if (id) await api(urlAluno("editar", id), d);
   else await api("/api/aluno/criar", d);
   toast(id ? "Aluno atualizado" : `Conta criada: ${d.email}`);

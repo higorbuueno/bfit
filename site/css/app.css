@@ -187,6 +187,19 @@ details.per p { margin-top: 10px; }
 .serie .alvo b.longo { font-size: 12px; }
 .serie .alvo small { font-size: 10px; line-height: 1.15; white-space: nowrap; }
 .ex .meta-serie { margin: 6px 0 2px; font-size: 13px; color: var(--tx2); }
+/* modo guia (em teste): chip discreto na linha do músculo e círculo que enche/esvazia */
+.chip-guia { margin-left: 6px; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--linha); background: transparent; color: var(--tx2); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; vertical-align: 1px; }
+.chip-guia.on { background: var(--ac); border-color: var(--ac); color: #fff; }
+.guia { display: flex; align-items: center; gap: 16px; margin: 10px 0 4px; padding: 12px; border-radius: 14px; background: var(--campo); --nivel: 0; }
+.guia .btn { flex: 1; }
+.guia-circ { position: relative; width: 112px; height: 112px; flex: none; border-radius: 50%; overflow: hidden; background: var(--card); box-shadow: inset 0 0 0 3px var(--ac); }
+.guia-circ i { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--nivel) * 100%); background: color-mix(in srgb, var(--ac) 55%, transparent); }
+.guia-txt { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; }
+.guia-seta { font-size: 26px; font-weight: 800; color: var(--ac); min-height: 26px; }
+.guia-txt b { font-size: 17px; }
+.guia-txt small { font-size: 12px; color: var(--tx2); font-variant-numeric: tabular-nums; }
+.guia.rodando .guia-seta, .guia.rodando .guia-txt b { color: var(--tx); }
+
 /* exercício por tempo: botão do cronômetro no lugar do RIR */
 .serie .cron-serie { height: 50px; border-radius: 12px; border: 0; background: var(--card); color: var(--ac); display: grid; place-items: center; cursor: pointer; }
 .serie .cron-serie .ic { width: 24px; height: 24px; fill: currentColor; }

@@ -168,7 +168,9 @@ def dados_aluno(d, novo):
         raise RuntimeError("A senha precisa ter pelo menos 6 caracteres.")
     p = personal_por_id(d.get("personal_id"))
     corpo = {"email": email, "email_confirm": True, "user_metadata": {"nome": nome},
-             "app_metadata": {"personal_id": p["id"] if p else None, "personal": p["nome"] if p else None}}
+             "app_metadata": {"personal_id": p["id"] if p else None, "personal": p["nome"] if p else None,
+                              # recursos em teste, ligados aluno por aluno no painel (ex.: ["guia"])
+                              "beta": ["guia"] if d.get("beta_guia") else []}}
     if senha:
         corpo["password"] = senha
     return corpo
@@ -487,6 +489,7 @@ def resumo(u, planos, sessoes, pedidos):
     """Um aluno para a página: dados, personal, pedido aberto, plano ativo e situação (chip)."""
     meta = u.get("user_metadata") or {}
     a = {"id": u["id"], "email": u.get("email", ""), "nome": meta.get("nome") or u.get("email", ""),
+         "beta": app_meta(u).get("beta") or [],
          "ultimo_login": u.get("last_sign_in_at"), "plano": None,
          "personal": (app_meta(u).get("personal") or "").strip(), "personal_id": app_meta(u).get("personal_id")}
     meus = [p for p in pedidos if p["user_id"] == u["id"]]
