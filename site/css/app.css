@@ -217,6 +217,14 @@ details.per p { margin-top: 10px; }
 .serie.feita .ok { background: var(--ok); border-color: var(--ok); color: #fff; }
 .serie.feita .num { background: var(--ok); color: #fff; }
 .serie .nota { grid-column: 1 / -1; margin: 0 2px; font-size: 12px; color: var(--tx2); line-height: 1.35; }
+/* nota que vale só nesta semana (ex.: pico da semana 5): chamativa de propósito, para não passar batido */
+.serie .nota.destaque {
+  margin: 2px 0 0; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; color: var(--tx);
+  background: color-mix(in srgb, var(--aviso) 16%, var(--card)); border: 2px solid var(--aviso);
+  animation: pisca-nota 1.2s ease-in-out 3;
+}
+.serie .nota.destaque b { display: block; margin-bottom: 3px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--aviso); }
+@keyframes pisca-nota { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--aviso) 35%, transparent); } }
 @media (max-width: 360px) {
   .serie { grid-template-columns: 22px minmax(34px, .9fr) 1.2fr 1fr .8fr 46px; gap: 4px; padding: 6px; }
   .serie .ok { width: 46px; }

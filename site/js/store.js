@@ -45,10 +45,24 @@ export const store = {
     if (error) throw new Error(semTabela(error) ? "o aviso ainda não foi ligado no servidor" : error.message);
   },
   async pushTirar(endpoint) { if (sb) await sb.from("push_inscricoes").delete().eq("endpoint", endpoint); },
-  // seg = segundos até acabar o descanso; null cancela. Sem rede: segue sem aviso (o app ainda apita se estiver aberto).
-  avisarDescanso(seg, corpo = null, teste = false) {
-    if (!sb) return Promise.resolve();
-    return sb.rpc("avisar_descanso", { seg, corpo, teste }).then(({ error }) => { if (error) console.warn("aviso:", error.message); }, () => {});
+  // seg = segundos até acabar o descanso; null cancela. Devolve true se o servidor confirmou (quem chama tenta de novo).
+  // fetch com keepalive: o pedido segue mesmo se a tela for bloqueada logo depois de marcar a série
+  // (com supabase-js normal, o navegador congela a página e o pedido morria no meio, ainda mais com internet ruim).
+  async avisarDescanso(seg, corpo = null, teste = false) {
+    if (!sb) return true;
+    try {
+      const { data } = await sb.auth.getSession();
+      const tk = data.session && data.session.access_token;
+      if (!tk) return false;
+      const r = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/rpc/avisar_descanso`, {
+        method: "POST", keepalive: true,
+        signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined,
+        headers: { apikey: CONFIG.SUPABASE_KEY, Authorization: `Bearer ${tk}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ seg, corpo, teste }),
+      });
+      if (!r.ok) console.warn("aviso:", r.status, await r.text().catch(() => ""));
+      return r.ok;
+    } catch { return false; }
   },
   // catálogo de exercícios (o mesmo para todos): {ex_id: {nome, imagens, grupo, ...}}
   catalogo() { return LS.get("tr.catalogo", { itens: {} }).itens; },

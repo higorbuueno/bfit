@@ -651,8 +651,61 @@ function telaTreino(sem, ds, irPara) {
   desenharTreino(sem, ds, dia, pags);
 }
 
+// Nota da série que vale só em certas semanas ("última série: valor do pico (semana 5); nas demais semanas siga a
+// tabela de RIR por semana"): cada trecho que cita semanas aparece só nelas, e aí em destaque (não dá para acostumar
+// e passar batido). "Nas demais semanas" vale fora das semanas citadas; "a tabela de RIR" vira o RIR desta semana.
+const RE_SEMANAS = /(?<!\bd[ao]s?\s)\bsem(?:anas?|\.)\s*(\d+(?:\s*(?:,|e|a)\s*\d+)*)/gi;
+function semanasCitadas(txt) {
+  const r = new Set();
+  for (const [, lista] of txt.matchAll(RE_SEMANAS)) {
+    const ns = lista.split(/\s*(?:,|e)\s*/).flatMap((p) => {
+      const [a, b] = p.split(/\s*a\s*/).map(Number);
+      return b ? Array.from({ length: Math.max(0, b - a + 1) }, (_, k) => a + k) : [a];
+    });
+    ns.forEach((n) => r.add(n));
+  }
+  return r;
+}
+function notaDaSemana(txt, semana, rir) {
+  if (!txt || !semana) return { txt: txt || "", destaque: false };
+  const trechos = txt.split(/(?<=[;.])(?<!\bsem\.)\s+/);  // "a; b. c" -> ["a;", "b.", "c"]
+  const citadas = new Set(trechos.flatMap((t) => (/\b(demais|outras) semanas\b/i.test(t) ? [] : [...semanasCitadas(t)])));
+  if (!citadas.size) return { txt, destaque: false };
+  const DEMAIS = /\b(?:nas\s+)?(?:demais|outras)\s+semanas,?\s*/i, ROTULO = /^([^:]{1,40}):\s+/;
+  let destaque = false, rotulo = "";
+  const fica = [];
+  for (let t of trechos) {
+    if (DEMAIS.test(t)) {
+      if (citadas.has(semana)) continue;
+      t = t.replace(DEMAIS, "");
+      if (rir && /tabela/i.test(t) && /\bRIR\b/i.test(t)) t = `RIR ${rir} (meta da semana ${semana})` + (/[;.]$/.test(t) ? t.slice(-1) : "");
+    } else {
+      const s = semanasCitadas(t);
+      if (s.size && !s.has(semana)) {
+        // trecho de outra semana: sai, mas o rótulo dele ("última série:", "carga de trabalho, RIR 3:") fica
+        const m = t.match(ROTULO);
+        if (m && !semanasCitadas(m[1]).size) rotulo = m[1];
+        continue;
+      }
+      if (s.size) {
+        destaque = true;
+        if (rir && /pico/i.test(t) && !/\bRIR\s*\d/i.test(t)) t = t.replace(/[;.]?$/, (p) => `: RIR ${rir}${p}`);
+      }
+    }
+    if (rotulo && !ROTULO.test(t)) t = `${rotulo}: ${t}`;
+    rotulo = "";
+    fica.push(t);
+  }
+  if (rotulo) fica.push(rotulo);
+  const out = fica.join(" ").replace(/[;,]\s*$/, "").trim();
+  return { txt: out ? out[0].toUpperCase() + out.slice(1) : "", destaque };
+}
+
 function desenharTreino(sem, ds, dia, pags) {
   const d = sessaoAtual.dados;
+  // semana do plano (no rodízio, a do calendário) e o RIR dela na tabela de periodização, para as notas por semana
+  const semPlano = rod() ? Math.max(1, P.semanaDe(S.plano)) : sem;
+  const rirSemana = ((P.linhaPeriodizacao(S.plano, semPlano) || []).find((c) => /rir/i.test(c.coluna)) || {}).valor || "";
   const pg = Math.min(d.pagina || 0, pags.length - 1);
   const grupo = pags[pg];
   const todas = sessoes();
@@ -674,7 +727,8 @@ function desenharTreino(sem, ds, dia, pags) {
       const sugKg = u ? (u.series[j] || u.series[u.series.length - 1] || {}).kg : ant && ant.kg != null ? ant.kg : null;
       const sugReps = u ? (u.series[j] || {}).reps : null;
       const sugMeta = ex.tempo ? m.seg[m.seg.length - 1] : /^\d+$/.test(m.num) ? m.num : null;
-      const notaSerie = [!metaUnica && m.nota ? "Meta: " + m.nota : "", s.nota].filter(Boolean).join(" · ");
+      const ns = notaDaSemana(s.nota, semPlano, rirSemana);
+      const notaSerie = [!metaUnica && m.nota ? "Meta: " + m.nota : "", ns.destaque ? "" : ns.txt].filter(Boolean).join(" · ");
       return `<div class="serie ${r.feito ? "feita" : ""} ${ex.tempo ? "tempo" : ""}" data-i="${i}" data-j="${j}">
         <span class="num">${j + 1}</span>
         <div class="alvo"><b class="${m.num.length > 5 ? "longo" : ""}">${esc(m.num)}</b><small>${esc(m.rot)}</small></div>
@@ -685,6 +739,7 @@ function desenharTreino(sem, ds, dia, pags) {
           : `<label class="campo rir"><input inputmode="numeric" enterkeyhint="done" data-k="rir" value="${r.rir ?? ""}" placeholder="–" aria-label="RIR, série ${j + 1}"><small>RIR</small></label>`}
         <button class="ok" data-ok aria-label="Marcar série ${j + 1} como feita">${ic("check")}</button>
         ${notaSerie ? `<p class="nota">${esc(notaSerie)}</p>` : ""}
+        ${ns.destaque ? `<p class="nota destaque"><b>⚠ Só na semana ${semPlano}</b>${esc(ns.txt)}</p>` : ""}
       </div>`;
     }).join("");
     const guia = guiaDisponivel() && !ex.tempo && !ex.circuito ? cadenciaDe(ex) : null;
@@ -750,6 +805,8 @@ function desenharTreino(sem, ds, dia, pags) {
     const row = b.closest(".serie");
     const i = +row.dataset.i, j = +row.dataset.j;
     const r = d.exercicios[i].series[j];
+    // ✓ com o cronômetro desta série rodando = mesmo que parar: grava os segundos e conclui
+    if (CS.row === row) return pararCronSerie(true);
     if (r.feito) { r.feito = false; row.classList.remove("feita"); salvarSessao(); atualizarProgresso(); return; }
     pararGuia();
     // completa com as sugestões (placeholder) o que ficou em branco
@@ -785,6 +842,19 @@ function desenharTreino(sem, ds, dia, pags) {
       if (grupo.length > 1 && j < ex.series.length - 1) {
         const alvo = $app.querySelector(`.serie[data-i="${grupo[0]}"][data-j="${j + 1}"]`);
         if (alvo) setTimeout(() => alvo.scrollIntoView({ behavior: "smooth", block: "center" }), 200);
+      }
+      // última série do exercício (no bi-set/circuito, de todos da tela): já vai para o próximo, com o descanso correndo
+      const acabouTela = j === ex.series.length - 1 && grupo.every((k) => d.exercicios[k].series.at(-1).feito);
+      if (acabouTela && !ultimaPag) {
+        const proxNome = dia.itens[pags[pg + 1][0]].nome;
+        setTimeout(() => {
+          // só se ainda está nesta tela e não desmarcou a série nesse meio-tempo
+          if (!row.isConnected || !r.feito || (d.pagina || 0) !== pg) return;
+          salvarSessao(true);
+          d.pagina = pg + 1;
+          desenharTreino(sem, ds, dia, pags);
+          toast(`Próximo: ${proxNome}`);
+        }, 700);
       }
     } else toast("Última série! Toque em Finalizar treino 💪", 3000);
   }));
@@ -970,10 +1040,11 @@ function bipe() {
 const pushSuportado = () => store.modo === "nuvem" && !!CONFIG.VAPID_PUBLICA && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
 const avisoLigado = () => pushSuportado() && store.user && prefs().aviso === store.user.id && Notification.permission === "granted";
 const ehIphone = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
+const chaveVapid = () => Uint8Array.from(atob(CONFIG.VAPID_PUBLICA.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 async function ativarAviso() {
   if ((await Notification.requestPermission()) !== "granted") return toast("Sem permissão: libere as notificações deste site", 3500);
   const reg = await navigator.serviceWorker.ready;
-  const chave = Uint8Array.from(atob(CONFIG.VAPID_PUBLICA.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+  const chave = chaveVapid();
   let insc;
   try { insc = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chave }); }
   catch { // inscrição antiga com outra chave: refaz
@@ -984,6 +1055,59 @@ async function ativarAviso() {
   await store.pushSalvar(insc);
   salvarPrefs({ aviso: store.user.id });
   toast("Aviso ligado neste celular");
+}
+// Ao abrir o app (aviso ligado): confere a inscrição deste celular e manda de novo para o servidor.
+// O Chrome/iPhone às vezes troca ou derruba a inscrição, e o servidor apaga as que o Google/Apple dizem que morreram:
+// sem isto, Ajustes continuava dizendo "Ligado" e o aviso tinha parado de chegar sem ninguém saber.
+let avisoConferido = false;
+async function conferirAviso() {
+  if (avisoConferido || !avisoLigado()) return;
+  avisoConferido = true;
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const chave = chaveVapid();
+    let insc = await reg.pushManager.getSubscription();
+    const k = insc && insc.options && insc.options.applicationServerKey && new Uint8Array(insc.options.applicationServerKey);
+    if (insc && k && (k.length !== chave.length || k.some((x, i) => x !== chave[i]))) { await insc.unsubscribe(); insc = null; } // chave trocada
+    if (!insc) insc = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chave });
+    await store.pushSalvar(insc);
+  } catch (e) { avisoConferido = false; console.warn("aviso:", e); } // sem internet: tenta na próxima vez que o app voltar à frente
+}
+
+// Pedido do aviso ao servidor: guarda o pedido mais novo e insiste até o servidor confirmar.
+// Na academia a internet cai e volta; antes, um pedido perdido era um descanso sem aviso, em silêncio.
+// O tempo restante é recalculado a cada tentativa, então um pedido atrasado não atrasa o aviso.
+const AV = { fim: null, corpo: "", ate: 0, pend: false, indo: false, tent: 0, t: 0 };
+function pedirAviso(fim, corpo = "") { // fim = hora (ms) em que o descanso acaba; null = cancelar
+  if (!avisoLigado()) return;
+  AV.ate = (fim ?? AV.fim ?? 0) - 2000; // passou disso, o pedido não serve mais
+  Object.assign(AV, { fim, corpo, pend: true, tent: 0 });
+  clearTimeout(AV.t);
+  enviarAviso();
+}
+async function enviarAviso() {
+  if (AV.indo || !AV.pend) return;
+  if (Date.now() > AV.ate) { AV.pend = false; return; }
+  AV.pend = false; AV.indo = true;
+  const { fim, corpo } = AV;
+  const ok = await store.avisarDescanso(fim == null ? null : Math.max(1, Math.round((fim - Date.now()) / 1000)), fim == null ? null : corpo);
+  AV.indo = false;
+  if (AV.pend) return enviarAviso(); // mudou no meio (pulou, +15 s): manda o mais novo
+  if (!ok) { AV.pend = true; AV.t = setTimeout(enviarAviso, Math.min(8000, 1000 * 2 ** AV.tent++)); }
+}
+window.addEventListener("online", () => { clearTimeout(AV.t); enviarAviso(); conferirAviso(); });
+
+// Reserva sem internet: se o descanso acabar com a tela bloqueada e o app ainda rodando (Android costuma deixar),
+// o próprio celular mostra o aviso. Se o do servidor já chegou, não repete (e vice-versa, no sw.js).
+async function avisoLocal() {
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    if ((await reg.getNotifications({ tag: "descanso" })).some((n) => n.data && Date.now() - n.data.em < 60000)) return;
+    await reg.showNotification("Bora! 💪", {
+      body: T.corpo || "Acabou o descanso: próxima série", tag: "descanso", renotify: true, data: { em: Date.now() },
+      icon: "icons/icon-192.png", badge: "icons/icon-192.png", vibrate: [250, 120, 250],
+    });
+  } catch {}
 }
 async function desligarAviso() {
   salvarPrefs({ aviso: null });
@@ -1020,8 +1144,8 @@ const $desc = document.getElementById("descanso");
 const $pular = $desc.querySelector(".pular");
 function iniciarDescanso(seg, corpo = "") {
   pararGuia();
-  T.fim = Date.now() + seg * 1000; T.total = seg; T.avisado = false; T.visto = 0; T.corpo = corpo;
-  if (avisoLigado()) store.avisarDescanso(seg, corpo);
+  T.fim = Date.now() + seg * 1000; T.total = seg; T.avisado = false; T.notificado = false; T.visto = 0; T.corpo = corpo;
+  pedirAviso(T.fim, corpo);
   sessionStorage.setItem("tr.descanso", JSON.stringify(T));
   $desc.classList.remove("acabou");
   $pular.textContent = "Pular";
@@ -1030,7 +1154,7 @@ function iniciarDescanso(seg, corpo = "") {
   tickDescanso();
 }
 function pararDescanso() {
-  if (T.fim && Date.now() < T.fim - 1500 && avisoLigado()) store.avisarDescanso(null); // pulou antes do fim: cancela o aviso
+  if (T.fim && Date.now() < T.fim - 1500) pedirAviso(null); // pulou antes do fim: cancela o aviso
   T.fim = 0; sessionStorage.removeItem("tr.descanso"); $desc.classList.remove("on", "acabou"); document.body.classList.remove("com-descanso"); }
 function tickDescanso() {
   if (!T.fim) return;
@@ -1038,7 +1162,10 @@ function tickDescanso() {
   if (rest <= 0) {
     // "Bora!" some sozinho 5 s depois de aparecer com o app à vista (OK fecha antes).
     // Se acabou com a tela bloqueada, os 5 s só contam quando o app volta à frente.
-    if (document.hidden) return;
+    if (document.hidden) {
+      if (!T.notificado && avisoLigado()) { T.notificado = true; sessionStorage.setItem("tr.descanso", JSON.stringify(T)); avisoLocal(); }
+      return;
+    }
     if (!T.visto) { T.visto = Date.now(); sessionStorage.setItem("tr.descanso", JSON.stringify(T)); }
     if (Date.now() - T.visto > 5000) return pararDescanso();
     if (!$desc.classList.contains("acabou")) {
@@ -1068,8 +1195,8 @@ $desc.addEventListener("click", (e) => {
   if (!b) return;
   const v = b.dataset.d;
   if (v === "pular") return pararDescanso();
-  T.fim = Math.max(Date.now() + 5000, T.fim + +v * 1000); T.total = Math.max(T.total, Math.ceil((T.fim - Date.now()) / 1000)); T.avisado = false; T.visto = 0;
-  if (avisoLigado()) store.avisarDescanso(Math.ceil((T.fim - Date.now()) / 1000), T.corpo);
+  T.fim = Math.max(Date.now() + 5000, T.fim + +v * 1000); T.total = Math.max(T.total, Math.ceil((T.fim - Date.now()) / 1000)); T.avisado = false; T.notificado = false; T.visto = 0;
+  pedirAviso(T.fim, T.corpo);
   $desc.classList.remove("acabou");
   $pular.textContent = "Pular";
   sessionStorage.setItem("tr.descanso", JSON.stringify(T));
@@ -1275,7 +1402,11 @@ function telaAjustes() {
     try {
       if (b.dataset.aviso === "ligar") await ativarAviso();
       if (b.dataset.aviso === "desligar") { await desligarAviso(); toast("Aviso desligado"); }
-      if (b.dataset.aviso === "testar") { await store.avisarDescanso(10, "Teste: o aviso de descanso está funcionando", true); toast("Pode bloquear a tela: o aviso chega em uns 10 s", 4000); }
+      if (b.dataset.aviso === "testar") {
+        avisoConferido = false; await conferirAviso(); // garante que o servidor tem a inscrição atual deste celular
+        if (await store.avisarDescanso(10, "Teste: o aviso de descanso está funcionando", true)) toast("Pode bloquear a tela: o aviso chega em uns 10 s", 4000);
+        else toast("O servidor não respondeu: confira a internet e tente de novo", 4000);
+      }
     } catch (e) { toast("Não deu: " + e.message, 4000); }
     telaAjustes();
   }));
@@ -1304,7 +1435,7 @@ function render() {
 window.addEventListener("hashchange", render);
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") salvarSessao(true);
-  else { if (sessaoAtual) manterTelaLigada(true); tickDescanso(); }
+  else { if (sessaoAtual) manterTelaLigada(true); tickDescanso(); clearTimeout(AV.t); enviarAviso(); conferirAviso(); }
 });
 window.addEventListener("pagehide", () => salvarSessao(true));
 
@@ -1322,4 +1453,5 @@ window.addEventListener("pagehide", () => salvarSessao(true));
   carregarPlano();
   render();
   if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+  conferirAviso();
 })();

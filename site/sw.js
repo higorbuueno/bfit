@@ -1,5 +1,5 @@
 // Funciona offline: o app fica guardado no celular e as fotos dos exercícios também, depois da primeira vez.
-const VERSAO = "treino-v14";
+const VERSAO = "treino-v15";
 const APP = ["./", "index.html", "css/app.css", "js/app.js", "js/store.js", "js/plano.js", "config.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -15,10 +15,14 @@ self.addEventListener("push", (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch {}
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(async (cs) => {
-    const aberto = !d.teste && cs.some((c) => c.visibilityState === "visible");
+    // "aberto" só com o app à vista E em foco: na dúvida, avisa (melhor um aviso a mais que um a menos)
+    const aberto = !d.teste && cs.some((c) => c.visibilityState === "visible" && c.focused);
+    // o próprio app já mostrou o aviso (reserva sem internet, em app.js): troca em silêncio, sem vibrar de novo
+    const ja = !d.teste && (await self.registration.getNotifications({ tag: "descanso" })).some((n) => n.data && Date.now() - n.data.em < 60000);
+    const quieto = aberto || ja;
     await self.registration.showNotification(d.titulo || "Bora! 💪", {
-      body: d.corpo || "Acabou o descanso: próxima série", tag: "descanso", renotify: !aberto, silent: aberto,
-      icon: "icons/icon-192.png", badge: "icons/icon-192.png", vibrate: aberto ? [] : [250, 120, 250],
+      body: d.corpo || "Acabou o descanso: próxima série", tag: "descanso", renotify: !quieto, silent: quieto, data: { em: Date.now() },
+      icon: "icons/icon-192.png", badge: "icons/icon-192.png", vibrate: quieto ? [] : [250, 120, 250],
     });
     if (aberto) (await self.registration.getNotifications({ tag: "descanso" })).forEach((n) => n.close());
   }));
