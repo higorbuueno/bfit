@@ -44,7 +44,7 @@ Tempo total: uns 30 a 60 minutos de cliques, mais a espera da propagação (de m
 3. Escolha o plano **Free** (role a página até o fim; ele fica embaixo dos pagos) e clique em **Continue**.
 4. A Cloudflare mostra os **registros DNS que achou** na HostGator.
    - Se você usa e-mail lá, confira se os **MX** vieram. Se faltar algum, clique em **Add record** e copie da HostGator.
-   - Registros antigos do GitHub Pages (A `185.199.x.x` ou CNAME `higorbuueno.github.io`) podem ser apagados. O fit vai ganhar um registro novo na Parte 4.
+   - Registros antigos apontando para outro lugar (Netlify: A `75.2.60.5` ou CNAME `*.netlify.app`) podem ser apagados. O fit vai ganhar um registro novo na Parte 4.
    - Clique em **Continue to activation**.
 5. A Cloudflare mostra **2 nameservers**, algo como:
    ```
@@ -167,7 +167,7 @@ Clique em **Save and Deploy**. Em menos de 1 minuto deve aparecer **Success**. A
 1. Entre em **https://supabase.com/dashboard** → projeto do bfit.
 2. **Authentication → URL Configuration**:
    - **Site URL**: `https://fit.bworld.com.br`
-   - **Redirect URLs** → **Add URL**: `https://fit.bworld.com.br/**` e `https://bfit.pages.dev/**`
+   - **Redirect URLs** → **Add URL**: `https://fit.bworld.com.br/**` (e, se quiser, o endereço provisório: `https://fit.<sua-conta>.workers.dev/**` no Workers ou `https://bfit.pages.dev/**` no Pages)
    - **Save**.
 
 Isso afeta os links dos e-mails do Supabase (confirmar conta, trocar senha). O login com e-mail e senha funciona sem esse ajuste, mas é melhor deixar certo.
@@ -187,7 +187,7 @@ Mensagem pronta para mandar:
 > O app de treino mudou de endereço: **https://fit.bworld.com.br** 💪
 > Abre por esse link, entra com o mesmo e-mail e senha, ativa de novo o aviso de descanso e adiciona na tela inicial (pode apagar o ícone antigo).
 
-Deixe o endereço antigo do GitHub Pages no ar por umas semanas. Depois dá para desligar em **GitHub → bfit → Settings → Pages**.
+Deixe o endereço antigo da Netlify (`*.netlify.app`) no ar por umas semanas. Depois dá para desligar na Netlify: **site do bfit → Site configuration → General → Danger zone → Delete this site**.
 
 ---
 
