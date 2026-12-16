@@ -1,0 +1,9 @@
+// Publicação na Cloudflare (Workers com arquivos estáticos).
+// Só a pasta site/ vai para o ar: admin/, supabase/, treinos/ etc. ficam de fora.
+{
+  "name": "fit",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site"
+  }
+}
