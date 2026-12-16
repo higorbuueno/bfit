@@ -4,19 +4,20 @@ Como funciona: o aluno liga o aviso em **Ajustes > Aviso de descanso**. Quando e
 diz ao servidor a hora em que o descanso acaba. A cada 5 s o banco (pg_cron) confere se tem aviso vencendo e,
 só nesse caso, chama a Edge Function `avisar-descanso`, que manda a notificação. Se o aluno tocar em Pular,
 o aviso é cancelado. Com o app aberto na tela, o próprio app apita e a notificação não aparece.
+Cada conta fica com uma inscrição só: a do celular que abriu o app por último (as outras são apagadas).
 
 ## Ligar (uma vez)
 
-As chaves já foram geradas por `node site/supabase/gerar_push.mjs`:
+As chaves já foram geradas por `node supabase/gerar_push.mjs`:
 - a pública está em `site/config.js`;
-- a privada e o segredo estão em `site/supabase/push.local.txt` e `push.local.sql`, que **não vão para o git**.
+- a privada e o segredo estão em `supabase/push.local.txt` e `push.local.sql`, que **não vão para o git**.
 
-1. **Banco**: no Supabase, abra o SQL Editor e rode o `site/supabase/schema.sql` inteiro. Pode rodar de novo
+1. **Banco**: no Supabase, abra o SQL Editor e rode o `supabase/schema.sql` inteiro. Pode rodar de novo
    sem problema. Se reclamar de `pg_cron` ou `pg_net`, ligue os dois em Database > Extensions e rode outra vez.
-2. **Segredos do banco**: no mesmo SQL Editor, rode o `site/supabase/push.local.sql`.
+2. **Segredos do banco**: no mesmo SQL Editor, rode o `supabase/push.local.sql`.
 3. **Função**: em Edge Functions > Deploy a new function > Via Editor:
    - nome: `avisar-descanso`;
-   - cole o conteúdo de `site/supabase/functions/avisar-descanso/index.ts` e faça o deploy;
+   - cole o conteúdo de `supabase/functions/avisar-descanso/index.ts` e faça o deploy;
    - nas configurações da função, **desligue "Verify JWT"**. Ela se protege sozinha pelo segredo `BFIT_SEGREDO`.
 
    Pelo terminal, o mesmo passo é: `npx supabase functions deploy avisar-descanso --no-verify-jwt`.
@@ -33,5 +34,5 @@ As chaves já foram geradas por `node site/supabase/gerar_push.mjs`:
   - `401` do banco: adicione o secret `BFIT_CHAVE` com a Secret key (`sb_secret_...`).
   - `403` do push: a chave VAPID da função não é a mesma do `config.js`.
 - **Logs do cron**: no SQL Editor, rode `select * from cron.job_run_details order by start_time desc limit 5;`.
-- **Trocar as chaves**: rode `node site/supabase/gerar_push.mjs --trocar` e refaça os passos 2, 4 e 5.
+- **Trocar as chaves**: rode `node supabase/gerar_push.mjs --trocar` e refaça os passos 2, 4 e 5.
   Depois disso, cada aluno precisa ligar o aviso de novo.

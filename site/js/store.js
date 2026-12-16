@@ -43,6 +43,9 @@ export const store = {
     const j = insc.toJSON();
     const { error } = await sb.from("push_inscricoes").upsert({ endpoint: j.endpoint, user_id: user.id, inscricao: j });
     if (error) throw new Error(semTabela(error) ? "o aviso ainda não foi ligado no servidor" : error.message);
+    // Uma inscrição por conta: a do celular que abriu o app por último (é nele que a pessoa está treinando).
+    // App instalado de novo na tela de início deixava a inscrição antiga viva e o aviso chegava em dobro.
+    await sb.from("push_inscricoes").delete().eq("user_id", user.id).neq("endpoint", j.endpoint);
   },
   async pushTirar(endpoint) { if (sb) await sb.from("push_inscricoes").delete().eq("endpoint", endpoint); },
   // seg = segundos até acabar o descanso; null cancela. Devolve true se o servidor confirmou (quem chama tenta de novo).
