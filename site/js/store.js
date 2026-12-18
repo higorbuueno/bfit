@@ -121,7 +121,9 @@ export const store = {
     user = { ...user, nome };
   },
   async sair() {
-    if (sb) await sb.auth.signOut();
+    // Só este aparelho: o padrão do Supabase ("global") derruba a conta em todos os aparelhos,
+    // e sair no PC deslogava o celular sozinho.
+    if (sb) await sb.auth.signOut({ scope: "local" });
     LS.set("tr.perfilAtual", null);
     user = null; db = null;
   },

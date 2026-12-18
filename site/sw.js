@@ -1,6 +1,7 @@
 // Funciona offline: o app fica guardado no celular e as fotos dos exercícios também, depois da primeira vez.
-const VERSAO = "treino-v15";
-const APP = ["./", "index.html", "css/app.css", "js/app.js", "js/store.js", "js/plano.js", "config.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
+const VERSAO = "treino-v16";
+// sem "index.html": a Cloudflare redireciona para "/" e resposta redirecionada não serve para abrir a página offline
+const APP = ["./", "css/app.css", "js/app.js", "js/store.js", "js/plano.js", "config.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(APP)).then(() => self.skipWaiting()));
@@ -53,5 +54,5 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(fetch(req).then((r) => {
     if (r.ok) caches.open(VERSAO).then((c) => c.put(req, r.clone()));
     return r;
-  }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match("index.html"))));
+  }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match("./"))));
 });

@@ -192,6 +192,8 @@ function telaEntrada() {
     });
     f.addEventListener("submit", async (e) => {
       e.preventDefault();
+      // senha preenchida pelo iPhone + Enter disparavam o envio 2-3 vezes ao mesmo tempo (logins repetidos no Supabase)
+      if (f.querySelector("button.primario").disabled) return;
       err.textContent = "";
       const email = f.email.value.trim(), senha = f.senha.value;
       const falha = (msg, campo) => { err.textContent = msg; campo.focus(); };
