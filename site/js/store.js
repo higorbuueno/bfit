@@ -2,6 +2,9 @@
 // Em modo nuvem, cada gravação entra numa fila e é enviada ao Supabase quando houver conexão.
 import { CONFIG } from "../config.js";
 
+// O projeto Supabase é do bworld inteiro: cada app no seu schema. O deste é "fit" (login é o mesmo de todos).
+const SCHEMA = "fit";
+
 const TABELAS = ["planos", "sessoes", "medidas", "pedidos"];
 // Tabela "pedidos" ainda não criada no Supabase (schema.sql não rodado de novo): o resto continua sincronizando.
 const OPCIONAIS = ["pedidos"];
@@ -60,7 +63,7 @@ export const store = {
       const r = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/rpc/avisar_descanso`, {
         method: "POST", keepalive: true,
         signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined,
-        headers: { apikey: CONFIG.SUPABASE_KEY, Authorization: `Bearer ${tk}`, "Content-Type": "application/json" },
+        headers: { apikey: CONFIG.SUPABASE_KEY, Authorization: `Bearer ${tk}`, "Content-Type": "application/json", "Content-Profile": SCHEMA },
         body: JSON.stringify({ seg, corpo, teste }),
       });
       if (!r.ok) console.warn("aviso:", r.status, await r.text().catch(() => ""));
@@ -73,7 +76,7 @@ export const store = {
   async init() {
     if (this.modo === "nuvem") {
       const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.120.0");
-      sb = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY, { auth: { persistSession: true } });
+      sb = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY, { auth: { persistSession: true }, db: { schema: SCHEMA } });
       const { data } = await sb.auth.getSession();
       if (data.session) { await abrir(daConta(data.session.user)); atualizarConta(); }
       window.addEventListener("online", () => { this.sync(); atualizarConta(); });

@@ -82,7 +82,10 @@ if (D) D.serve(async (req: Request) => {
   if (!env("BFIT_SEGREDO") || req.headers.get("x-bfit-segredo") !== env("BFIT_SEGREDO")) return new Response("sem acesso", { status: 401 });
   const chave = env("BFIT_CHAVE") || env("SUPABASE_SERVICE_ROLE_KEY");
   const rest = (caminho: string, init: RequestInit = {}) => fetch(`${env("SUPABASE_URL")}/rest/v1/${caminho}`, {
-    ...init, headers: { apikey: chave, Authorization: `Bearer ${chave}`, "Content-Type": "application/json", Prefer: "return=representation" },
+    ...init,
+    // as tabelas do treino ficam no schema "fit" (leitura usa Accept-Profile, escrita/DELETE usa Content-Profile)
+    headers: { apikey: chave, Authorization: `Bearer ${chave}`, "Content-Type": "application/json", Prefer: "return=representation",
+      [init.method && init.method !== "GET" ? "Content-Profile" : "Accept-Profile"]: "fit" },
   });
   // pega e apaga de uma vez os avisos vencendo (até 2 s antes: o cron roda a cada 5 s), para nunca mandar duas vezes
   const ate = new Date(Date.now() + 2000).toISOString();

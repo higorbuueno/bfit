@@ -36,9 +36,14 @@ def cfg():
     return c["url"].rstrip("/"), c["secret_key"]
 
 
+SCHEMA = "fit"  # o projeto Supabase é do bworld inteiro; as tabelas do treino ficam no schema "fit"
+
+
 def supa(metodo, caminho, corpo=None, extra=None):
     url, chave = cfg()
     h = {"apikey": chave, "Authorization": "Bearer " + chave, "Content-Type": "application/json"}
+    if caminho.startswith("/rest/v1/"):  # tabelas: diz em qual schema (leitura usa Accept-, escrita Content-Profile)
+        h["Accept-Profile" if metodo in ("GET", "HEAD") else "Content-Profile"] = SCHEMA
     h.update(extra or {})
     dados = json.dumps(corpo).encode() if corpo is not None else None
     req = urllib.request.Request(url + caminho, data=dados, headers=h, method=metodo)

@@ -29,7 +29,8 @@ Abra `http://localhost:5173` e use o modo celular do navegador (F12 → ícone d
 
 ### 1. Banco e login: Supabase (grátis)
 1. Crie uma conta em supabase.com e um projeto novo (região São Paulo).
-2. **SQL Editor → New query**: cole o conteúdo de `supabase/schema.sql` e clique em **Run**.
+2. **SQL Editor → New query**: cole o conteúdo de `supabase/schema.sql` e clique em **Run**. As tabelas ficam no schema **`fit`** (o projeto é do bworld inteiro: cada app no seu schema, todos com o mesmo login).
+   Depois, em **Project Settings → Data API → Exposed schemas**, adicione `fit` e salve. Sem isso o site recebe erro de "schema".
 3. **Authentication → Sign In / Providers → Email**: deixe ligado. Para não precisar confirmar e-mail, desligue **Confirm email**.
 4. **Project Settings → API Keys**: copie a **Publishable key** (`sb_publishable_...`). Em **Project Settings → Data API** (ou no botão Connect), copie a **Project URL**. Coloque as duas no `site/config.js`:
    ```js
