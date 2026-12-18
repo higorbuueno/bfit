@@ -1,13 +1,13 @@
-// Gera as chaves do aviso de descanso (Web Push), uma vez só:  node site/supabase/gerar_push.mjs
+// Gera as chaves do aviso de descanso (Web Push), uma vez só:  node supabase/gerar_push.mjs
 // - chave pública  -> site/config.js (VAPID_PUBLICA; é pública por definição)
-// - chave privada e segredo -> site/supabase/push.local.txt e push.local.sql (NÃO vão para o git)
+// - chave privada e segredo -> supabase/push.local.txt e push.local.sql (NÃO vão para o git)
 // Rodar de novo troca as chaves: todo mundo precisa ativar o aviso outra vez no app.
 import { webcrypto as c } from "node:crypto";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
 const AQUI = new URL(".", import.meta.url);
 if (existsSync(new URL("push.local.txt", AQUI)) && !process.argv.includes("--trocar")) {
-  console.log("As chaves já existem (site/supabase/push.local.txt). Para trocar: node site/supabase/gerar_push.mjs --trocar");
+  console.log("As chaves já existem (supabase/push.local.txt). Para trocar: node supabase/gerar_push.mjs --trocar");
   process.exit(0);
 }
 const enc = (b) => Buffer.from(b).toString("base64url");
@@ -16,7 +16,7 @@ const pub = enc(await c.subtle.exportKey("raw", par.publicKey));
 const priv = (await c.subtle.exportKey("jwk", par.privateKey)).d;
 const segredo = enc(c.getRandomValues(new Uint8Array(24)));
 
-const cfgArq = new URL("../config.js", AQUI);
+const cfgArq = new URL("../site/config.js", AQUI);
 let cfg = readFileSync(cfgArq, "utf8");
 const url = (cfg.match(/SUPABASE_URL:\s*"([^"]*)"/) || [])[1] || "https://SEU-PROJETO.supabase.co";
 cfg = /VAPID_PUBLICA/.test(cfg)
@@ -38,4 +38,4 @@ delete from vault.secrets where name in ('bfit_push_url', 'bfit_push_segredo');
 select vault.create_secret('${url}/functions/v1/avisar-descanso', 'bfit_push_url');
 select vault.create_secret('${segredo}', 'bfit_push_segredo');
 `);
-console.log("Chaves geradas. Pública em site/config.js; o resto em site/supabase/push.local.txt e push.local.sql");
+console.log("Chaves geradas. Pública em site/config.js; o resto em supabase/push.local.txt e push.local.sql");

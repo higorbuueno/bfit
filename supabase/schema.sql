@@ -69,7 +69,7 @@ insert into storage.buckets (id, name, public) values ('exercicios', 'exercicios
 -- ============================================================ Aviso de fim do descanso (Web Push)
 -- O celular se inscreve (push_inscricoes). Ao começar o descanso o app marca a hora em avisos_descanso
 -- (avisar_descanso); o pg_cron olha a cada 5 s e, se há aviso vencendo, chama a Edge Function avisar-descanso,
--- que manda o aviso e apaga a linha. Passo a passo para ligar: site/supabase/PUSH.md
+-- que manda o aviso e apaga a linha. Passo a passo para ligar: supabase/PUSH.md
 create table if not exists public.push_inscricoes (
   endpoint text primary key,
   user_id uuid not null default auth.uid() references auth.users on delete cascade,

@@ -283,7 +283,7 @@ function cartaoPersonal(p) {
 // ---------- Exercícios (catálogo)
 function telaExercicios(params) {
   if (S.catalogo === null) return cabecalho("Exercícios", "Catálogo com ID fixo e categorias") +
-    `<div class="aviso">Falta a tabela de exercícios no Supabase: rode de novo o <b>site/supabase/schema.sql</b> no SQL Editor (pode rodar quantas vezes quiser) e clique em Atualizar.</div>`;
+    `<div class="aviso">Falta a tabela de exercícios no Supabase: rode de novo o <b>supabase/schema.sql</b> no SQL Editor (pode rodar quantas vezes quiser) e clique em Atualizar.</div>`;
   const grupos = [["", "Todos os grupos"], ...(S.opcoes_ex.grupo || []).map((g) => [g, g])];
   const semente = !S.catalogo.length && S.semente ? `<div class="aviso semente"><span>Catálogo vazio. O arquivo <b>catalogo/exercicios.json</b> tem ${plural(S.semente, "exercício categorizado", "exercícios categorizados")}: envie e os treinos atuais já ficam ligados a ele.</span>${botao("semente", "", "Enviar catálogo inicial", "pri")}</div>` : "";
   return cabecalho("Exercícios", `<span id="contagem-ex"></span>`, `

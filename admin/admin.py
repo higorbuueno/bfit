@@ -53,7 +53,7 @@ def supa(metodo, caminho, corpo=None, extra=None):
 Q = lambda s: urllib.parse.quote(str(s))
 EMAIL_OK = lambda s: bool(re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", s or ""))
 UPSERT = {"Prefer": "resolution=merge-duplicates,return=minimal"}
-FALTA_TABELA = ("Falta a tabela de personais no Supabase: rode o site/supabase/schema.sql no SQL Editor "
+FALTA_TABELA = ("Falta a tabela de personais no Supabase: rode o supabase/schema.sql no SQL Editor "
                 "(pode rodar quantas vezes quiser) e clique em Atualizar.")
 
 
@@ -228,7 +228,7 @@ def fechar_pedidos(user_id, status, extra=None):
 CATALOGO_ARQ = os.path.join(os.path.dirname(AQUI), "catalogo", "exercicios.json")
 BASE_URL = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/"
 BASE_CACHE = os.path.join(AQUI, ".cache", "free-exercise-db.json")
-FALTA_CATALOGO = ("Falta a tabela de exercícios no Supabase: rode de novo o site/supabase/schema.sql no SQL Editor "
+FALTA_CATALOGO = ("Falta a tabela de exercícios no Supabase: rode de novo o supabase/schema.sql no SQL Editor "
                   "(pode rodar quantas vezes quiser) e clique em Atualizar.")
 GRUPOS = ["Quadríceps", "Glúteo", "Posterior de coxa", "Adutores", "Panturrilha", "Costas", "Peito", "Ombro anterior",
           "Ombro lateral", "Ombro posterior", "Bíceps", "Tríceps", "Antebraço", "Trapézio", "Abdômen", "Lombar", "Mobilidade"]

@@ -16,7 +16,7 @@ O personal de cada aluno é cadastrado no painel admin (tabela `personais`, que 
 4. No painel: **Importar treino**. O pedido fecha sozinho e o treino novo chega no celular do aluno na próxima sincronização.
 5. Na academia: **Início → Começar treino**. Anote carga e repetições, toque em ✓ e o descanso começa sozinho.
 
-Sem login (modo local, `config.js` vazio) não existe painel: aí o site mostra **Colar treino** e **Mandar para o Higor** como antes.
+Sem login (modo local, `site/config.js` vazio) não existe painel: aí o site mostra **Colar treino** e **Mandar para o Higor** como antes.
 
 ## Testar no computador
 
@@ -31,7 +31,7 @@ Abra `http://localhost:5173` e use o modo celular do navegador (F12 → ícone d
 1. Crie uma conta em supabase.com e um projeto novo (região São Paulo).
 2. **SQL Editor → New query**: cole o conteúdo de `supabase/schema.sql` e clique em **Run**.
 3. **Authentication → Sign In / Providers → Email**: deixe ligado. Para não precisar confirmar e-mail, desligue **Confirm email**.
-4. **Project Settings → API Keys**: copie a **Publishable key** (`sb_publishable_...`). Em **Project Settings → Data API** (ou no botão Connect), copie a **Project URL**. Coloque as duas no `config.js`:
+4. **Project Settings → API Keys**: copie a **Publishable key** (`sb_publishable_...`). Em **Project Settings → Data API** (ou no botão Connect), copie a **Project URL**. Coloque as duas no `site/config.js`:
    ```js
    export const CONFIG = {
      SUPABASE_URL: "https://SEU-PROJETO.supabase.co",
@@ -52,7 +52,7 @@ O site precisa de **HTTPS** para funcionar offline e "virar app". As três opç�
 Abra o endereço e use **Adicionar à tela inicial** (Chrome: menu ⋮; iPhone/Safari: compartilhar). Ele abre em tela cheia, como um app.
 
 ## Sem login (modo local)
-Com o `config.js` vazio, o site funciona com **perfis no próprio celular** (ex.: Higor e Bruna no mesmo aparelho). Os dados não saem do aparelho. Use **Mandar para o Higor** para fazer backup.
+Com o `site/config.js` vazio, o site funciona com **perfis no próprio celular** (ex.: Higor e Bruna no mesmo aparelho). Os dados não saem do aparelho. Use **Mandar para o Higor** para fazer backup.
 
 ## Atualizar o site
 Ao mudar arquivos, aumente a versão em `sw.js` (ex.: `treino-v2` → `treino-v3`) para os celulares pegarem a versão nova.
@@ -60,11 +60,11 @@ Ao mudar arquivos, aumente a versão em `sw.js` (ex.: `treino-v2` → `treino-v3
 ## Arquivos
 | Arquivo | O que é |
 |---|---|
-| `index.html`, `css/app.css` | Telas e visual (claro, escuro e 8 cores) |
+| `site/index.html`, `css/app.css` | Telas e visual (claro, escuro e 8 cores) |
 | `js/app.js` | Telas: início, dia, treino, fim, histórico, medidas, ajustes |
 | `js/plano.js` | Lê o JSON do plano, semanas, datas e sugestão de carga |
 | `js/store.js` | Dados no celular + sincronização com o Supabase |
-| `config.js` | Liga o login (Supabase) |
+| `site/config.js` | Liga o login (Supabase) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Funciona offline e instala como app |
 | `supabase/schema.sql` | Tabelas e segurança do banco |
 | `exemplos/` | Planos de exemplo (Higor e Bruna) |

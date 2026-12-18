@@ -2,7 +2,7 @@
 // Quem chama é o pg_cron (veja schema.sql) a cada 5 s, só quando há aviso vencendo; aceita só quem manda o segredo certo.
 // Web Push feito com WebCrypto (RFC 8291 + VAPID RFC 8292), sem dependências: roda no Deno e no Node.
 //
-// Secrets da função (Supabase > Edge Functions > Secrets), gerados por site/supabase/gerar_push.mjs:
+// Secrets da função (Supabase > Edge Functions > Secrets), gerados por supabase/gerar_push.mjs:
 //   VAPID_PUBLICA, VAPID_PRIVADA, VAPID_ASSUNTO (mailto: ou https:), BFIT_SEGREDO
 //   BFIT_CHAVE = a Secret key (sb_secret_...), só se SUPABASE_SERVICE_ROLE_KEY não vier pronta no projeto
 

@@ -17,12 +17,12 @@ O painel abre em http://127.0.0.1:8790 e só funciona nesse computador. Para par
 - **Menu**: o painel tem três telas no menu lateral. **Visão geral** mostra os pedidos de treino e quem precisa de atenção. **Alunos** tem a lista completa, busca e filtro por personal. **Personais** tem o cadastro dos personais.
 - **Cadastro de personal** (tela Personais, botão Novo personal): nome, com e-mail e telefone opcionais. O nome aparece no app dos alunos dele ("Solicitar treino para Higor"). Se você renomear, o app dos alunos dele atualiza junto. Só dá para excluir um personal que não tem alunos.
 - **Cadastro de aluno** (tela Alunos, botão Novo aluno): nome, e-mail, senha provisória e personal. A conta já sai pronta: passe o e-mail e a senha para o aluno entrar no app. O lápis da linha edita os dados, troca o personal ou define uma senha nova. Alunos que criam a conta sozinhos pelo app aparecem como "Sem personal": é só editar e vincular.
-- **Tabela de personais**: na primeira vez, rode o `site/supabase/schema.sql` no SQL Editor do Supabase (pode rodar de novo sem problema). Sem a tabela, o painel avisa no topo. Os personais só o painel acessa; o aluno vê apenas o nome do personal dele, gravado no cadastro dele (`app_metadata`), que só a Secret key altera.
+- **Tabela de personais**: na primeira vez, rode o `supabase/schema.sql` no SQL Editor do Supabase (pode rodar de novo sem problema). Sem a tabela, o painel avisa no topo. Os personais só o painel acessa; o aluno vê apenas o nome do personal dele, gravado no cadastro dele (`app_metadata`), que só a Secret key altera.
 - **Pedidos de treino novo**: quando o aluno toca em "Solicitar treino novo" no app, o pedido aparece no topo do painel, com a mensagem dele (se escreveu) e em que ponto do treino está. O título da aba mostra quantos pedidos há, e o painel se atualiza sozinho a cada minuto. Com **Ativar avisos do Windows**, chega uma notificação quando entra pedido novo com o painel aberto. **Dispensar** fecha o pedido sem importar treino.
 - **Baixar registros**: gera o `registros-nome-data.json` (com o pedido e a mensagem do aluno). Mande ao Claude para ele montar o próximo bloco.
 - **Importar treino**: cole o `.app.json` que o Claude devolveu (ou escolha o arquivo). O treino atual vira histórico, o pedido do aluno fecha sozinho, e o treino novo aparece no celular dele na próxima vez que ele abrir o app.
 
-Os pedidos ficam na tabela `pedidos` do Supabase. Se ela ainda não existe, rode de novo o `site/supabase/schema.sql` no SQL Editor (pode rodar quantas vezes quiser).
+Os pedidos ficam na tabela `pedidos` do Supabase. Se ela ainda não existe, rode de novo o `supabase/schema.sql` no SQL Editor (pode rodar quantas vezes quiser).
 
 Situação: **Em dia** · **Vence em N dias** (faltam 14 dias ou menos) · **Vencido** · **Começa em** · **Sem treino**.
 
