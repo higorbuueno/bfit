@@ -39,6 +39,8 @@ const avisar = (e) => ouvintes.forEach((f) => f(e));
 
 export const store = {
   modo: CONFIG.SUPABASE_URL && CONFIG.SUPABASE_KEY ? "nuvem" : "local",
+  recuperando: false,  // abriu pelo link de "Esqueci minha senha": falta criar a senha nova
+  linkVencido: false,
   estadoSync: "ok", // ok | pendente | enviando | offline | erro
   ouvir(f) { ouvintes.add(f); return () => ouvintes.delete(f); },
   get user() { return user; },
@@ -76,9 +78,14 @@ export const store = {
 
   async init() {
     if (this.modo === "nuvem") {
+      // Link do e-mail: "#access_token=...&type=recovery" (o supabase-js lê e limpa) ou "#error=...&error_code=otp_expired"
+      const link = new URLSearchParams(location.hash.replace(/^#/, ""));
+      const recupera = link.get("type") === "recovery" && link.has("access_token");
+      if (link.has("error_code") || link.has("error")) { this.linkVencido = true; history.replaceState(null, "", location.pathname); }
       sb = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY, { auth: { persistSession: true }, db: { schema: SCHEMA } });
       window.addEventListener("online", () => { this.sync(); atualizarConta(); });
-      const { data } = await sb.auth.getSession();
+      const { data, error } = await sb.auth.getSession();
+      if (recupera) { if (data.session && !error) this.recuperando = true; else this.linkVencido = true; }
       if (data.session) { await abrir(daConta(data.session.user)); atualizarConta(); }
     } else {
       const atual = LS.get("tr.perfilAtual", null);
@@ -112,6 +119,15 @@ export const store = {
     if (error) throw traduzir(error);
     if (!data.session) return "confirme";
     await abrir(daConta(data.user));
+  },
+  async esqueciSenha(email) {
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/" });
+    if (error) throw traduzir(error);
+  },
+  async trocarSenha(senha) {
+    const { error } = await sb.auth.updateUser({ password: senha });
+    if (error) throw traduzir(error);
+    this.recuperando = false;
   },
   async mudarNome(nome) {
     nome = nome.trim();
@@ -233,6 +249,10 @@ function traduzir(e) {
   const m = (e && e.message) || String(e);
   if (/Invalid login/i.test(m)) return new Error("E-mail ou senha incorretos.");
   if (/already registered/i.test(m)) return new Error("Esse e-mail já tem conta. Use Entrar.");
+  if (/different from the old/i.test(m)) return new Error("Essa já é a sua senha atual. Escolha outra.");
+  if (/rate limit|for security purposes/i.test(m)) return new Error("Muitos pedidos seguidos. Espere um pouco e tente de novo.");
+  if (/not authorized|error sending/i.test(m)) return new Error("O servidor não conseguiu enviar o e-mail. Fale com seu personal.");
+  if (/session missing/i.test(m)) return new Error("Esse link venceu. Recarregue a página e peça outro em “Esqueci minha senha”.");
   if (/Password should be/i.test(m)) return new Error("A senha precisa ter pelo menos 6 caracteres.");
   if (/fetch|network|load failed/i.test(m)) return new Error("Sem conexão com o servidor de login. Confira a internet.");
   if (/Email not confirmed/i.test(m)) return new Error("Confirme o e-mail pelo link que chegou na sua caixa de entrada.");

@@ -115,6 +115,10 @@ details.per p { margin-top: 10px; }
 .aviso-ok { background: var(--ac-suave); color: var(--ac); border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 600; }
 .troca-entrada { text-align: center; color: var(--tx2); font-size: 15px; margin: 6px 0 0; }
 .troca-entrada .link { background: none; border: 0; font: inherit; font-weight: 700; padding: 12px 6px; }
+.campo-senha { position: relative; display: block; }
+.campo-senha input { padding-right: 52px; }
+.olho { position: absolute; right: 2px; bottom: 2px; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: var(--tx2); cursor: pointer; }
+.esqueci { display: block; width: 100%; background: none; border: 0; font-size: 15px; padding: 14px 0 0; text-align: center; }
 .perfis { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin-bottom: 16px; }
 .perfil { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px; border-radius: var(--r); border: 1px solid var(--linha); background: var(--card); font-weight: 600; cursor: pointer; }
 .perfil span { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--ac); color: #fff; font-size: 22px; }

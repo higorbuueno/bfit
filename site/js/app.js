@@ -40,6 +40,8 @@ const ICON = {
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
   play: '<path d="M8 5.5v13l11-6.5z"/>',
   stop: '<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>',
+  olho: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  olhoFechado: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 20 20 4"/>',
   colar: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
 };
 const ic = (n, cls = "") => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
@@ -161,10 +163,103 @@ async function lerArquivo(file) {
 
 // ---------------------------------------------------------------- telas: entrada
 // Login e cadastro em telas separadas (fluxo padrão). O e-mail digitado passa de uma tela para a outra.
-const entrada = { tela: "login", email: "", aviso: "" };
+const entrada = { tela: "login", email: "", aviso: "", erro: "" };
+
+// Campo de senha com o olhinho de mostrar/esconder
+const campoSenha = (rotulo, nome, auto, dica = "") => `<label>${rotulo}<span class="campo-senha"><input name="${nome}" type="password" autocomplete="${auto}" autocapitalize="off" autocorrect="off" spellcheck="false"${dica ? ` placeholder="${dica}"` : ""}><button type="button" class="olho" aria-label="Mostrar senha">${ic("olho")}</button></span></label>`;
+function ligarOlhos(f) {
+  const mostrar = (b, sim) => {
+    b.previousElementSibling.type = sim ? "text" : "password";
+    b.innerHTML = ic(sim ? "olhoFechado" : "olho");
+    b.setAttribute("aria-label", sim ? "Esconder senha" : "Mostrar senha");
+  };
+  const olhos = [...f.querySelectorAll(".olho")];
+  olhos.forEach((b) => {
+    b.addEventListener("pointerdown", (e) => e.preventDefault()); // não tira o foco do campo (o teclado do celular fecharia)
+    b.addEventListener("click", () => mostrar(b, b.previousElementSibling.type === "password"));
+  });
+  // no envio a senha volta a ficar escondida (e o celular reconhece o campo para salvar a senha)
+  f.addEventListener("submit", () => olhos.forEach((b) => mostrar(b, false)));
+}
+
+// Esqueci a senha: manda o link por e-mail. O link abre o site com a conta liberada e cai em telaNovaSenha.
+function telaEsqueci() {
+  $app.innerHTML = `
+    <main class="entrada">
+      <div class="marca">${ic("check")}<b>BFIT</b><small>Seu treino no bolso</small></div>
+      <form id="f-esqueci" class="cartao" novalidate>
+        <h1 class="titulo-entrada">Esqueci minha senha</h1>
+        <p class="dica">Digite o e-mail da sua conta. Você vai receber um link para criar uma senha nova.</p>
+        <label>E-mail<input name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" value="${esc(entrada.email)}"></label>
+        <p class="erro" role="alert"></p>
+        <button class="btn primario grande">Enviar link</button>
+      </form>
+      <p class="troca-entrada"><button type="button" class="link" id="troca">Voltar para o login</button></p>
+    </main>`;
+  const f = document.getElementById("f-esqueci"), err = f.querySelector(".erro"), btn = f.querySelector("button.primario");
+  if (!entrada.email) f.email.focus({ preventScroll: true });
+  document.getElementById("troca").addEventListener("click", () => {
+    Object.assign(entrada, { tela: "login", email: f.email.value.trim(), aviso: "" });
+    telaEntrada();
+  });
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (btn.disabled) return;
+    err.textContent = "";
+    const email = f.email.value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = "Digite um e-mail válido."; f.email.focus(); return; }
+    btn.disabled = true; btn.textContent = "Enviando…";
+    try {
+      await store.esqueciSenha(email);
+      Object.assign(entrada, { tela: "login", email, aviso: "Se esse e-mail tiver conta, o link chega em alguns minutos. Confira também o spam." });
+      telaEntrada();
+    } catch (ex) {
+      err.textContent = ex.message;
+      btn.disabled = false; btn.textContent = "Enviar link";
+    }
+  });
+}
+
+// Aberta pelo link do e-mail (store.recuperando).
+function telaNovaSenha() {
+  $app.innerHTML = `
+    <main class="entrada">
+      <div class="marca">${ic("check")}<b>BFIT</b><small>Seu treino no bolso</small></div>
+      <form id="f-senha" class="cartao" novalidate>
+        <h1 class="titulo-entrada">Crie uma senha nova</h1>
+        <p class="dica">Conta: ${esc(store.user.email)}</p>
+        <input name="usuario" type="email" autocomplete="username" value="${esc(store.user.email)}" hidden>
+        ${campoSenha("Senha nova", "senha", "new-password", "Mínimo 6 caracteres")}
+        ${campoSenha("Repita a senha", "senha2", "new-password")}
+        <p class="erro" role="alert"></p>
+        <button class="btn primario grande">Salvar senha</button>
+      </form>
+    </main>`;
+  const f = document.getElementById("f-senha"), err = f.querySelector(".erro"), btn = f.querySelector("button.primario");
+  ligarOlhos(f);
+  f.senha.focus({ preventScroll: true });
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (btn.disabled) return;
+    err.textContent = "";
+    const falha = (msg, campo) => { err.textContent = msg; campo.focus(); };
+    if (f.senha.value.length < 6) return falha("A senha precisa ter pelo menos 6 caracteres.", f.senha);
+    if (f.senha.value !== f.senha2.value) return falha("As senhas não são iguais.", f.senha2);
+    btn.disabled = true; btn.textContent = "Salvando…";
+    try {
+      await store.trocarSenha(f.senha.value);
+      carregarPlano(); render();
+      toast("Senha trocada! Use a nova para entrar no app.", 4500);
+    } catch (ex) {
+      err.textContent = ex.message;
+      btn.disabled = false; btn.textContent = "Salvar senha";
+    }
+  });
+}
 
 function telaEntrada() {
   if (store.modo === "nuvem") {
+    if (entrada.tela === "esqueci") return telaEsqueci();
     const cad = entrada.tela === "cadastro";
     $app.innerHTML = `
       <main class="entrada">
@@ -174,15 +269,22 @@ function telaEntrada() {
           ${entrada.aviso ? `<p class="aviso-ok">${esc(entrada.aviso)}</p>` : ""}
           ${cad ? `<label>Seu nome<input name="nome" autocomplete="given-name" autocapitalize="words" maxlength="30" value="${esc(entrada.nome || "")}"></label>` : ""}
           <label>E-mail<input name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" value="${esc(entrada.email)}"></label>
-          <label>Senha<input name="senha" type="password" autocomplete="${cad ? "new-password" : "current-password"}"${cad ? ' placeholder="Mínimo 6 caracteres"' : ""}></label>
-          ${cad ? `<label>Repita a senha<input name="senha2" type="password" autocomplete="new-password"></label>` : ""}
-          <p class="erro" id="erro" role="alert"></p>
+          ${cad ? campoSenha("Senha", "senha", "new-password", "Mínimo 6 caracteres") : campoSenha("Senha", "senha", "current-password")}
+          ${cad ? campoSenha("Repita a senha", "senha2", "new-password") : ""}
+          <p class="erro" id="erro" role="alert">${esc(entrada.erro)}</p>
           <button class="btn primario grande">${cad ? "Criar conta" : "Entrar"}</button>
+          ${cad ? "" : `<button type="button" class="link esqueci" id="esqueci">Esqueci minha senha</button>`}
         </form>
         <p class="troca-entrada">${cad ? "Já tem conta?" : "Ainda não tem conta?"} <button type="button" class="link" id="troca">${cad ? "Fazer login" : "Cadastre-se"}</button></p>
       </main>`;
     const f = document.getElementById("f-conta");
     const err = document.getElementById("erro");
+    entrada.erro = "";
+    ligarOlhos(f);
+    if (!cad) document.getElementById("esqueci").addEventListener("click", () => {
+      Object.assign(entrada, { tela: "esqueci", email: f.email.value.trim(), aviso: "" });
+      telaEntrada();
+    });
     (cad && !f.nome.value ? f.nome : entrada.email ? f.senha : f.email).focus({ preventScroll: true });
     document.getElementById("troca").addEventListener("click", () => {
       entrada.email = f.email.value.trim(); entrada.aviso = "";
@@ -1418,6 +1520,7 @@ function telaAjustes() {
 // ---------------------------------------------------------------- rotas
 function render() {
   if (!store.user) return telaEntrada();
+  if (store.recuperando) return telaNovaSenha();
   if (!store.user.nome) return telaNome();
   const [r, a, b, c] = location.hash.replace(/^#\/?/, "").split("/");
   if (r !== "treino") { salvarSessao(true); if (r !== "fim") { sessaoAtual = null; manterTelaLigada(false); } }
@@ -1444,12 +1547,17 @@ window.addEventListener("pagehide", () => salvarSessao(true));
 (async function iniciar() {
   aplicarTema();
   try { await store.init(); } catch (e) { console.error(e); alert("Não consegui conectar ao login. Confira a internet e recarregue."); }
+  if (store.linkVencido) {
+    const msg = "Esse link venceu ou já foi usado. Peça outro em “Esqueci minha senha”.";
+    if (store.user) toast(msg, 4500); else entrada.erro = msg;
+  }
   store.ouvir((e) => {
     if (e !== "dados") return atualizarSync();
     const antes = S.plano && S.plano.id;
     carregarPlano();
     // treino novo importado pelo painel admin chegou pela sincronização
     if (S.plano && antes && S.plano.id !== antes) { S.semanaVista = null; toast("Seu treino novo chegou! 💪", 3500); }
+    if (store.recuperando) return; // não apaga a senha nova que está sendo digitada
     if (!location.hash.startsWith("#/treino")) render();
   });
   carregarPlano();
