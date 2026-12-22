@@ -1,6 +1,7 @@
 // Camada de dados: o aparelho é sempre a fonte imediata (funciona offline na academia).
 // Em modo nuvem, cada gravação entra numa fila e é enviada ao Supabase quando houver conexão.
 import { CONFIG } from "../config.js";
+import { createClient } from "./vendor/supabase.js";
 
 // O projeto Supabase é do bworld inteiro: cada app no seu schema. O deste é "fit" (login é o mesmo de todos).
 const SCHEMA = "fit";
@@ -75,11 +76,10 @@ export const store = {
 
   async init() {
     if (this.modo === "nuvem") {
-      const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.120.0");
       sb = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY, { auth: { persistSession: true }, db: { schema: SCHEMA } });
+      window.addEventListener("online", () => { this.sync(); atualizarConta(); });
       const { data } = await sb.auth.getSession();
       if (data.session) { await abrir(daConta(data.session.user)); atualizarConta(); }
-      window.addEventListener("online", () => { this.sync(); atualizarConta(); });
     } else {
       const atual = LS.get("tr.perfilAtual", null);
       const p = this.perfis().find((x) => x.id === atual);
